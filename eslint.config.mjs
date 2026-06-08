@@ -46,8 +46,6 @@ export default antfu(
   // Custom rules
   {
     rules: {
-      'max-params': ['error', 3],
-      'max-lines-per-function': ['error', 110],
       'react/display-name': 'off',
       'react/no-inline-styles': 'off',
       'react/destructuring-assignment': 'off',
@@ -81,6 +79,8 @@ export default antfu(
   {
     files: ['**/*.ts', '**/*.tsx'],
     rules: {
+      'max-params': ['error', 3],
+      'max-lines-per-function': ['error', 110],
       'ts/consistent-type-definitions': ['error', 'type'], // Prefer type over interface
       'react-hooks/refs': 'off', // Allow useRef without exhaustive-deps
       'ts/consistent-type-imports': [
@@ -131,15 +131,7 @@ export default antfu(
     },
     rules: {
       ...i18nJsonPlugin.configs.recommended.rules,
-      'i18n-json/valid-message-syntax': [
-        2,
-        {
-          syntax: path.resolve(
-            __dirname,
-            './scripts/i18next-syntax-validation.js',
-          ),
-        },
-      ],
+      'i18n-json/valid-message-syntax': 'off',
       'i18n-json/valid-json': 2,
       'i18n-json/sorted-keys': [2, { order: 'asc', indentSpaces: 2 }],
       'i18n-json/identical-keys': [

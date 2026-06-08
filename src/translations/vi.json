@@ -1,22 +1,21 @@
 {
-  "onboarding": {
-    "message": "Chào mừng bạn đến với ứng dụng obytes"
-  },
   "home": {
-    "title": "Chào mừng",
-    "greeting": "Xin chào!",
     "description": "Đây là một trang chủ đơn giản hỗ trợ đa ngôn ngữ.",
-    "features": "Tính năng",
     "feature1": "Nhanh chóng và đáp ứng",
     "feature2": "Thiết kế đẹp",
     "feature3": "Dễ sử dụng",
+    "features": "Tính năng",
     "getStarted": "Bắt đầu ngay",
-    "learnMore": "Tìm hiểu thêm"
+    "greeting": "Xin chào!",
+    "learnMore": "Tìm hiểu thêm",
+    "title": "Chào mừng"
+  },
+  "onboarding": {
+    "message": "Chào mừng bạn đến với ứng dụng obytes"
   },
   "settings": {
     "about": "Về ứng dụng",
     "app_name": "Tên ứng dụng",
-    "vietnamese": "Tiếng Việt",
     "english": "Tiếng Anh",
     "generale": "Chung",
     "github": "GitHub",
@@ -38,6 +37,7 @@
     },
     "title": "Cài đặt",
     "version": "Phiên bản",
+    "vietnamese": "Tiếng Việt",
     "website": "Trang web"
   },
   "welcome": "chào mừng"

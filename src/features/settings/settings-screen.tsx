@@ -36,7 +36,7 @@ export function SettingsScreen() {
 
           <View className="my-8">
             <SettingsContainer>
-              <SettingsItem text="settings.logout"/>
+              <SettingsItem text="settings.logout" />
             </SettingsContainer>
           </View>
         </View>

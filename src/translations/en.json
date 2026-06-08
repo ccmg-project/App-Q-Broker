@@ -1,22 +1,21 @@
 {
-  "onboarding": {
-    "message": "Welcome to obytes app site"
-  },
   "home": {
-    "title": "Welcome",
-    "greeting": "Hello!",
     "description": "This is a simple home screen with multilingual support.",
-    "features": "Features",
     "feature1": "Fast and responsive",
     "feature2": "Beautiful design",
     "feature3": "Easy to use",
+    "features": "Features",
     "getStarted": "Get Started",
-    "learnMore": "Learn More"
+    "greeting": "Hello!",
+    "learnMore": "Learn More",
+    "title": "Welcome"
+  },
+  "onboarding": {
+    "message": "Welcome to obytes app site"
   },
   "settings": {
     "about": "About",
     "app_name": "App Name",
-    "vietnamese": "Vietnamese",
     "english": "English",
     "generale": "General",
     "github": "Github",
@@ -38,6 +37,7 @@
     },
     "title": "Settings",
     "version": "Version",
+    "vietnamese": "Vietnamese",
     "website": "Website"
   },
   "welcome": "Welcome to obytes app site"
