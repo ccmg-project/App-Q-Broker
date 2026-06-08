@@ -32,7 +32,7 @@ SplashScreen.setOptions({
 });
 
 export default function RootLayout() {
-  const hasHiddenSplash = React.useRef(false);
+  const hasHiddenSplashRef = React.useRef(false);
 
   // Load theme on mount
   React.useEffect(() => {
@@ -40,11 +40,11 @@ export default function RootLayout() {
   }, []);
 
   const onLayoutRootView = React.useCallback(() => {
-    if (hasHiddenSplash.current) {
+    if (hasHiddenSplashRef.current) {
       return;
     }
 
-    hasHiddenSplash.current = true;
+    hasHiddenSplashRef.current = true;
     SplashScreen.hide();
   }, []);
 

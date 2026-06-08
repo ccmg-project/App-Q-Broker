@@ -1,9 +1,9 @@
 import {
+  Button,
   FocusAwareStatusBar,
   ScrollView,
   Text,
   View,
-  Button,
 } from '@/components/ui';
 import { translate } from '@/lib/i18n';
 
@@ -14,30 +14,30 @@ export function HomeScreen() {
       <ScrollView>
         <View className="flex-1 px-4 pt-16 pb-8">
           {/* Title */}
-          <Text className="text-3xl font-bold mb-2">
+          <Text className="mb-2 text-3xl font-bold">
             {translate('home.title')}
           </Text>
 
           {/* Greeting */}
-          <Text className="text-2xl font-semibold text-blue-500 mb-6">
+          <Text className="mb-6 text-2xl font-semibold text-blue-500">
             {translate('home.greeting')}
           </Text>
 
           {/* Description */}
-          <Text className="text-base text-neutral-600 dark:text-neutral-400 mb-8 leading-6">
+          <Text className="mb-8 text-base/6 text-neutral-600 dark:text-neutral-400">
             {translate('home.description')}
           </Text>
 
           {/* Features Section */}
           <View className="mb-8">
-            <Text className="text-xl font-bold mb-4">
+            <Text className="mb-4 text-xl font-bold">
               {translate('home.features')}
             </Text>
-            <View className="rounded-md border border-neutral-200 dark:border-neutral-700 dark:bg-neutral-800 overflow-hidden">
-              <Text className="px-4 py-3 border-b border-neutral-200 dark:border-neutral-700 last:border-b-0">
+            <View className="overflow-hidden rounded-md border border-neutral-200 dark:border-neutral-700 dark:bg-neutral-800">
+              <Text className="border-b border-neutral-200 px-4 py-3 last:border-b-0 dark:border-neutral-700">
                 {translate('home.feature1')}
               </Text>
-              <Text className="px-4 py-3 border-b border-neutral-200 dark:border-neutral-700 last:border-b-0">
+              <Text className="border-b border-neutral-200 px-4 py-3 last:border-b-0 dark:border-neutral-700">
                 {translate('home.feature2')}
               </Text>
               <Text className="px-4 py-3">
@@ -49,7 +49,7 @@ export function HomeScreen() {
           {/* Action Buttons */}
           <View className="gap-3">
             <Button>
-              <Text className="text-white font-semibold">
+              <Text className="font-semibold text-white">
                 {translate('home.getStarted')}
               </Text>
             </Button>
@@ -64,4 +64,3 @@ export function HomeScreen() {
     </>
   );
 }
-

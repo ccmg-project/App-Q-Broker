@@ -3,8 +3,8 @@ import {
   DarkTheme as _DarkTheme,
   DefaultTheme,
 } from '@react-navigation/native';
-import { useUniwind } from 'uniwind';
 import * as React from 'react';
+import { useUniwind } from 'uniwind';
 
 import colors from '@/components/ui/colors';
 
