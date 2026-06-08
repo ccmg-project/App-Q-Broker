@@ -1,0 +1,44 @@
+{
+  "onboarding": {
+    "message": "Chào mừng bạn đến với ứng dụng obytes"
+  },
+  "home": {
+    "title": "Chào mừng",
+    "greeting": "Xin chào!",
+    "description": "Đây là một trang chủ đơn giản hỗ trợ đa ngôn ngữ.",
+    "features": "Tính năng",
+    "feature1": "Nhanh chóng và đáp ứng",
+    "feature2": "Thiết kế đẹp",
+    "feature3": "Dễ sử dụng",
+    "getStarted": "Bắt đầu ngay",
+    "learnMore": "Tìm hiểu thêm"
+  },
+  "settings": {
+    "about": "Về ứng dụng",
+    "app_name": "Tên ứng dụng",
+    "vietnamese": "Tiếng Việt",
+    "english": "Tiếng Anh",
+    "generale": "Chung",
+    "github": "GitHub",
+    "language": "Ngôn ngữ",
+    "links": "Liên kết",
+    "logout": "Đăng xuất",
+    "more": "Thêm",
+    "privacy": "Chính sách bảo mật",
+    "rate": "Đánh giá",
+    "share": "Chia sẻ",
+    "support": "Hỗ trợ",
+    "support_us": "Ủng hộ chúng tôi",
+    "terms": "Điều khoản dịch vụ",
+    "theme": {
+      "dark": "Tối",
+      "light": "Sáng",
+      "system": "Hệ thống",
+      "title": "Chủ đề"
+    },
+    "title": "Cài đặt",
+    "version": "Phiên bản",
+    "website": "Trang web"
+  },
+  "welcome": "chào mừng"
+}

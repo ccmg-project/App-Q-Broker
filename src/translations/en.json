@@ -1,0 +1,44 @@
+{
+  "onboarding": {
+    "message": "Welcome to obytes app site"
+  },
+  "home": {
+    "title": "Welcome",
+    "greeting": "Hello!",
+    "description": "This is a simple home screen with multilingual support.",
+    "features": "Features",
+    "feature1": "Fast and responsive",
+    "feature2": "Beautiful design",
+    "feature3": "Easy to use",
+    "getStarted": "Get Started",
+    "learnMore": "Learn More"
+  },
+  "settings": {
+    "about": "About",
+    "app_name": "App Name",
+    "vietnamese": "Vietnamese",
+    "english": "English",
+    "generale": "General",
+    "github": "Github",
+    "language": "Language",
+    "links": "Links",
+    "logout": "Logout",
+    "more": "More",
+    "privacy": "Privacy Policy",
+    "rate": "Rate",
+    "share": "Share",
+    "support": "Support",
+    "support_us": "Support Us",
+    "terms": "Terms of Service",
+    "theme": {
+      "dark": "Dark",
+      "light": "Light",
+      "system": "System",
+      "title": "Theme"
+    },
+    "title": "Settings",
+    "version": "Version",
+    "website": "Website"
+  },
+  "welcome": "Welcome to obytes app site"
+}
