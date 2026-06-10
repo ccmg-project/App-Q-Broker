@@ -1,4 +1,58 @@
 {
+  "auth": {
+    "forgot": {
+      "emailLabel": "Email",
+      "emailPlaceholder": "Nhập email tài khoản",
+      "footer": "Nếu email tồn tại, hướng dẫn khôi phục sẽ được gửi đến hộp thư của bạn.",
+      "newPasswordLabel": "Mật khẩu mới",
+      "newPasswordPlaceholder": "Nhập mật khẩu mới",
+      "oldPasswordLabel": "Mật khẩu cũ",
+      "oldPasswordPlaceholder": "Nhập mật khẩu cũ",
+      "submit": "Cập nhật mật khẩu",
+      "subtitle": "Nhập mật khẩu cũ và chọn mật khẩu mới.",
+      "title": "Đổi mật khẩu"
+    },
+    "login": {
+      "emailLabel": "Địa chỉ email",
+      "emailPlaceholder": "Nhập email của bạn",
+      "footer": "Bạn có thể đổi ngôn ngữ trong phần Cài đặt sau khi đăng nhập.",
+      "forgotPassword": "Quên mật khẩu?",
+      "passwordLabel": "Mật khẩu",
+      "passwordPlaceholder": "Nhập mật khẩu của bạn",
+      "rememberMe": "Ghi nhớ tôi",
+      "submit": "Đăng nhập",
+      "subtitle": "Đăng nhập để tiếp tục quản lý hoạt động Q Broker của bạn.",
+      "title": "Đăng nhập!",
+      "welcome": "Chào mừng trở lại,"
+    },
+    "register": {
+      "emailLabel": "Địa chỉ email",
+      "emailPhone": "Tôi sẽ dùng email hoặc số điện thoại",
+      "emailPlaceholder": "Nhập email của bạn",
+      "facebook": "Tiếp tục với Facebook",
+      "footer": "Bằng việc tạo tài khoản, bạn đồng ý tiếp tục với Q Broker.",
+      "hasAccount": "Đã có tài khoản? ",
+      "hello": "Xin chào,",
+      "loginLink": "Đăng nhập",
+      "nameLabel": "Họ và tên",
+      "namePlaceholder": "Nhập họ và tên",
+      "passwordLabel": "Mật khẩu",
+      "passwordPlaceholder": "Nhập mật khẩu",
+      "policy": "Tôi đồng ý với chính sách và điều khoản",
+      "submit": "Đăng ký",
+      "subtitle": "Đăng ký bây giờ dễ dàng hơn",
+      "title": "Đăng ký!",
+      "usernameLabel": "Tên người dùng"
+    },
+    "welcome": {
+      "emailPhone": "Tôi sẽ dùng email hoặc số điện thoại",
+      "facebook": "Tiếp tục với Facebook",
+      "hasAccount": "Đã có tài khoản? ",
+      "loginLink": "Đăng nhập",
+      "subtitle": "Đăng ký bây giờ dễ dàng hơn",
+      "title": "Đăng ký"
+    }
+  },
   "home": {
     "description": "Đây là một trang chủ đơn giản hỗ trợ đa ngôn ngữ.",
     "feature1": "Nhanh chóng và đáp ứng",
