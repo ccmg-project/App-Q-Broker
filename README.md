@@ -68,3 +68,21 @@ pnpm build:production:ios       # EAS production build
 - **DO** use EAS Build for production: `pnpm build:production:ios`
 - **DO** prefix env vars with `EXPO_PUBLIC_*` for app access
 - **DO NOT** modify `android/` or `ios/` directly (use Expo config plugins)
+## Quy tắc code
+- Viết comment bằng tiếng Việt
+
+- Component dùng arrow function
+
+## Quy tắc bắt buộc (KHÔNG được vi phạm)
+- ❌ KHÔNG xóa mock data khi chưa có API thật
+- ❌ KHÔNG thay đổi cấu trúc thư mục features/
+- ⚠️ LUÔN hỏi người dùng trước khi xóa bất kỳ file nào
+
+## Trạng thái project
+- 🔄 Tất cả các page đều đang trong quá trình phát triển
+
+## Lưu ý khi làm việc
+- Luôn đọc CLAUDE.md trước khi bắt đầu bất kỳ task nào
+- Khi không chắc → hỏi trước, không tự ý sửa
+- Ưu tiên sửa từng page một, không sửa nhiều file cùng lúc
+

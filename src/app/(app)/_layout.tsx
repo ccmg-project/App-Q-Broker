@@ -1,20 +1,45 @@
 import { Tabs } from 'expo-router';
 
 import {
-  Feed as FeedIcon,
+  Book as BookIcon,
+  Home as HomeIcon,
   Settings as SettingsIcon,
 } from '@/components/ui/icons';
 
 export default function TabLayout() {
   return (
-    <Tabs>
+    <Tabs
+      screenOptions={{
+        tabBarLabelStyle: { fontSize: 11 },
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <FeedIcon color={color} />,
-          tabBarButtonTestID: 'feed-tab',
+          title: 'Trang chủ',
+          tabBarIcon: ({ color }) => <HomeIcon color={color} />,
+          tabBarButtonTestID: 'trang-chu-tab',
         }}
+      />
+
+      <Tabs.Screen
+        name="chuyen-de"
+        options={{
+          title: 'Chuyên đề',
+          headerShown: false,
+          tabBarIcon: ({ color }) => <BookIcon color={color} />,
+          tabBarButtonTestID: 'chuyen-de-tab',
+        }}
+      />
+
+      <Tabs.Screen
+        name="chuyen-de-chi-tiet/[id]"
+        options={{ href: null }}
+      />
+
+      <Tabs.Screen
+        name="bai-hoc-ly-thuyet/[id]"
+        options={{ href: null }}
       />
 
       <Tabs.Screen
