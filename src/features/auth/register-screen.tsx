@@ -1,6 +1,7 @@
 import * as React from 'react';
 
 import { FocusAwareStatusBar, View } from '@/components/ui';
+import { LockMark } from '@/components/ui/icons/lock-mark';
 import { translate } from '@/lib/i18n';
 import googleIcon from '../../../assets/google.svg';
 import linkedinIcon from '../../../assets/linkedin.svg';
@@ -11,7 +12,6 @@ import {
   AuthSubmitButton,
   AuthToggle,
   FloatingInput,
-  LockMark,
   SocialIconButton,
 } from './components';
 

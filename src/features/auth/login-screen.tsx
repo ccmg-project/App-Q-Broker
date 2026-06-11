@@ -2,6 +2,7 @@ import { Link } from 'expo-router';
 import * as React from 'react';
 
 import { FocusAwareStatusBar, Text, View } from '@/components/ui';
+import { LockMark } from '@/components/ui/icons/lock-mark';
 import { translate } from '@/lib/i18n';
 import {
   AuthBackground,
@@ -9,7 +10,6 @@ import {
   AuthSubmitButton,
   AuthToggle,
   FloatingInput,
-  LockMark,
 } from './components';
 
 export function LoginScreen() {
