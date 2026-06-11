@@ -1,8 +1,10 @@
+import type { ImageSourcePropType } from 'react-native';
 import { useRouter } from 'expo-router';
 import * as React from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   FocusAwareStatusBar,
+  Image,
   List,
   Pressable,
   Text,
@@ -12,120 +14,112 @@ import {
 type Course = {
   id: string;
   badge: string;
-  imageTitle: string;
+  image: ImageSourcePropType;
   imageSubtag?: string;
   category: string;
   name: string;
   level: string;
   language: string;
   isFree: boolean;
-  bgColor: string;
 };
 
 const COURSES: Course[] = [
   {
     id: '1',
     badge: 'GRESA',
-    imageTitle: '',
+    image: require('@/assets/courses/course-1.jpg'),
     imageSubtag: '',
     category: 'CHUYÊN ĐỀ ĐÀO TẠO',
     name: 'Chuyên đề 1: Các quy định pháp luật về  kinh doanh bất động sản',
     level: 'Cơ bản',
     language: 'Vietnamese',
     isFree: true,
-    bgColor: '#1B3A6B',
   },
   {
     id: '2',
     badge: 'GRESA',
-    imageTitle: 'PHÁP LUẬT DÂN SỰ TRONG BẤT ĐỘNG SẢN',
+    image: require('@/assets/courses/course-2.jpg'),
     category: 'CHUYÊN ĐỀ ĐÀO TẠO',
     name: 'Chuyên đề 2: Các quy định pháp luật về nhà ở liên quan đến kinh doanh bất động sản',
     level: 'Cơ bản',
     language: 'Vietnamese',
     isFree: true,
-    bgColor: '#2C3E2D',
-
   },
   {
     id: '3',
     badge: 'GRESA',
-    imageTitle: 'PHÁP LUẬT VỀ CÔNG CHỨNG BẤT ĐỘNG SẢN',
+    image: require('@/assets/courses/course-3.jpg'),
     category: 'CHUYÊN ĐỀ ĐÀO TẠO',
     name: 'Chuyên đề 3: Pháp luật về công chứng liên quan đến kinh doanh bất động sản',
     level: 'Cơ bản',
     language: 'Vietnamese',
     isFree: true,
-    bgColor: '#3D2B1F',
   },
   {
     id: '4',
     badge: 'GRESA',
-    imageTitle: '',
+    image: require('@/assets/courses/course-4.jpg'),
     category: 'CHUYÊN ĐỀ ĐÀO TẠO',
     name: 'Chuyên đề 4: Các quy định về thuế và phí trong kinh doanh bất động sản',
     level: 'Cơ bản',
     language: 'Vietnamese',
     isFree: true,
-    bgColor: '#1A2A3A',
   },
 ];
 
-function CourseCard({ item }: { item: Course }) {
+function CourseCard({
+  item,
+  onPress,
+}: {
+  item: Course;
+  onPress: () => void;
+}) {
   return (
-    <Pressable className="mx-4 mb-4 overflow-hidden rounded-2xl bg-white shadow-sm dark:bg-neutral-800">
-      {/* Image area */}
-      <View
-        className="h-40 items-center justify-center px-4 py-3"
-        style={{ backgroundColor: item.bgColor }}
-      >
-        <View className="absolute top-3 left-3 rounded-sm bg-black/50 px-2 py-0.5">
-          <Text className="text-xs font-bold tracking-wider text-white">
-            {item.badge}
-          </Text>
-        </View>
-        <Text
-          className="text-center text-base font-bold text-white"
-          numberOfLines={3}
-        >
-          {item.imageTitle}
-        </Text>
-        {item.imageSubtag && (
-          <View className="mt-2 rounded-full bg-green-600/80 px-3 py-1">
-            <Text className="text-xs font-medium text-white">
+    <Pressable
+      onPress={onPress}
+      style={{ aspectRatio: 2 }}
+      className="mx-4 mb-4 overflow-hidden rounded-2xl shadow-sm"
+    >
+      {/* Ảnh nền lấp đầy toàn bộ box trên mọi kích thước màn hình */}
+      <Image
+        source={item.image}
+        contentFit="cover"
+        className="absolute inset-0 size-full"
+      />
 
-              {item.imageSubtag}
-            </Text>
-          </View>
-        )}
+      {/* Lớp phủ tối để chữ trắng dễ đọc */}
+      <View className="absolute inset-0 bg-black/40" />
+
+      {/* Badge GRESA */}
+      <View className="absolute top-3 left-3 rounded-md bg-black/60 px-3 py-1">
+        <Text className="text-xs font-bold tracking-wider text-white">
+          {item.badge}
+        </Text>
       </View>
 
-      {/* Info area */}
-      <View className="p-3">
-        <Text className="mb-1 text-xs font-semibold tracking-widest text-blue-600 uppercase dark:text-blue-400">
+      {/* Nội dung đè lên ảnh */}
+      <View className="absolute inset-x-0 bottom-0 p-4">
+        <Text className="mb-1 text-xs font-semibold tracking-widest text-neutral-200 uppercase">
           {item.category}
         </Text>
         <Text
-          className="mb-2 text-sm/5 font-semibold text-neutral-800 dark:text-neutral-100"
+          className="mb-3 text-lg font-bold text-white"
           numberOfLines={2}
         >
           {item.name}
         </Text>
         <View className="flex-row items-center justify-between">
-          <Text className="text-xs text-neutral-500 dark:text-neutral-400">
+          <Text className="text-xs text-neutral-200">
             •
             {' '}
             {item.level}
-            {'  '}
+            {'   '}
             •
+            {' '}
             {item.language}
           </Text>
           {item.isFree && (
-            <View className="rounded-sm border border-neutral-400 px-2 py-0.5 dark:border-neutral-500">
-              <Text className="text-xs font-semibold text-neutral-600 dark:text-neutral-300">
-                FREE
-              </Text>
-            </View>
+            <Text className="text-sm font-bold text-white">FREE</Text>
           )}
         </View>
       </View>
@@ -170,7 +164,25 @@ export function ChuyenDeScreen() {
       <List
         data={COURSES}
         keyExtractor={item => item.id}
-        renderItem={({ item }) => <CourseCard item={item} />}
+        renderItem={({ item }) => (
+          <CourseCard
+            item={item}
+            onPress={() =>
+              router.push({
+                pathname: '/chuyen-de-chi-tiet/[id]',
+                params: { id: item.id },
+              })}
+          />
+        )}
+        ListFooterComponent={(
+          <View className="mt-8 items-center pb-2">
+            <Text className="tracking-widest text-neutral-400 uppercase" style={{ fontSize: 9 }}>
+              Powered by
+              {' '}
+              <Text className="font-bold text-neutral-500" style={{ fontSize: 9 }}>AUTOMATIONLAND.VN</Text>
+            </Text>
+          </View>
+        )}
         contentContainerStyle={{ paddingTop: 16, paddingBottom: 32 }}
       />
 

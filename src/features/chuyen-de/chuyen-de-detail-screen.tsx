@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import * as React from 'react';
-import { ImageBackground, ScrollView, useWindowDimensions } from 'react-native';
+import { ImageBackground, Modal, ScrollView, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 
@@ -105,8 +105,46 @@ function HeroCard() {
   );
 }
 
+function DevNoticeModal({
+  visible,
+  onClose,
+}: {
+  visible: boolean;
+  onClose: () => void;
+}) {
+  return (
+    <Modal
+      visible={visible}
+      transparent
+      animationType="fade"
+      onRequestClose={onClose}
+    >
+      <Pressable
+        onPress={onClose}
+        className="flex-1 items-center justify-center bg-black/50 px-8"
+      >
+        <View className="w-full max-w-sm rounded-2xl bg-white p-6 dark:bg-neutral-800">
+          <Text className="mb-2 text-center text-lg font-bold text-neutral-900 dark:text-white">
+            Thông báo
+          </Text>
+          <Text className="mb-5 text-center text-sm text-neutral-600 dark:text-neutral-300">
+            Chức năng đang phát triển
+          </Text>
+          <Pressable
+            onPress={onClose}
+            className="items-center rounded-xl bg-blue-700 py-3"
+          >
+            <Text className="font-semibold text-white">Đã hiểu</Text>
+          </Pressable>
+        </View>
+      </Pressable>
+    </Modal>
+  );
+}
+
 export function ChuyenDeDetailScreen() {
   const router = useRouter();
+  const [showDevNotice, setShowDevNotice] = React.useState(false);
 
   return (
     <SafeAreaView className="flex-1 bg-neutral-100 dark:bg-neutral-900" edges={['top']}>
@@ -153,7 +191,7 @@ export function ChuyenDeDetailScreen() {
           iconBg="#FFEDD5"
           title="Luyện tập trắc nghiệm"
           subtitle=" Ôn luyện các câu hỏi có lời giải chi tiết  "
-          onPress={() => {}}
+          onPress={() => setShowDevNotice(true)}
         />
 
         {/* Footer */}
@@ -165,6 +203,11 @@ export function ChuyenDeDetailScreen() {
           </Text>
         </View>
       </ScrollView>
+
+      <DevNoticeModal
+        visible={showDevNotice}
+        onClose={() => setShowDevNotice(false)}
+      />
     </SafeAreaView>
   );
 }
