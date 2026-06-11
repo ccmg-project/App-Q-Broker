@@ -2,7 +2,6 @@
 export * from './arrow-right';
 export * from './caret-down';
 export * from './feed';
-export * from './filter';
 export * from './home';
 export * from './language';
 export * from './settings';

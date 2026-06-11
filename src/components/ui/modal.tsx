@@ -38,9 +38,7 @@ import * as React from 'react';
 import { Pressable, View } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { Path, Svg } from 'react-native-svg';
-import { useUniwind } from 'uniwind';
 
-import colors from './colors';
 import { Text } from './text';
 
 type ModalProps = BottomSheetModalProps & {
@@ -72,14 +70,6 @@ export function Modal({ ref, snapPoints: _snapPoints = ['60%'] as (string | numb
   );
   const modal = useModal();
   const snapPoints = React.useMemo(() => _snapPoints, [_snapPoints]);
-  const { theme } = useUniwind();
-
-  const backgroundStyle = React.useMemo(
-    () => ({
-      backgroundColor: theme === 'dark' ? colors.neutral[900] : colors.white,
-    }),
-    [theme],
-  );
 
   React.useImperativeHandle(
     ref,
@@ -104,7 +94,6 @@ export function Modal({ ref, snapPoints: _snapPoints = ['60%'] as (string | numb
       index={0}
       snapPoints={snapPoints}
       backdropComponent={props.backdropComponent || renderBackdrop}
-      backgroundStyle={props.backgroundStyle || backgroundStyle}
       enableDynamicSizing={false}
       handleComponent={renderHandleComponent}
     />
@@ -161,11 +150,13 @@ const ModalHeader = React.memo(({ title, dismiss }: ModalHeaderProps) => {
   return (
     <>
       {title && (
-        <View className="relative px-2 py-4">
+        <View className="flex-row px-2 py-4">
           <View className="size-6" />
-          <Text className="absolute inset-x-0 text-center text-[16px] font-bold text-[#26313D] dark:text-white">
-            {title}
-          </Text>
+          <View className="flex-1">
+            <Text className="text-center text-[16px] font-bold text-[#26313D] dark:text-white">
+              {title}
+            </Text>
+          </View>
         </View>
       )}
       <CloseButton close={dismiss} />
