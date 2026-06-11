@@ -6,7 +6,6 @@ import {
   View,
 } from '@/components/ui';
 import { translate } from '@/lib/i18n';
-import { ExploreCourses } from './components/explore-courses';
 
 export function HomeScreen() {
   return (
@@ -18,13 +17,6 @@ export function HomeScreen() {
           <Text className="mb-2 text-3xl font-bold">
             {translate('home.title')}
           </Text>
-          <ScrollView>
-            <View className="flex-1 px-4 pt-16 pb-8">
-              {/* Title, Greeting, Description, Features, Buttons... */}
-            </View>
-
-            <ExploreCourses />
-          </ScrollView>
 
           {/* Greeting */}
           <Text className="mb-6 text-2xl font-semibold text-blue-500">
