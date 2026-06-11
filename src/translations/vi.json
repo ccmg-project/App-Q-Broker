@@ -1,14 +1,20 @@
 {
   "home": {
+    "bookmark": "Đánh dấu",
     "description": "Đây là một trang chủ đơn giản hỗ trợ đa ngôn ngữ.",
+    "essay-test": "Tự luận",
     "feature1": "Nhanh chóng và đáp ứng",
     "feature2": "Thiết kế đẹp",
     "feature3": "Dễ sử dụng",
     "features": "Tính năng",
     "getStarted": "Bắt đầu ngay",
     "greeting": "Xin chào!",
+    "history": "Lịch sử",
     "learnMore": "Tìm hiểu thêm",
-    "title": "Chào mừng"
+    "quiz": "Trắc nghiệm",
+    "support": "Hỗ trợ",
+    "title": "Chào mừng",
+    "wrong-answers": "Câu sai"
   },
   "onboarding": {
     "message": "Chào mừng bạn đến với ứng dụng obytes"

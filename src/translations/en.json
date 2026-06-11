@@ -1,14 +1,20 @@
 {
   "home": {
+    "bookmark": "Bookmark",
     "description": "This is a simple home screen with multilingual support.",
+    "essay-test": "Essay",
     "feature1": "Fast and responsive",
     "feature2": "Beautiful design",
     "feature3": "Easy to use",
     "features": "Features",
     "getStarted": "Get Started",
     "greeting": "Hello!",
+    "history": "History",
     "learnMore": "Learn More",
-    "title": "Welcome"
+    "quiz": "Quiz",
+    "support": "Support",
+    "title": "Welcome",
+    "wrong-answers": "Wrong Answers"
   },
   "onboarding": {
     "message": "Welcome to obytes app site"
