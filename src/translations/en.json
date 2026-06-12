@@ -1,4 +1,58 @@
 {
+  "auth": {
+    "forgot": {
+      "emailLabel": "Email",
+      "emailPlaceholder": "Enter your account email",
+      "footer": "If the email exists, reset instructions will be sent to your inbox.",
+      "newPasswordLabel": "New Password",
+      "newPasswordPlaceholder": "Enter new password",
+      "oldPasswordLabel": "Old Password",
+      "oldPasswordPlaceholder": "Enter old password",
+      "submit": "Update password",
+      "subtitle": "Enter your old password and choose a new one.",
+      "title": "Change password"
+    },
+    "login": {
+      "emailLabel": "Email Address",
+      "emailPlaceholder": "Enter your email",
+      "footer": "You can change language in Settings after signing in.",
+      "forgotPassword": "Forgot password?",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "rememberMe": "Remember me",
+      "submit": "Log in",
+      "subtitle": "Sign in to continue managing your Q Broker operations.",
+      "title": "Log In!",
+      "welcome": "Welcome Back,"
+    },
+    "register": {
+      "emailLabel": "Email Address",
+      "emailPhone": "I'll use email or phone",
+      "emailPlaceholder": "Enter your email",
+      "facebook": "Continue with Facebook",
+      "footer": "By creating an account, you agree to continue with Q Broker.",
+      "hasAccount": "Already have account? ",
+      "hello": "Hello,",
+      "loginLink": "Login",
+      "nameLabel": "Full name",
+      "namePlaceholder": "Enter your full name",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Enter password",
+      "policy": "I accept the policy and terms",
+      "submit": "Sign up",
+      "subtitle": "It's easier to sign up now",
+      "title": "Sign Up!",
+      "usernameLabel": "User Name"
+    },
+    "welcome": {
+      "emailPhone": "I'll use email or phone",
+      "facebook": "Continue with Facebook",
+      "hasAccount": "Already have account? ",
+      "loginLink": "Login",
+      "subtitle": "It's easier to sign up now",
+      "title": "Sign Up"
+    }
+  },
   "home": {
     "description": "This is a simple home screen with multilingual support.",
     "feature1": "Fast and responsive",
