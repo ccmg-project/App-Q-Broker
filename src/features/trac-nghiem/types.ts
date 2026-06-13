@@ -1,0 +1,37 @@
+export type ExamStatus = 'chua-lam' | 'da-lam';
+
+export type ExamCategory = 'co-so' | 'chuyen-mon';
+
+export type Exam = {
+  id: string;
+  order: number;
+  title: string;
+  questionCount: number;
+  durationMinutes: number;
+  category: ExamCategory;
+  status: ExamStatus;
+  image?: string;
+};
+
+export type AnswerOption = {
+  key: 'A' | 'B' | 'C' | 'D';
+  text: string;
+};
+
+export type Question = {
+  id: string;
+  examId: string;
+  index: number;
+  text: string;
+  options: AnswerOption[];
+  correctKey: 'A' | 'B' | 'C' | 'D';
+};
+
+export type ExamHistory = {
+  id: string;
+  examId: string;
+  date: string;
+  score: number;
+  totalQuestions: number;
+  durationSeconds: number;
+};

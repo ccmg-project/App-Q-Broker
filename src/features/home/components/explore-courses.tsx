@@ -61,7 +61,7 @@ export function ExploreCourses() {
   };
 
   return (
-    <View className="mb-8">
+    <View className="mt-4 mb-8">
       <View className="mb-4 flex-row items-center justify-between">
         <Text className="text-2xl font-bold">Khám phá khóa học</Text>
         <Pressable

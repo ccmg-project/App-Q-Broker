@@ -1,10 +1,10 @@
 import { useRouter } from 'expo-router';
 import * as React from 'react';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
   FocusAwareStatusBar,
   Pressable,
-  SafeAreaView,
   ScrollView,
   Text,
   View,
@@ -16,13 +16,17 @@ import { COURSES } from './mock-data';
 
 export function ChuyenDeScreen() {
   const router = useRouter();
+  const insets = useSafeAreaInsets();
 
   return (
-    <SafeAreaView className="flex-1 bg-neutral-100 dark:bg-neutral-900" edges={['top']}>
+    <View className="flex-1 bg-neutral-100 dark:bg-neutral-900">
       <FocusAwareStatusBar />
 
       {/* Header */}
-      <View className="flex-row items-center border-b border-neutral-200 bg-white px-2 py-3 dark:border-neutral-700 dark:bg-neutral-800">
+      <View
+        className="flex-row items-center border-b border-neutral-200 bg-white px-2 dark:border-neutral-700 dark:bg-neutral-800"
+        style={{ paddingTop: insets.top, paddingBottom: 12 }}
+      >
         <Pressable
           onPress={() => router.back()}
           className="p-2"
@@ -65,6 +69,6 @@ export function ChuyenDeScreen() {
         <PoweredByFooter />
       </ScrollView>
 
-    </SafeAreaView>
+    </View>
   );
 }
