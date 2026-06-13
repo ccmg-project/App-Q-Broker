@@ -1,5 +1,7 @@
 import { Tabs } from 'expo-router';
+import { useColorScheme } from 'react-native';
 
+import colors from '@/components/ui/colors';
 import {
   Book as BookIcon,
   Home as HomeIcon,
@@ -7,17 +9,31 @@ import {
 } from '@/components/ui/icons';
 
 export default function TabLayout() {
+  const colorScheme = useColorScheme();
+  const isDark = colorScheme === 'dark';
+
+  const activeColor = isDark ? colors.white : colors.black;
+  const inactiveColor = isDark ? colors.white : colors.black;
+  const tabBarBackground = isDark ? colors.darkBackground : colors.white;
+
   return (
     <Tabs
       screenOptions={{
         tabBarLabelStyle: { fontSize: 11 },
+        tabBarActiveTintColor: activeColor,
+        tabBarInactiveTintColor: inactiveColor,
       }}
     >
       <Tabs.Screen
         name="index"
         options={{
           title: 'Trang chủ',
-          tabBarIcon: ({ color }) => <HomeIcon color={color} />,
+          tabBarIcon: ({ focused }) => (
+            <HomeIcon
+              color={focused ? activeColor : inactiveColor}
+              filled={focused}
+            />
+          ),
           tabBarButtonTestID: 'trang-chu-tab',
         }}
       />
@@ -27,7 +43,12 @@ export default function TabLayout() {
         options={{
           title: 'Chuyên đề',
           headerShown: false,
-          tabBarIcon: ({ color }) => <BookIcon color={color} />,
+          tabBarIcon: ({ focused }) => (
+            <BookIcon
+              color={focused ? activeColor : inactiveColor}
+              filled={focused}
+            />
+          ),
           tabBarButtonTestID: 'chuyen-de-tab',
         }}
       />
@@ -47,7 +68,13 @@ export default function TabLayout() {
         options={{
           title: 'Settings',
           headerShown: false,
-          tabBarIcon: ({ color }) => <SettingsIcon color={color} />,
+          tabBarIcon: ({ focused }) => (
+            <SettingsIcon
+              color={focused ? activeColor : inactiveColor}
+              filled={focused}
+              backgroundColor={tabBarBackground}
+            />
+          ),
           tabBarButtonTestID: 'settings-tab',
         }}
       />
