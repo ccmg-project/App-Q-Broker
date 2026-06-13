@@ -4,7 +4,7 @@ export const COURSES: Course[] = [
   {
     id: '1',
     badge: 'GRESA',
-    image: require('@/assets/courses/course-1.jpg'),
+    image: 'https://picsum.photos/seed/chuyen-de-1/600/300',
     imageSubtag: '',
     category: 'CHUYÊN ĐỀ ĐÀO TẠO',
     name: 'Chuyên đề 1: Các quy định pháp luật về  kinh doanh bất động sản',
@@ -15,7 +15,7 @@ export const COURSES: Course[] = [
   {
     id: '2',
     badge: 'GRESA',
-    image: require('@/assets/courses/course-2.jpg'),
+    image: 'https://picsum.photos/seed/chuyen-de-2/600/300',
     category: 'CHUYÊN ĐỀ ĐÀO TẠO',
     name: 'Chuyên đề 2: Các quy định pháp luật về nhà ở liên quan đến kinh doanh bất động sản',
     level: 'Cơ bản',
@@ -25,7 +25,7 @@ export const COURSES: Course[] = [
   {
     id: '3',
     badge: 'GRESA',
-    image: require('@/assets/courses/course-3.jpg'),
+    image: 'https://picsum.photos/seed/chuyen-de-3/600/300',
     category: 'CHUYÊN ĐỀ ĐÀO TẠO',
     name: 'Chuyên đề 3: Pháp luật về công chứng liên quan đến kinh doanh bất động sản',
     level: 'Cơ bản',
@@ -35,7 +35,7 @@ export const COURSES: Course[] = [
   {
     id: '4',
     badge: 'GRESA',
-    image: require('@/assets/courses/course-4.jpg'),
+    image: 'https://picsum.photos/seed/chuyen-de-4/600/300',
     category: 'CHUYÊN ĐỀ ĐÀO TẠO',
     name: 'Chuyên đề 4: Các quy định về thuế và phí trong kinh doanh bất động sản',
     level: 'Cơ bản',

@@ -15,11 +15,11 @@ export function CourseCard({
     <Pressable
       onPress={onPress}
       style={{ aspectRatio: 2 }}
-      className="mx-4 mb-4 overflow-hidden rounded-2xl shadow-sm"
+      className="overflow-hidden rounded-2xl shadow-sm"
     >
       {/* Ảnh nền lấp đầy toàn bộ box trên mọi kích thước màn hình */}
       <Image
-        source={item.image}
+        source={{ uri: item.image }}
         contentFit="cover"
         className="absolute inset-0 size-full"
       />

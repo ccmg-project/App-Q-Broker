@@ -1,10 +1,9 @@
 import type * as React from 'react';
-import type { ImageSourcePropType } from 'react-native';
 
 export type Course = {
   id: string;
   badge: string;
-  image: ImageSourcePropType;
+  image: string;
   imageSubtag?: string;
   category: string;
   name: string;
