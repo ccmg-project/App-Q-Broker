@@ -10,16 +10,6 @@ import {
   Settings as SettingsIcon,
 } from '@/components/ui/icons';
 
-const HIDDEN_SCREENS = [
-  'chuyen-de-chi-tiet/[id]',
-  'bai-hoc-ly-thuyet/[id]',
-  'trac-nghiem-chi-tiet/[id]',
-  'lam-bai-kiem-tra/[id]',
-  'ket-qua-trac-nghiem/[id]',
-  'chi-tiet-trac-nghiem/[id]',
-  'tu-luan-chi-tiet/[id]',
-] as const;
-
 export default function TabLayout() {
   const colorScheme = useColorScheme();
   const isDark = colorScheme === 'dark';
@@ -108,9 +98,6 @@ export default function TabLayout() {
         }}
       />
 
-      {HIDDEN_SCREENS.map(name => (
-        <Tabs.Screen key={name} name={name} options={{ href: null, headerShown: false }} />
-      ))}
     </Tabs>
   );
 }

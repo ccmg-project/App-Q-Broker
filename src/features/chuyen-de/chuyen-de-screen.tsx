@@ -19,7 +19,7 @@ export function ChuyenDeScreen() {
   const insets = useSafeAreaInsets();
 
   return (
-    <View className="flex-1 bg-neutral-100 dark:bg-neutral-900">
+    <View className="flex-1">
       <FocusAwareStatusBar />
 
       {/* Header */}
@@ -60,7 +60,7 @@ export function ChuyenDeScreen() {
               item={item}
               onPress={() =>
                 router.push({
-                  pathname: '/chuyen-de-chi-tiet/[id]',
+                  pathname: '/chuyen-de/chi-tiet/[id]',
                   params: { id: item.id },
                 })}
             />

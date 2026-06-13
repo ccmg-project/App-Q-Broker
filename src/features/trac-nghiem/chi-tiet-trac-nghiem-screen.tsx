@@ -33,7 +33,7 @@ export function ChiTietTracNghiemScreen() {
 
   if (!exam || !currentQuestion) {
     return (
-      <View className="flex-1 items-center justify-center bg-[#eef3f8]">
+      <View className="flex-1 items-center justify-center">
         <Text className="text-neutral-500">Không tìm thấy đề thi.</Text>
       </View>
     );
@@ -51,7 +51,7 @@ export function ChiTietTracNghiemScreen() {
   );
 
   return (
-    <View className="flex-1 bg-[#eef3f8] dark:bg-neutral-900">
+    <View className="flex-1">
       <FocusAwareStatusBar />
 
       <ScreenHeader title="Chi tiết trắc nghiệm" onBack={() => router.back()} />

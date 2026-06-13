@@ -28,7 +28,7 @@ export function TuLuanScreen() {
   }, [activeCategory, search]);
 
   return (
-    <View className="flex-1 bg-neutral-100 dark:bg-neutral-900">
+    <View className="flex-1">
       <FocusAwareStatusBar />
 
       {/* Header + Search – cùng 1 block trắng */}
@@ -71,7 +71,7 @@ export function TuLuanScreen() {
             item={item}
             onPress={() =>
               router.push({
-                pathname: '/tu-luan-chi-tiet/[id]',
+                pathname: '/tu-luan/chi-tiet/[id]',
                 params: {
                   id: item.id,
                   category: activeCategory,

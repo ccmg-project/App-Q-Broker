@@ -31,14 +31,14 @@ export function ChiTietTuLuanScreen() {
 
   if (!currentQuestion) {
     return (
-      <View className="flex-1 items-center justify-center bg-neutral-100 dark:bg-neutral-900">
+      <View className="flex-1 items-center justify-center">
         <Text className="text-neutral-500">Không tìm thấy câu hỏi.</Text>
       </View>
     );
   }
 
   return (
-    <View className="flex-1 bg-neutral-100 dark:bg-neutral-900">
+    <View className="flex-1">
       <FocusAwareStatusBar />
 
       {/* Header */}

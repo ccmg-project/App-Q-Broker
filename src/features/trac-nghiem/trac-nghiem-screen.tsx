@@ -39,7 +39,7 @@ export function TracNghiemScreen() {
   ).length;
 
   return (
-    <View className="flex-1 bg-neutral-100 dark:bg-neutral-900">
+    <View className="flex-1">
       <FocusAwareStatusBar />
 
       {/* Header */}
@@ -93,7 +93,7 @@ export function TracNghiemScreen() {
             item={item}
             onPress={() =>
               router.push({
-                pathname: '/trac-nghiem-chi-tiet/[id]',
+                pathname: '/trac-nghiem/chi-tiet/[id]',
                 params: { id: item.id },
               })}
           />

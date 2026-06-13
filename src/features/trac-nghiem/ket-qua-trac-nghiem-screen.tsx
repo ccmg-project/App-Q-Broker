@@ -43,14 +43,14 @@ export function KetQuaTracNghiemScreen() {
 
   if (!exam) {
     return (
-      <View className="flex-1 items-center justify-center bg-[#eef3f8]">
+      <View className="flex-1 items-center justify-center">
         <Text className="text-neutral-500">Không tìm thấy đề thi.</Text>
       </View>
     );
   }
 
   return (
-    <View className="flex-1 bg-[#f5f5f5] dark:bg-neutral-900">
+    <View className="flex-1">
       <FocusAwareStatusBar />
 
       <ScreenHeader title="Kết quả trắc nghiệm" onBack={() => router.back()} />
@@ -71,10 +71,10 @@ export function KetQuaTracNghiemScreen() {
 
       <ResultActions
         onRetry={() =>
-          router.replace({ pathname: '/lam-bai-kiem-tra/[id]', params: { id: exam.id } })}
+          router.replace({ pathname: '/trac-nghiem/lam-bai-kiem-tra/[id]', params: { id: exam.id } })}
         onReview={() =>
           router.push({
-            pathname: '/chi-tiet-trac-nghiem/[id]',
+            pathname: '/trac-nghiem/xem-lai/[id]',
             params: { id: exam.id, answers: answersParam ?? '{}' },
           })}
         onShareZalo={() => {

@@ -2,6 +2,7 @@ import type { AnswerOption } from '../../types';
 
 import * as React from 'react';
 import { Pressable, Text, View } from '@/components/ui';
+import { Speaker } from '@/components/ui/icons';
 
 type AnswerOptionRowProps = {
   option: AnswerOption;
@@ -28,7 +29,9 @@ export function AnswerOptionRow({ option, selected, onPress }: AnswerOptionRowPr
       </View>
       <Text className="flex-1 text-sm text-neutral-800 dark:text-white">{option.text}</Text>
       <Pressable className="ml-2 p-1" hitSlop={8}>
-        <Text className="text-base text-neutral-400">🔊</Text>
+        <Text className="text-base text-neutral-400">
+          <Speaker />
+        </Text>
       </Pressable>
     </Pressable>
   );

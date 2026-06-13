@@ -3,6 +3,7 @@ import type { Question } from '../../types';
 import * as React from 'react';
 
 import { Pressable, Text, View } from '@/components/ui';
+import { Speaker } from '@/components/ui/icons';
 import { AnswerOptionRow } from './answer-option-row';
 
 type QuestionCardProps = {
@@ -26,7 +27,9 @@ export function QuestionCard({ question, selectedKey, onSelect }: QuestionCardPr
           :
         </Text>
         <Pressable hitSlop={8}>
-          <Text className="text-base text-neutral-400">🔊</Text>
+          <Text className="text-base text-neutral-400">
+            <Speaker />
+          </Text>
         </Pressable>
       </View>
 
@@ -36,7 +39,7 @@ export function QuestionCard({ question, selectedKey, onSelect }: QuestionCardPr
           {question.text}
         </Text>
         <Pressable className="absolute right-3 bottom-3" hitSlop={8}>
-          <Text className="text-base text-neutral-400">🔊</Text>
+          <Speaker />
         </Pressable>
       </View>
 

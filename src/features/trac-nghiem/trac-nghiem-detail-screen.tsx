@@ -19,14 +19,14 @@ export function TracNghiemDetailScreen() {
 
   if (!exam) {
     return (
-      <View className="flex-1 items-center justify-center bg-neutral-100">
+      <View className="flex-1 items-center justify-center">
         <Text className="text-neutral-500">Không tìm thấy đề thi.</Text>
       </View>
     );
   }
 
   return (
-    <View className="flex-1 bg-[#eef3f8] dark:bg-neutral-900">
+    <View className="flex-1">
       <FocusAwareStatusBar />
 
       <ScreenHeader
@@ -42,7 +42,7 @@ export function TracNghiemDetailScreen() {
           uri={exam.image ?? `https://picsum.photos/seed/exam-${exam.id}/600/300`}
         />
 
-        <Text className="mx-4 mt-4 text-xl font-bold text-neutral-900 dark:text-white">
+        <Text className="mx-4 mt-4 text-xl font-bold">
           {exam.title}
         </Text>
 
@@ -57,7 +57,7 @@ export function TracNghiemDetailScreen() {
       <StartExamButton
         onPress={() =>
           router.push({
-            pathname: '/lam-bai-kiem-tra/[id]',
+            pathname: '/trac-nghiem/lam-bai-kiem-tra/[id]',
             params: { id: exam.id },
           })}
       />
