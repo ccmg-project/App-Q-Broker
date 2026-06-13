@@ -61,8 +61,8 @@ export function ExploreCourses() {
   };
 
   return (
-    <View className="mb-8">
-      <View className="mb-4 flex-row items-center justify-between px-4">
+    <View className="mt-4 mb-8">
+      <View className="mb-4 flex-row items-center justify-between">
         <Text className="text-2xl font-bold">Khám phá khóa học</Text>
         <Pressable
           accessibilityRole="button"
@@ -74,7 +74,7 @@ export function ExploreCourses() {
       </View>
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false} className="mb-4">
-        <View className="flex-row gap-2 px-4">
+        <View className="flex-row gap-2">
           {FILTERS.map(filter => (
             <Pressable
               key={filter}
@@ -104,7 +104,7 @@ export function ExploreCourses() {
 
       {courses.length > 0
         ? (
-            <View className="gap-4 px-4">
+            <View className="gap-4">
               {courses.map(course => (
                 <CourseCard
                   key={course.id}
