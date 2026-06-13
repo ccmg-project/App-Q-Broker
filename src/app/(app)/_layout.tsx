@@ -17,6 +17,7 @@ const HIDDEN_SCREENS = [
   'lam-bai-kiem-tra/[id]',
   'ket-qua-trac-nghiem/[id]',
   'chi-tiet-trac-nghiem/[id]',
+  'tu-luan-chi-tiet/[id]',
 ] as const;
 
 export default function TabLayout() {

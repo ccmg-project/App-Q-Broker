@@ -1,1 +1,1 @@
-export { ChuyenDeScreen as default } from '@/features/chuyen-de/chuyen-de-screen';
+export { TuLuanScreen as default } from '@/features/tu-luan/tu-luan-screen';
