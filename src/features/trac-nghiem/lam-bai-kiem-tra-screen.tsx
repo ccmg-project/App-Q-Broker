@@ -4,6 +4,7 @@ import { ScrollView } from 'react-native';
 
 import { FocusAwareStatusBar, Pressable, Text, View } from '@/components/ui';
 
+import { Bookmark, Speaker } from '@/components/ui/icons';
 import { ExamHeaderBar } from './components/lam-bai/exam-header-bar';
 import { QuestionCard } from './components/lam-bai/question-card';
 import { QuestionNavBar } from './components/shared/question-nav-bar';
@@ -35,7 +36,7 @@ export function LamBaiKiemTraScreen() {
 
   function handleSubmit() {
     router.replace({
-      pathname: '/ket-qua-trac-nghiem/[id]',
+      pathname: '/trac-nghiem/ket-qua/[id]',
       params: {
         id: exam!.id,
         answers: JSON.stringify(answers),
@@ -58,16 +59,20 @@ export function LamBaiKiemTraScreen() {
         <Text className="text-base">☰</Text>
       </Pressable>
       <Pressable className="size-11 items-center justify-center rounded-2xl bg-[#dce9f5]" hitSlop={4}>
-        <Text className="text-base">🔊</Text>
+        <Text className="text-base">
+          <Speaker />
+        </Text>
       </Pressable>
       <Pressable className="size-11 items-center justify-center rounded-2xl bg-[#dce9f5]" hitSlop={4}>
-        <Text className="text-base">🔖</Text>
+        <Text className="text-base">
+          <Bookmark />
+        </Text>
       </Pressable>
     </>
   );
 
   return (
-    <View className="flex-1 bg-[#eef3f8] dark:bg-neutral-900">
+    <View className="flex-1">
       <FocusAwareStatusBar />
 
       <ExamHeaderBar

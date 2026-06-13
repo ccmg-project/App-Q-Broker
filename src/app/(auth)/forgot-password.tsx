@@ -1,1 +1,3 @@
-export { ForgotPasswordScreen as default } from '@/features/auth/forgot-password-screen';
+import { ForgotPasswordScreen } from '@/features/auth/forgot-password-screen';
+
+export default ForgotPasswordScreen;

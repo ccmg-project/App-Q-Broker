@@ -15,32 +15,34 @@ import { ThemeItem } from './components/theme-item';
 export function SettingsScreen() {
   return (
     <>
-      <FocusAwareStatusBar />
+      <View className="flex-1">
+        <FocusAwareStatusBar />
 
-      <ScrollView>
-        <View className="flex-1 px-4 pt-16">
-          <Text className="text-xl font-bold">
-            {translate('settings.title')}
-          </Text>
-          <SettingsContainer title="settings.generale">
-            <LanguageItem />
-            <ThemeItem />
-          </SettingsContainer>
-
-          <SettingsContainer title="settings.about">
-            <SettingsItem
-              text="settings.version"
-              value={Env.EXPO_PUBLIC_VERSION}
-            />
-          </SettingsContainer>
-
-          <View className="my-8">
-            <SettingsContainer>
-              <SettingsItem text="settings.logout" />
+        <ScrollView>
+          <View className="flex-1 px-4 pt-16">
+            <Text className="text-xl font-bold">
+              {translate('settings.title')}
+            </Text>
+            <SettingsContainer title="settings.generale">
+              <LanguageItem />
+              <ThemeItem />
             </SettingsContainer>
+
+            <SettingsContainer title="settings.about">
+              <SettingsItem
+                text="settings.version"
+                value={Env.EXPO_PUBLIC_VERSION}
+              />
+            </SettingsContainer>
+
+            <View className="my-8">
+              <SettingsContainer>
+                <SettingsItem text="settings.logout" />
+              </SettingsContainer>
+            </View>
           </View>
-        </View>
-      </ScrollView>
+        </ScrollView>
+      </View>
     </>
   );
 }

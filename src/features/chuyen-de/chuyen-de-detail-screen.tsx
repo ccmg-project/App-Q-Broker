@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import * as React from 'react';
 import { ScrollView } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
   FocusAwareStatusBar,
@@ -18,21 +18,32 @@ import { PoweredByFooter } from './components/powered-by-footer';
 
 export function ChuyenDeDetailScreen() {
   const router = useRouter();
+  const insets = useSafeAreaInsets();
   const [showDevNotice, setShowDevNotice] = React.useState(false);
 
   return (
-    <SafeAreaView className="flex-1 bg-neutral-100 dark:bg-neutral-900" edges={['top']}>
+    <View className="flex-1">
       <FocusAwareStatusBar />
 
       {/* Header */}
-      <View className="flex-row items-center bg-white px-4 py-3 dark:bg-neutral-800">
-        <Pressable onPress={() => router.navigate('/chuyen-de')} className="mr-2 p-1" hitSlop={8}>
-          <Text className="text-xl text-blue-800 dark:text-blue-400">←</Text>
+      <View
+        className="flex-row items-center border-b border-neutral-200 bg-white px-2 dark:border-neutral-700 dark:bg-neutral-800"
+        style={{ paddingTop: insets.top, paddingBottom: 12 }}
+      >
+        <Pressable onPress={() => router.navigate('/chuyen-de')} className="p-2" hitSlop={8}>
+          <Text className="text-lg text-neutral-800 dark:text-white">←</Text>
         </Pressable>
-        <Text className="flex-1 text-center text-base font-bold text-blue-900 dark:text-white">
+        <Text className="flex-1 text-center text-base font-semibold text-neutral-900 dark:text-white">
           Chuyên đề 1
         </Text>
-        <View className="w-10" />
+        <View className="flex-row items-center">
+          <Pressable className="p-2" hitSlop={8}>
+            <Text className="text-sm text-neutral-600 dark:text-neutral-300">•••</Text>
+          </Pressable>
+          <Pressable onPress={() => router.navigate('/chuyen-de')} className="p-2" hitSlop={8}>
+            <Text className="text-base text-neutral-600 dark:text-neutral-300">✕</Text>
+          </Pressable>
+        </View>
       </View>
 
       <ScrollView contentContainerStyle={{ paddingBottom: 40 }}>
@@ -55,7 +66,7 @@ export function ChuyenDeDetailScreen() {
           subtitle="Học tập các quy định pháp luật chi tiết"
           onPress={() =>
             router.push({
-              pathname: '/bai-hoc-ly-thuyet/[id]',
+              pathname: '/chuyen-de/bai-hoc-ly-thuyet/[id]',
               params: { id: '1' },
             })}
         />
@@ -75,6 +86,6 @@ export function ChuyenDeDetailScreen() {
         visible={showDevNotice}
         onClose={() => setShowDevNotice(false)}
       />
-    </SafeAreaView>
+    </View>
   );
 }

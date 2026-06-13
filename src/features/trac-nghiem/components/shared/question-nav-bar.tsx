@@ -40,7 +40,7 @@ export function QuestionNavBar({
         }`}
       >
         <Text className={`text-sm font-medium ${isFirst ? 'text-neutral-400' : 'text-[#2E3C4B]'}`}>
-          {'< Prev'}
+          {'< Trước'}
         </Text>
       </Pressable>
 
@@ -58,7 +58,7 @@ export function QuestionNavBar({
         }`}
       >
         <Text className={`text-sm font-medium ${isLast ? 'text-neutral-400' : 'text-[#2E3C4B]'}`}>
-          {'Next >'}
+          {'Tiếp >'}
         </Text>
       </Pressable>
     </View>
