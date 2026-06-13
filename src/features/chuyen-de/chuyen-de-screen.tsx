@@ -1,11 +1,11 @@
 import { useRouter } from 'expo-router';
 import * as React from 'react';
-import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
   FocusAwareStatusBar,
-  List,
   Pressable,
+  SafeAreaView,
+  ScrollView,
   Text,
   View,
 } from '@/components/ui';
@@ -46,24 +46,24 @@ export function ChuyenDeScreen() {
           </Pressable>
         </View>
       </View>
-
-      {/* Course List */}
-      <List
-        data={COURSES}
-        keyExtractor={item => item.id}
-        renderItem={({ item }) => (
-          <CourseCard
-            item={item}
-            onPress={() =>
-              router.push({
-                pathname: '/chuyen-de-chi-tiet/[id]',
-                params: { id: item.id },
-              })}
-          />
-        )}
-        ListFooterComponent={<PoweredByFooter />}
-        contentContainerStyle={{ paddingTop: 16, paddingBottom: 32 }}
-      />
+      <ScrollView
+        contentContainerStyle={{ paddingVertical: 16, paddingBottom: 32 }}
+        className="px-4"
+      >
+        {COURSES.map(item => (
+          <View key={item.id} className="mb-3">
+            <CourseCard
+              item={item}
+              onPress={() =>
+                router.push({
+                  pathname: '/chuyen-de-chi-tiet/[id]',
+                  params: { id: item.id },
+                })}
+            />
+          </View>
+        ))}
+        <PoweredByFooter />
+      </ScrollView>
 
     </SafeAreaView>
   );
