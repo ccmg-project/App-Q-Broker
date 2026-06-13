@@ -16,11 +16,11 @@ export function NotificationBanner({ onPress }: NotificationBannerProps) {
         <Text className="text-xs font-medium text-[#5D4037] dark:text-[#5D4037]">
           ☕ Ủng hộ phát triển ứng dụng{" "}
           <Text
-            className="text-xs font-bold text-[#2F80ED] dark:text-[#2F80ED] underline"
+            className="text-xs font-bold text-[#2F80ED] underline dark:text-[#2F80ED]"
             onPress={onPress}
           >
             Ủng hộ ngay
-          </Text>
+          </Text>{" "}
         </Text>
       </View>
     </View>
