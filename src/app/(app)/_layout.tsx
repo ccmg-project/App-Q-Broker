@@ -34,12 +34,12 @@ export default function TabLayout() {
 
       <Tabs.Screen
         name="chuyen-de-chi-tiet/[id]"
-        options={{ href: null }}
+        options={{ href: null, headerShown: false }}
       />
 
       <Tabs.Screen
         name="bai-hoc-ly-thuyet/[id]"
-        options={{ href: null }}
+        options={{ href: null, headerShown: false }}
       />
 
       <Tabs.Screen
