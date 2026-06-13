@@ -48,7 +48,7 @@ importers:
         specifier: ^15.0.8
         version: 15.0.9(expo@54.0.35)
       expo-dev-client:
-        specifier: ~6.0.20
+        specifier: ~6.0.21
         version: 6.0.21(expo@54.0.35)
       expo-font:
         specifier: ~14.0.11
