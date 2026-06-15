@@ -15,6 +15,7 @@ export * from './headphone';
 export * from './home';
 export * from './language';
 export * from './lock-mark';
+export * from './menu';
 export * from './message';
 export * from './pen-line';
 export * from './pen-on-paper';

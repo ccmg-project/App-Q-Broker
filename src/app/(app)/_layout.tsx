@@ -31,6 +31,7 @@ export default function TabLayout() {
         name="index"
         options={{
           title: 'Trang chủ',
+          headerShown: false,
           tabBarIcon: ({ focused }) => (
             <HomeIcon color={focused ? activeColor : inactiveColor} filled={focused} />
           ),
