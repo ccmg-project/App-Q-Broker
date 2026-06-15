@@ -8,6 +8,7 @@ export * from './check';
 export * from './chevron';
 export * from './clipboard-check';
 export * from './clock';
+export * from './document';
 export * from './essay';
 export * from './feed';
 export * from './filter';
