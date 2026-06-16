@@ -84,9 +84,15 @@
   "settings": {
     "about": "Về ứng dụng",
     "app_name": "Tên ứng dụng",
+    "customer": {
+      "invite": "Mời bạn bè",
+      "support": "Chăm sóc khách hàng",
+      "survey": "Đóng góp ý kiến"
+    },
     "english": "Tiếng Anh",
     "generale": "Chung",
     "github": "GitHub",
+    "guide": "Hướng dẫn sử dụng",
     "language": "Ngôn ngữ",
     "links": "Liên kết",
     "logout": "Đăng xuất",

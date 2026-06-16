@@ -14,7 +14,7 @@ type AvatarProps = {
   onPress?: () => void;
 };
 
-export const ProfileHeader: React.FC<AvatarProps> = ({
+export const Avatar: React.FC<AvatarProps> = ({
   src,
   name,
   userId,

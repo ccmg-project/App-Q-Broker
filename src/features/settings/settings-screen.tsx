@@ -1,48 +1,105 @@
 import Env from 'env';
-
-import {
-  FocusAwareStatusBar,
-  ScrollView,
-  Text,
-  View,
-} from '@/components/ui';
+import * as React from 'react';
+import { useColorScheme } from 'react-native';
+import { FocusAwareStatusBar, ScrollView, Text, View } from '@/components/ui';
+import { ClipboardCheck, Headphone } from '@/components/ui/icons';
+import { Essay } from '@/components/ui/icons/essay';
+import { Info } from '@/components/ui/icons/info';
+import { Play } from '@/components/ui/icons/play';
+import { UserPlus } from '@/components/ui/icons/user-plus';
 import { translate } from '@/lib/i18n';
+import { Avatar } from './components/avatar';
 import { LanguageItem } from './components/language-item';
 import { SettingsContainer } from './components/settings-container';
 import { SettingsItem } from './components/settings-item';
 import { ThemeItem } from './components/theme-item';
 
-export function SettingsScreen() {
+// Helper component to keep icons organized and drastically reduce function lines
+function RenderIcon({
+  IconComponent,
+  isDark,
+}: {
+  IconComponent: React.ComponentType<any>;
+  isDark: boolean;
+}) {
   return (
-    <>
-      <View className="flex-1">
-        <FocusAwareStatusBar />
+    <IconComponent
+      width={20}
+      height={20}
+      color={isDark ? '#D4D4D4' : '#334155'}
+    />
+  );
+}
 
-        <ScrollView>
-          <View className="flex-1 px-4 pt-16">
-            <Text className="text-xl font-bold">
-              {translate('settings.title')}
-            </Text>
-            <SettingsContainer title="settings.generale">
-              <LanguageItem />
-              <ThemeItem />
-            </SettingsContainer>
+export function SettingsScreen() {
+  const isDark = useColorScheme() === 'dark';
 
-            <SettingsContainer title="settings.about">
+  return (
+    <View className="flex-1">
+      <FocusAwareStatusBar />
+      <ScrollView>
+        <View className="flex-1 px-4 pt-12">
+          <Avatar
+            name="John Doe"
+            userId="847294"
+            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80"
+            onPress={() => console.log('Profile avatar pressed')}
+            onCopyId={() => console.log('ID copied')}
+          />
+
+          <Text className="mt-4 text-xl font-bold">
+            {translate('settings.title')}
+          </Text>
+
+          <SettingsContainer title="settings.generale">
+            <LanguageItem />
+            <ThemeItem />
+          </SettingsContainer>
+
+          <SettingsContainer title="settings.about">
+            <SettingsItem
+              text="settings.version"
+              value={Env.EXPO_PUBLIC_VERSION}
+              icon={<RenderIcon IconComponent={Info} isDark={isDark} />}
+            />
+            <SettingsItem
+              text="settings.terms"
+              showArrow={true}
+              icon={<RenderIcon IconComponent={Essay} isDark={isDark} />}
+            />
+          </SettingsContainer>
+
+          <SettingsContainer title="settings.support">
+            <SettingsItem
+              text="settings.customer.support"
+              showArrow={true}
+              icon={<RenderIcon IconComponent={Headphone} isDark={isDark} />}
+            />
+            <SettingsItem
+              text="settings.customer.invite"
+              showArrow={true}
+              icon={<RenderIcon IconComponent={UserPlus} isDark={isDark} />}
+            />
+            <SettingsItem
+              text="settings.customer.survey"
+              showArrow={true}
+              icon={
+                <RenderIcon IconComponent={ClipboardCheck} isDark={isDark} />
+              }
+            />
+          </SettingsContainer>
+
+          <View className="my-8">
+            <SettingsContainer>
               <SettingsItem
-                text="settings.version"
-                value={Env.EXPO_PUBLIC_VERSION}
+                text="settings.guide"
+                icon={<RenderIcon IconComponent={Play} isDark={isDark} />}
               />
+              <SettingsItem text="settings.logout" />
             </SettingsContainer>
-
-            <View className="my-8">
-              <SettingsContainer>
-                <SettingsItem text="settings.logout" />
-              </SettingsContainer>
-            </View>
           </View>
-        </ScrollView>
-      </View>
-    </>
+        </View>
+      </ScrollView>
+    </View>
   );
 }
