@@ -84,9 +84,15 @@
   "settings": {
     "about": "About",
     "app_name": "App Name",
+    "customer": {
+      "invite": "Invite friend",
+      "support": "Customer Service",
+      "survey": "Feedback"
+    },
     "english": "English",
     "generale": "General",
     "github": "Github",
+    "guide": "How to use",
     "language": "Language",
     "links": "Links",
     "logout": "Logout",
