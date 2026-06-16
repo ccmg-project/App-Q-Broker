@@ -31,6 +31,7 @@ export default function TabLayout() {
         name="index"
         options={{
           title: 'Trang chủ',
+          headerShown: false,
           tabBarIcon: ({ focused }) => (
             <HomeIcon color={focused ? activeColor : inactiveColor} filled={focused} />
           ),
@@ -95,6 +96,15 @@ export default function TabLayout() {
             />
           ),
           tabBarButtonTestID: 'settings-tab',
+        }}
+      />
+
+      {/* Mở từ menu trang chủ — ẩn khỏi thanh tab nhưng vẫn điều hướng được */}
+      <Tabs.Screen
+        name="lich-su"
+        options={{
+          href: null,
+          headerShown: false,
         }}
       />
 
