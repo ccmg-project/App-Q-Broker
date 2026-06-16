@@ -33,8 +33,12 @@ export default function TabLayout() {
           name="index"
           options={{
             title: 'Trang chủ',
+            headerShown: false,
             tabBarIcon: ({ focused }) => (
-              <HomeIcon color={focused ? activeColor : inactiveColor} filled={focused} />
+              <HomeIcon
+                color={focused ? activeColor : inactiveColor}
+                filled={focused}
+              />
             ),
             tabBarButtonTestID: 'trang-chu-tab',
           }}
@@ -46,7 +50,10 @@ export default function TabLayout() {
             title: 'Chuyên đề',
             headerShown: false,
             tabBarIcon: ({ focused }) => (
-              <BookIcon color={focused ? activeColor : inactiveColor} filled={focused} />
+              <BookIcon
+                color={focused ? activeColor : inactiveColor}
+                filled={focused}
+              />
             ),
             tabBarButtonTestID: 'chuyen-de-tab',
           }}
@@ -100,7 +107,16 @@ export default function TabLayout() {
           }}
         />
 
+        {/* Mở từ menu trang chủ — ẩn khỏi thanh tab nhưng vẫn điều hướng được */}
+        <Tabs.Screen
+          name="lich-su"
+          options={{
+            href: null,
+            headerShown: false,
+          }}
+        />
       </Tabs>
+
       <AiAssistant />
     </>
   );
