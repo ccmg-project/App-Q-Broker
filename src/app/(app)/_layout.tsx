@@ -99,6 +99,15 @@ export default function TabLayout() {
         }}
       />
 
+      {/* Mở từ menu trang chủ — ẩn khỏi thanh tab nhưng vẫn điều hướng được */}
+      <Tabs.Screen
+        name="lich-su"
+        options={{
+          href: null,
+          headerShown: false,
+        }}
+      />
+
     </Tabs>
   );
 }

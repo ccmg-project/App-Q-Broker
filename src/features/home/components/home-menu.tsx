@@ -1,11 +1,13 @@
 import type { ComponentType } from 'react';
 import type { SvgProps } from 'react-native-svg';
 
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Modal as RNModal } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useUniwind } from 'uniwind';
 
+import { PoweredByFooter } from '@/components/powered-by-footer';
 import { colors, Image, Pressable, ScrollView, Text, View } from '@/components/ui';
 import {
   Bookmark,
@@ -28,9 +30,15 @@ type HomeMenuProps = {
 
 export function HomeMenu({ visible, onClose, userName = 'Khách', avatar }: HomeMenuProps) {
   const insets = useSafeAreaInsets();
+  const router = useRouter();
   const { theme } = useUniwind();
   const iconColor = theme === 'dark' ? colors.neutral[300] : colors.neutral[600];
   const [devModalVisible, setDevModalVisible] = useState(false);
+
+  const goToHistory = () => {
+    onClose();
+    router.push('/lich-su');
+  };
 
   return (
     <RNModal visible={visible} animationType="slide" onRequestClose={onClose}>
@@ -84,13 +92,15 @@ export function HomeMenu({ visible, onClose, userName = 'Khách', avatar }: Home
             <MenuCard
               icon={Clock}
               label={translate('home.menuHistory')}
-              onPress={onClose}
+              onPress={goToHistory}
             />
           </View>
 
           <Text className="mt-8 text-center text-sm text-neutral-400 dark:text-neutral-500">
             {translate('home.version', { version: APP_VERSION })}
           </Text>
+
+          <PoweredByFooter className="mt-6 items-center" />
         </ScrollView>
 
         {/* Thông báo tính năng đang phát triển (Flashcard, Từ điển) */}

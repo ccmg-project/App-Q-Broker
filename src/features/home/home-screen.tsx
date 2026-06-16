@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+import { PoweredByFooter } from '@/components/powered-by-footer';
 import {
   FocusAwareStatusBar,
   ScrollView,
@@ -38,6 +39,8 @@ export function HomeScreen() {
           <NavigationGrid />
 
           <ExploreCourses />
+
+          <PoweredByFooter className="items-center pb-6" />
         </View>
       </ScrollView>
 
