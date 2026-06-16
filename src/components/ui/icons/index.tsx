@@ -1,4 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
+export * from './ai-gear';
+export * from './ai-robot';
 export * from './arrow-right';
 export * from './bell';
 export * from './book';
