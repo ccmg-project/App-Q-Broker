@@ -1,3 +1,3 @@
-import { ChiTietTuLuanScreen } from '@/features/tu-luan/chi-tiet-tu-luan-screen';
+import { EssayQuestionDetailScreen } from '@/features/essay-exam/screens/essay-question-detail-screen';
 
-export default ChiTietTuLuanScreen;
+export default EssayQuestionDetailScreen;
