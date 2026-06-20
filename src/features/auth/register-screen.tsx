@@ -3,9 +3,9 @@ import * as React from 'react';
 import { FocusAwareStatusBar, View } from '@/components/ui';
 import { LockMark } from '@/components/ui/icons';
 import { translate } from '@/lib/i18n';
-import googleIcon from '../../../assets/google.svg';
-import linkedinIcon from '../../../assets/linkedin.svg';
-import twitterIcon from '../../../assets/twitter.svg';
+import googleIcon from '../../../assets/social/google.svg';
+import linkedinIcon from '../../../assets/social/linkedin.svg';
+import twitterIcon from '../../../assets/social/twitter.svg';
 import {
   AuthBackground,
   AuthHeader,

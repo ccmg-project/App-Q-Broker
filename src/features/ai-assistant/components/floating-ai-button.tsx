@@ -9,8 +9,8 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { View } from '@/components/ui';
-import { AiGear as AiGearIcon } from '@/components/ui/icons';
+import { Image, View } from '@/components/ui';
+import botIcon from '../../../../assets/BOT_Final.png';
 
 const SIZE = 56;
 const MARGIN = 16;
@@ -123,8 +123,13 @@ export function FloatingAiButton({
           animatedStyle,
         ]}
       >
-        <View className="size-14 items-center justify-center rounded-full bg-neutral-400/20">
-          <AiGearIcon width={44} height={44} color="#6b7280" />
+        <View className="size-12 items-center justify-center rounded-full">
+          <Image
+            className="size-20"
+            contentFit="contain"
+            source={botIcon}
+            testID="ai-button"
+          />
         </View>
       </Animated.View>
     </GestureDetector>

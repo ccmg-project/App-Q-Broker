@@ -1,7 +1,7 @@
 import type { ImageProps } from 'react-native';
 import { Image as RNImage } from 'react-native';
 
-const bgAuth = require('../../../../assets/bg-auth.png');
+const bgAuth = require('../../../../assets/auth/bg-auth.png');
 
 type Props = {
   testID: string;

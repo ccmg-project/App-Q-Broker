@@ -36,7 +36,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   slug: 'qbroker',
   version: Env.EXPO_PUBLIC_VERSION.toString(),
   orientation: 'portrait',
-  icon: './assets/icon.png',
+  icon: './assets/logo/qbroker.png',
   userInterfaceStyle: 'automatic',
   newArchEnabled: true,
   updates: {
@@ -55,22 +55,19 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   },
   android: {
     adaptiveIcon: {
-      foregroundImage: './assets/adaptive-icon.png',
+      foregroundImage: './assets/logo/qbroker.png',
       backgroundColor: '#2E3C4B',
     },
     package: Env.EXPO_PUBLIC_PACKAGE,
   },
   web: {
-    favicon: './assets/favicon.png',
+    favicon: './assets/logo/qbroker.png',
     bundler: 'metro',
   },
   plugins: [
     [
       'expo-build-properties',
       {
-        android: {
-          newArchEnabled: true,
-        },
         ios: {
           newArchEnabled: true,
         },
@@ -80,7 +77,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       'expo-splash-screen',
       {
         backgroundColor: '#2E3C4B',
-        image: './assets/splash-icon.png',
+        image: './assets/logo/qbroker.png',
         imageWidth: 150,
       },
     ],

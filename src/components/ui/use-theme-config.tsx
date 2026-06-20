@@ -12,11 +12,11 @@ const DarkTheme: Theme = {
   ..._DarkTheme,
   colors: {
     ..._DarkTheme.colors,
-    primary: colors.primary[200],
-    background: colors.darkBackground,
-    text: colors.charcoal[100],
-    border: colors.charcoal[500],
-    card: colors.charcoal[850],
+    primary: colors.primary[500],
+    background: colors.background.navy,
+    text: colors.text.white,
+    border: colors.gray[600],
+    card: colors.gray[800],
   },
 };
 
@@ -24,8 +24,11 @@ const LightTheme: Theme = {
   ...DefaultTheme,
   colors: {
     ...DefaultTheme.colors,
-    primary: colors.primary[900],
-    background: colors.lightBackground,
+    primary: colors.primary[500],
+    background: colors.brand.background,
+    text: colors.text.primary,
+    border: colors.gray[200],
+    card: colors.background.primary,
   },
 };
 

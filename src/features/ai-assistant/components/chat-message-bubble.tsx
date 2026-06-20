@@ -1,8 +1,8 @@
 import type { ChatMessage } from '@/features/ai-assistant/types';
 import { twMerge } from 'tailwind-merge';
 
-import { colors, Text, View } from '@/components/ui';
-import { AiRobot as AiRobotIcon } from '@/components/ui/icons';
+import { Image, Text, View } from '@/components/ui';
+import botIcon from '../../../../assets/BOT_Final.png';
 
 export function ChatMessageBubble({ message }: { message: ChatMessage }) {
   const isUser = message.role === 'user';
@@ -16,7 +16,12 @@ export function ChatMessageBubble({ message }: { message: ChatMessage }) {
     >
       {!isUser && (
         <View className="size-7 items-center justify-center rounded-full border border-neutral-200 bg-white dark:border-neutral-700 dark:bg-neutral-800">
-          <AiRobotIcon width={16} height={16} color={colors.neutral[500]} />
+          <Image
+            className="size-5"
+            contentFit="contain"
+            source={botIcon}
+            testID="ai-button"
+          />
         </View>
       )}
 
