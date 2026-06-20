@@ -14,13 +14,14 @@ import { useUniwind, withUniwind } from 'uniwind';
 
 import {
   colors,
+  Image,
   Pressable,
   renderBackdrop,
   Text,
   View,
 } from '@/components/ui';
-import { AiRobot as AiRobotIcon } from '@/components/ui/icons';
 import { ChatMessageBubble } from '@/features/ai-assistant/components/chat-message-bubble';
+import botIcon from '../../../../assets/BOT_Final.png';
 
 const MessagesScrollView = withUniwind(BottomSheetScrollView);
 const ChatInput = withUniwind(BottomSheetTextInput);
@@ -246,7 +247,12 @@ function ChatHeader({
         </Pressable>
 
         <View className="ml-2 size-9 items-center justify-center rounded-full border border-neutral-200 bg-white dark:border-neutral-700 dark:bg-neutral-800">
-          <AiRobotIcon width={22} height={22} color={colors.neutral[500]} />
+          <Image
+            className="size-6"
+            contentFit="contain"
+            source={botIcon}
+            testID="ai-button"
+          />
         </View>
 
         <View className="ml-2.5 flex-1">
@@ -289,7 +295,12 @@ function WelcomeCard() {
   return (
     <View className="mb-3 self-start">
       <View className="mb-1.5 flex-row items-center gap-1.5">
-        <AiRobotIcon width={16} height={16} color={colors.neutral[500]} />
+        <Image
+          className="size-7"
+          contentFit="contain"
+          source={botIcon}
+          testID="register-google-button"
+        />
         <Text className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
           Assistant
         </Text>

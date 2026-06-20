@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
 
-import { colors, Pressable, View } from '@/components/ui';
-import { AiGear as AiGearIcon } from '@/components/ui/icons';
+import { Image, Pressable, View } from '@/components/ui';
+import botIcon from '../../../../assets/BOT_Final.png';
 
 /**
  * Small gear tab tucked against the right edge, vertically centered. Shown when
@@ -24,7 +24,12 @@ export function RestoreTab({ onPress }: { onPress: () => void }) {
             elevation: 4,
           }}
         >
-          <AiGearIcon width={22} height={22} color={colors.neutral[500]} />
+          <Image
+            className="size-6"
+            contentFit="contain"
+            source={botIcon}
+            testID="ai-button"
+          />
         </Pressable>
       </View>
     </View>

@@ -9,11 +9,11 @@ import {
   View,
 } from '@/components/ui';
 import { translate } from '@/lib/i18n';
-import facebookIcon from '../../../assets/facebook.svg';
-import googleIcon from '../../../assets/google.svg';
-import linkedinIcon from '../../../assets/linkedin.svg';
-import logo from '../../../assets/splash-icon.png';
-import twitterIcon from '../../../assets/twitter.svg';
+import logo from '../../../assets/logo/qbroker.png';
+import facebookIcon from '../../../assets/social/facebook.svg';
+import googleIcon from '../../../assets/social/google.svg';
+import linkedinIcon from '../../../assets/social/linkedin.svg';
+import twitterIcon from '../../../assets/social/twitter.svg';
 import { SocialIconButton } from './components';
 
 export function WelcomeScreen() {
