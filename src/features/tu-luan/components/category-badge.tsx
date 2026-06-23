@@ -7,24 +7,26 @@ type CategoryBadgeProps = {
   category: QuestionCategory;
 };
 
-const CONFIG: Record<QuestionCategory, { label: string; bg: string; text: string }> = {
+const CONFIG: Record<QuestionCategory, { label: string; bg: string; text: string; border: string }> = {
   'co-so': {
-    label: 'Cơ sở',
-    bg: 'bg-[#dce9f5]',
-    text: 'text-[#4a6a8a]',
+    label: 'CƠ SỞ',
+    bg: 'bg-[#eef5fd]',
+    text: 'text-[#2563a8]',
+    border: 'border-[#dceaf8]',
   },
   'chuyen-mon': {
-    label: 'Chuyên môn',
-    bg: 'bg-[#f3e8fb]',
-    text: 'text-[#8a4aab]',
+    label: 'CHUYÊN MÔN',
+    bg: 'bg-[#f8f2fd]',
+    text: 'text-[#7d3aa3]',
+    border: 'border-[#efe2f8]',
   },
 };
 
 export function CategoryBadge({ category }: CategoryBadgeProps) {
-  const { label, bg, text } = CONFIG[category];
+  const { label, bg, text, border } = CONFIG[category];
   return (
-    <View className={`rounded-full px-3 py-0.5 ${bg}`}>
-      <Text className={`text-xs font-medium ${text}`}>{label}</Text>
+    <View className={`rounded-lg border px-3 py-1 ${bg} ${border}`}>
+      <Text className={`text-xs font-semibold ${text}`}>{label}</Text>
     </View>
   );
 }

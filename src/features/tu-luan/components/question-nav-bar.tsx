@@ -34,11 +34,16 @@ export function QuestionNavBar({
         <Pressable
           onPress={onPrev}
           disabled={isFirst}
-          className="flex-1 items-center rounded-2xl bg-neutral-100 py-3.5 dark:bg-neutral-700"
-          style={{ opacity: isFirst ? 0.4 : 1 }}
+          className={`flex-1 items-center rounded-2xl py-4 ${
+            isFirst ? 'bg-neutral-100 dark:bg-neutral-700' : 'bg-[#dce9f5] dark:bg-[#2a4a6a]'
+          }`}
         >
-          <Text className="text-sm font-semibold text-neutral-500 dark:text-neutral-300">
-            ← Trước
+          <Text
+            className={`text-base font-semibold ${
+              isFirst ? 'text-neutral-400 dark:text-neutral-500' : 'text-[#2E3C4B] dark:text-white'
+            }`}
+          >
+            ‹ Prev
           </Text>
         </Pressable>
 
@@ -46,11 +51,16 @@ export function QuestionNavBar({
         <Pressable
           onPress={onNext}
           disabled={isLast}
-          className="flex-1 items-center rounded-2xl bg-[#dce9f5] py-3.5 dark:bg-[#2a4a6a]"
-          style={{ opacity: isLast ? 0.4 : 1 }}
+          className={`flex-1 items-center rounded-2xl py-4 ${
+            isLast ? 'bg-neutral-100 dark:bg-neutral-700' : 'bg-[#dce9f5] dark:bg-[#2a4a6a]'
+          }`}
         >
-          <Text className="text-sm font-semibold text-[#2E3C4B] dark:text-white">
-            Tiếp →
+          <Text
+            className={`text-base font-semibold ${
+              isLast ? 'text-neutral-400 dark:text-neutral-500' : 'text-[#2E3C4B] dark:text-white'
+            }`}
+          >
+            Next ›
           </Text>
         </Pressable>
       </View>

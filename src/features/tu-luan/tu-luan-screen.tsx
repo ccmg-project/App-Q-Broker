@@ -31,27 +31,19 @@ export function TuLuanScreen() {
     <View className="flex-1">
       <FocusAwareStatusBar />
 
-      {/* Header + Search – cùng 1 block trắng */}
       <View
-        className="border-b border-neutral-200 bg-white dark:border-neutral-700 dark:bg-neutral-800"
+        className="bg-white dark:bg-neutral-800"
         style={{ paddingTop: insets.top }}
       >
         {/* Title row */}
         <View className="flex-row items-center px-2 pb-3">
           <Pressable onPress={() => router.back()} className="p-2" hitSlop={8}>
-            <Text className="text-lg text-neutral-800 dark:text-white">←</Text>
+            <Text className="text-2xl text-neutral-800 dark:text-white">←</Text>
           </Pressable>
-          <Text className="flex-1 text-center text-base font-semibold text-neutral-900 dark:text-white">
+          <Text className="flex-1 text-center text-xl font-bold text-neutral-900 dark:text-white">
             Ôn thi tự luận
           </Text>
-          <View className="flex-row items-center">
-            <Pressable className="p-2" hitSlop={8}>
-              <Text className="text-sm text-neutral-600 dark:text-neutral-300">•••</Text>
-            </Pressable>
-            <Pressable onPress={() => router.back()} className="p-2" hitSlop={8}>
-              <Text className="text-base text-neutral-600 dark:text-neutral-300">✕</Text>
-            </Pressable>
-          </View>
+          <View className="size-10" />
         </View>
 
         {/* Search bar – bên trong header, cùng nền trắng */}
