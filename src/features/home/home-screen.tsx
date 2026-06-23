@@ -21,21 +21,17 @@ export function HomeScreen() {
     <View className="flex-1">
       <FocusAwareStatusBar />
 
-      {/* Header cố định */}
       <HomeHeader userName={MOCK_USER.name} onMenuPress={() => setShowMenu(true)} />
 
-      {/* Ô thông báo cố định, không cuộn theo trang */}
       <View className="px-4 pt-2">
         <NotificationBanner />
       </View>
 
-      {/* Phần cuộn */}
       <ScrollView className="flex-1" showsVerticalScrollIndicator={false}>
         <View className="px-4">
-          {/* Canvas */}
+
           <SliderCanvas />
 
-          {/* NavigationGrid */}
           <NavigationGrid />
 
           <ExploreCourses />
@@ -44,7 +40,6 @@ export function HomeScreen() {
         </View>
       </ScrollView>
 
-      {/* Menu toàn màn hình, mở từ nút hamburger trên header */}
       <HomeMenu
         visible={showMenu}
         onClose={() => setShowMenu(false)}

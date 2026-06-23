@@ -7,7 +7,7 @@ import { BannerImageViewer } from './banner-image-viewer';
 
 const { width } = Dimensions.get('window');
 const SLIDER_WIDTH = width - 32;
-const BANNER_ASPECT_RATIO = 1.6;
+const BANNER_ASPECT_RATIO = 2.0;
 const SLIDER_HEIGHT = Math.round(SLIDER_WIDTH / BANNER_ASPECT_RATIO);
 
 const slides = [

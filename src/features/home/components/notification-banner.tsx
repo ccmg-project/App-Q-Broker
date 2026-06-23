@@ -21,7 +21,7 @@ type NotificationBannerProps = {
 };
 
 const SEPARATOR = '      |      ';
-/** Tốc độ cuộn (px/giây). */
+
 const SPEED = 60;
 
 export function NotificationBanner({ onSupportPress, onCopyLinkPress }: NotificationBannerProps) {
@@ -30,8 +30,8 @@ export function NotificationBanner({ onSupportPress, onCopyLinkPress }: Notifica
   React.useEffect(() => {
     blink.value = withRepeat(
       withSequence(
-        withTiming(1, { duration: 800 }), // sáng dần
-        withTiming(0.4, { duration: 800 }), // mờ dần
+        withTiming(1, { duration: 800 }),
+        withTiming(0.4, { duration: 800 }),
       ),
       -1,
       false,
@@ -59,14 +59,13 @@ export function NotificationBanner({ onSupportPress, onCopyLinkPress }: Notifica
 
   return (
     <View className="mb-3 flex-row items-center overflow-hidden rounded-2xl border border-[#FFE0B2] bg-[#FFF2E0] px-4 py-3">
-      {/* Chuông cố định, nhấp nháy */}
+
       <View className="mr-3">
         <Animated.View style={blinkStyle}>
           <Bell filled color="#FF6C00" width={24} height={24} />
         </Animated.View>
       </View>
 
-      {/* Nội dung chạy ngang liên tục */}
       <Marquee content={content} />
     </View>
   );
@@ -107,11 +106,11 @@ function Marquee({ content }: { content: ReactNode }) {
       style={{ flex: 1 }}
     >
       <Animated.View style={[{ flexDirection: 'row' }, animatedStyle]}>
-        {/* Bản gốc — đo bề rộng (trong ScrollView ngang nên Text nằm trọn 1 hàng) */}
+
         <View onLayout={onMeasure} style={{ flexDirection: 'row' }}>
           {content}
         </View>
-        {/* Bản sao để cuộn liền mạch */}
+
         <View style={{ flexDirection: 'row' }}>
           {content}
         </View>
