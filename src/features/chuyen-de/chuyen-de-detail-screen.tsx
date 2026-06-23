@@ -9,7 +9,7 @@ import {
   Text,
   View,
 } from '@/components/ui';
-import { Book, Message } from '@/components/ui/icons';
+import { Book, Gamepad, Message, Play } from '@/components/ui/icons';
 
 import { DevNoticeModal } from './components/dev-notice-modal';
 import { HeroCard } from './components/hero-card';
@@ -62,7 +62,7 @@ export function ChuyenDeDetailScreen() {
         <MenuCard
           icon={<Book color="#3B82F6" width={22} height={22} />}
           iconBg="#DBEAFE"
-          title="Bài học lý thuyết"
+          title="Quy định pháp luật liên quan"
           subtitle="Học tập các quy định pháp luật chi tiết"
           onPress={() =>
             router.push({
@@ -75,7 +75,23 @@ export function ChuyenDeDetailScreen() {
           icon={<Message color="#F97316" width={22} height={22} />}
           iconBg="#FFEDD5"
           title="Luyện tập trắc nghiệm"
-          subtitle=" Ôn luyện các câu hỏi có lời giải chi tiết  "
+          subtitle="Mỗi lượt ôn tập lấy ngẫu nhiên 40 câu hỏi từ ngân hàng chuyên đề."
+          onPress={() => setShowDevNotice(true)}
+        />
+
+        <MenuCard
+          icon={<Play color="#EF4444" width={22} height={22} />}
+          iconBg="#FEE2E2"
+          title="Bài giảng video"
+          subtitle="Video bài giảng chi tiết và sinh động từ chuyên gia."
+          onPress={() => setShowDevNotice(true)}
+        />
+
+        <MenuCard
+          icon={<Gamepad color="#8B5CF6" width={22} height={22} />}
+          iconBg="#EDE9FE"
+          title="Bài học tương tác"
+          subtitle="Học tập chủ động qua các trò chơi tương tác thú vị."
           onPress={() => setShowDevNotice(true)}
         />
 

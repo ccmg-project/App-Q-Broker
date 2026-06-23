@@ -1,3 +1,5 @@
+import type { NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
+
 import { useRouter } from 'expo-router';
 import * as React from 'react';
 import { ScrollView } from 'react-native';
@@ -9,6 +11,7 @@ import {
   Text,
   View,
 } from '@/components/ui';
+import { ArrowUp } from '@/components/ui/icons';
 
 import { ChapterHeader } from './components/chapter-header';
 import { HeroImage } from './components/hero-image';
@@ -20,9 +23,18 @@ export function BaiHocLyThuyetScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const [expanded, setExpanded] = React.useState<Record<string, boolean>>({});
+  const [showScrollTop, setShowScrollTop] = React.useState(false);
+  const scrollRef = React.useRef<ScrollView>(null);
 
   const toggle = (id: string) =>
     setExpanded(prev => ({ ...prev, [id]: !prev[id] }));
+
+  const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    setShowScrollTop(e.nativeEvent.contentOffset.y > 300);
+  };
+
+  const scrollToTop = () =>
+    scrollRef.current?.scrollTo({ y: 0, animated: true });
 
   return (
     <View className="flex-1">
@@ -65,7 +77,12 @@ export function BaiHocLyThuyetScreen() {
         </View>
       </View>
 
-      <ScrollView contentContainerStyle={{ paddingBottom: 40 }}>
+      <ScrollView
+        ref={scrollRef}
+        onScroll={onScroll}
+        scrollEventThrottle={16}
+        contentContainerStyle={{ paddingBottom: 40 }}
+      >
         <HeroImage />
 
         <View className="h-4" />
@@ -86,6 +103,17 @@ export function BaiHocLyThuyetScreen() {
 
         <PoweredByFooter />
       </ScrollView>
+
+      {showScrollTop && (
+        <Pressable
+          onPress={scrollToTop}
+          className="absolute right-5 size-12 items-center justify-center rounded-full bg-blue-600 shadow-lg"
+          style={{ bottom: insets.bottom + 20 }}
+          hitSlop={8}
+        >
+          <ArrowUp color="#fff" width={22} height={22} />
+        </Pressable>
+      )}
     </View>
   );
 }
