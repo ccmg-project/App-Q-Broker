@@ -10,6 +10,7 @@ export * from './check';
 export * from './chevron';
 export * from './clipboard-check';
 export * from './clock';
+export * from './crown';
 export * from './document';
 export * from './essay';
 export * from './feed';

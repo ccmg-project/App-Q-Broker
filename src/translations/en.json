@@ -68,14 +68,17 @@
     "greetingTitle": "Hi, {{name}}",
     "history": "History",
     "learnMore": "Learn More",
+    "lesson": "Lessons",
     "menuDictionary": "Dictionary",
     "menuFlashcard": "Flashcard",
     "menuHistory": "Test history",
     "menuHome": "Home",
     "quiz": "Quiz",
+    "registration": "Registration",
     "support": "Support",
     "title": "Welcome",
     "version": "Version {{version}}",
+    "vip": "VIP",
     "wrong-answers": "Wrong Answers"
   },
   "onboarding": {
