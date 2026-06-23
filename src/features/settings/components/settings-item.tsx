@@ -20,9 +20,9 @@ export function SettingsItem({
   showArrow,
 }: ItemProps) {
   const isPressable = onPress !== undefined;
-  // The arrow will display if it's pressable OR if showArrow is explicitly true
-  const displayArrow = isPressable || showArrow;
 
+  // 2. Only show the arrow if it's pressable AND showArrow hasn't been forced to false
+  const displayArrow = isPressable && showArrow;
   return (
     <Pressable
       onPress={onPress}

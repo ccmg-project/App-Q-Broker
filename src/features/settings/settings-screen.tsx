@@ -1,20 +1,20 @@
 import Env from 'env';
+import { useRouter } from 'expo-router';
 import * as React from 'react';
 import { useColorScheme } from 'react-native';
 import { FocusAwareStatusBar, ScrollView, Text, View } from '@/components/ui';
 import { ClipboardCheck, Headphone } from '@/components/ui/icons';
 import { Essay } from '@/components/ui/icons/essay';
+import { Globe } from '@/components/ui/icons/globe';
 import { Info } from '@/components/ui/icons/info';
 import { Play } from '@/components/ui/icons/play';
 import { UserPlus } from '@/components/ui/icons/user-plus';
 import { translate } from '@/lib/i18n';
 import { Avatar } from './components/avatar';
-import { LanguageItem } from './components/language-item';
 import { SettingsContainer } from './components/settings-container';
 import { SettingsItem } from './components/settings-item';
 import { ThemeItem } from './components/theme-item';
 
-// Helper component to keep icons organized and drastically reduce function lines
 function RenderIcon({
   IconComponent,
   isDark,
@@ -33,7 +33,7 @@ function RenderIcon({
 
 export function SettingsScreen() {
   const isDark = useColorScheme() === 'dark';
-
+  const router = useRouter();
   return (
     <View className="flex-1">
       <FocusAwareStatusBar />
@@ -50,54 +50,70 @@ export function SettingsScreen() {
           <Text className="mt-4 text-xl font-bold">
             {translate('settings.title')}
           </Text>
-
-          <SettingsContainer title="settings.generale">
-            <LanguageItem />
+          {/* Ngon ngu va Chu de */}
+          <SettingsContainer>
+            <SettingsItem
+              text="settings.language" // update key if needed
+              showArrow={true}
+              onPress={() => router.push('/settings/language')}
+              icon={<RenderIcon IconComponent={Globe} isDark={isDark} />} // Swap with a language icon if you have one
+            />
             <ThemeItem />
           </SettingsContainer>
+          {/* Dieu khoan dich vu */}
 
-          <SettingsContainer title="settings.about">
-            <SettingsItem
-              text="settings.version"
-              value={Env.EXPO_PUBLIC_VERSION}
-              icon={<RenderIcon IconComponent={Info} isDark={isDark} />}
-            />
+          <SettingsContainer>
             <SettingsItem
               text="settings.terms"
               showArrow={true}
+              onPress={() => router.push('/settings/terms')}
               icon={<RenderIcon IconComponent={Essay} isDark={isDark} />}
             />
           </SettingsContainer>
 
-          <SettingsContainer title="settings.support">
+          {/* Cham soc khach hang */}
+
+          <SettingsContainer>
             <SettingsItem
               text="settings.customer.support"
               showArrow={true}
+              onPress={() => router.push('/settings/support')}
               icon={<RenderIcon IconComponent={Headphone} isDark={isDark} />}
             />
+          </SettingsContainer>
+
+          <SettingsContainer>
             <SettingsItem
               text="settings.customer.invite"
               showArrow={true}
               icon={<RenderIcon IconComponent={UserPlus} isDark={isDark} />}
+              onPress={() => router.push('/settings/invite')}
             />
+          </SettingsContainer>
+          <SettingsContainer>
             <SettingsItem
               text="settings.customer.survey"
               showArrow={true}
               icon={
                 <RenderIcon IconComponent={ClipboardCheck} isDark={isDark} />
               }
+              onPress={() => router.push('/settings/survey')}
             />
           </SettingsContainer>
-
-          <View className="my-8">
-            <SettingsContainer>
-              <SettingsItem
-                text="settings.guide"
-                icon={<RenderIcon IconComponent={Play} isDark={isDark} />}
-              />
-              <SettingsItem text="settings.logout" />
-            </SettingsContainer>
-          </View>
+          <SettingsContainer>
+            <SettingsItem
+              text="settings.version"
+              value={Env.EXPO_PUBLIC_VERSION}
+              icon={<RenderIcon IconComponent={Info} isDark={isDark} />}
+            />
+          </SettingsContainer>
+          <SettingsContainer>
+            <SettingsItem
+              text="settings.guide"
+              icon={<RenderIcon IconComponent={Play} isDark={isDark} />}
+            />
+            <SettingsItem text="settings.logout" />
+          </SettingsContainer>
         </View>
       </ScrollView>
     </View>
