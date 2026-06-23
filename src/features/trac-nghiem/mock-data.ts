@@ -1,4 +1,4 @@
-import type { Exam, Question } from './types';
+import type { Exam, ExamHistory, Question } from './types';
 
 export const EXAMS: Exam[] = [
   {
@@ -127,6 +127,7 @@ export const QUESTIONS: Question[] = [
       { key: 'D', text: 'Tòa án tỉnh nơi có đất tranh chấp.' },
     ],
     correctKey: 'A',
+    explanation: 'Theo Luật Đất đai, tranh chấp đất đai mà các bên không tự hòa giải được thì gửi đơn đến UBND cấp xã nơi có đất tranh chấp để hòa giải. Đây là thủ tục hòa giải bắt buộc trước khi khởi kiện ra tòa án.',
   },
   {
     id: 'q2',
@@ -140,6 +141,7 @@ export const QUESTIONS: Question[] = [
       { key: 'D', text: '50 tỷ đồng.' },
     ],
     correctKey: 'C',
+    explanation: 'Tổ chức, cá nhân kinh doanh bất động sản phải thành lập doanh nghiệp hoặc hợp tác xã và có vốn pháp định không thấp hơn 20 tỷ đồng theo quy định của pháp luật về kinh doanh bất động sản.',
   },
   {
     id: 'q3',
@@ -153,6 +155,7 @@ export const QUESTIONS: Question[] = [
       { key: 'D', text: 'Tất cả các trường hợp trên.' },
     ],
     correctKey: 'C',
+    explanation: 'Hợp đồng mua bán nhà ở giữa cá nhân với cá nhân bắt buộc phải được công chứng hoặc chứng thực. Các trường hợp một bên là tổ chức kinh doanh bất động sản thì có thể không bắt buộc công chứng theo thỏa thuận.',
   },
   {
     id: 'q4',
@@ -166,6 +169,7 @@ export const QUESTIONS: Question[] = [
       { key: 'D', text: 'Không giới hạn.' },
     ],
     correctKey: 'B',
+    explanation: 'Theo Luật Nhà ở, thời hạn cho thuê nhà ở do các bên thỏa thuận nhưng tối đa không vượt quá 50 năm, phù hợp với thời hạn sử dụng đất và quyền sở hữu nhà ở.',
   },
   {
     id: 'q5',
@@ -179,6 +183,7 @@ export const QUESTIONS: Question[] = [
       { key: 'D', text: 'Không có thời hạn.' },
     ],
     correctKey: 'B',
+    explanation: 'Chứng chỉ hành nghề môi giới bất động sản có thời hạn 5 năm kể từ ngày cấp. Hết thời hạn, người hành nghề phải làm thủ tục cấp lại theo quy định.',
   },
   {
     id: 'q6',
@@ -192,6 +197,7 @@ export const QUESTIONS: Question[] = [
       { key: 'D', text: '200m².' },
     ],
     correctKey: 'A',
+    explanation: 'Sàn giao dịch bất động sản phải có diện tích tối thiểu 50m² để bố trí khu vực làm việc, tiếp khách và lưu trữ hồ sơ giao dịch theo quy định.',
   },
   {
     id: 'q7',
@@ -205,6 +211,7 @@ export const QUESTIONS: Question[] = [
       { key: 'D', text: 'Đầu tư trực tiếp vào Việt Nam.' },
     ],
     correctKey: 'A',
+    explanation: 'Cá nhân nước ngoài được phép sở hữu nhà ở tại Việt Nam khi được phép nhập cảnh vào Việt Nam, không bắt buộc phải có hộ khẩu thường trú hay kết hôn với công dân Việt Nam.',
   },
   {
     id: 'q8',
@@ -218,6 +225,7 @@ export const QUESTIONS: Question[] = [
       { key: 'D', text: 'Mức phí cố định do Nhà nước quy định.' },
     ],
     correctKey: 'A',
+    explanation: 'Phí công chứng hợp đồng mua bán bất động sản được tính theo tỷ lệ phần trăm trên giá trị hợp đồng theo thỏa thuận của các bên, theo biểu phí công chứng hiện hành.',
   },
   {
     id: 'q9',
@@ -231,6 +239,7 @@ export const QUESTIONS: Question[] = [
       { key: 'D', text: 'Cả A và C.' },
     ],
     correctKey: 'D',
+    explanation: 'Bất động sản hình thành trong tương lai được đưa vào kinh doanh phải có giấy phép xây dựng, đã khởi công và có bảo lãnh của ngân hàng thương mại đối với nghĩa vụ tài chính của chủ đầu tư. Do đó cả A và C đều đúng.',
   },
   {
     id: 'q10',
@@ -244,11 +253,44 @@ export const QUESTIONS: Question[] = [
       { key: 'D', text: '90 ngày.' },
     ],
     correctKey: 'C',
+    explanation: 'Sau khi nhận đủ tiền theo hợp đồng, chủ đầu tư phải bàn giao nhà ở cho người mua trong thời hạn tối đa 60 ngày, trừ trường hợp các bên có thỏa thuận khác phù hợp quy định.',
+  },
+];
+
+// Lịch sử làm bài mẫu (mock). Sau này sẽ lấy từ API.
+export const EXAM_HISTORY: ExamHistory[] = [
+  {
+    id: 'h1',
+    examId: '2',
+    date: '23/6/2026',
+    score: 0,
+    totalQuestions: 40,
+    durationSeconds: 1320,
+  },
+  {
+    id: 'h2',
+    examId: '3',
+    date: '20/6/2026',
+    score: 28,
+    totalQuestions: 40,
+    durationSeconds: 4200,
+  },
+  {
+    id: 'h3',
+    examId: '5',
+    date: '18/6/2026',
+    score: 35,
+    totalQuestions: 40,
+    durationSeconds: 3900,
   },
 ];
 
 export function getExamById(id: string): Exam | undefined {
   return EXAMS.find(e => e.id === id);
+}
+
+export function getHistoryByExamId(examId: string): ExamHistory[] {
+  return EXAM_HISTORY.filter(h => h.examId === examId);
 }
 
 export function getQuestionsByExamId(examId: string): Question[] {
