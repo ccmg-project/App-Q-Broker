@@ -14,7 +14,7 @@ export function SearchBar({
   placeholder = 'Tìm danh mục hoặc nội dung...',
 }: SearchBarProps) {
   return (
-    <View className="mx-4 flex-row items-center rounded-2xl border border-neutral-200 bg-white px-4 py-4 dark:border-neutral-600 dark:bg-neutral-800">
+    <View className="mx-4 flex-row items-center rounded-2xl border border-[#c8ddef] bg-white px-4 py-3 dark:border-neutral-600 dark:bg-neutral-800">
       <Search />
       <TextInput
         value={value}
