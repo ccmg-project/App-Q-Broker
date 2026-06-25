@@ -27,17 +27,17 @@ export function QuestionNavBar({
   return (
     <View
       className="absolute inset-x-0 bottom-0 border-t border-neutral-200 bg-white px-5 dark:border-neutral-700 dark:bg-neutral-800"
-      style={{ paddingBottom: insets.bottom + 12, paddingTop: 12 }}
+      style={{ paddingBottom: insets.bottom, paddingTop: 12 }}
     >
       <View className="flex-row items-center gap-3">
         {/* Prev */}
         <Pressable
           onPress={onPrev}
           disabled={isFirst}
-          className="flex-1 items-center rounded-2xl bg-neutral-100 py-3.5 dark:bg-neutral-700"
+          className="flex-1 items-center rounded-2xl bg-[#dce9f5] py-3.5 dark:bg-[#2a4a6a]"
           style={{ opacity: isFirst ? 0.4 : 1 }}
         >
-          <Text className="text-sm font-semibold text-neutral-500 dark:text-neutral-300">
+          <Text className="text-sm font-semibold text-[#2E3C4B] dark:text-white">
             ← Trước
           </Text>
         </Pressable>

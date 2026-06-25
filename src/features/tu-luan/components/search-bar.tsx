@@ -15,7 +15,7 @@ export function SearchBar({
 }: SearchBarProps) {
   return (
     <View className="mx-4 flex-row items-center rounded-2xl border border-[#c8ddef] bg-white px-4 py-3 dark:border-neutral-600 dark:bg-neutral-800">
-      <Search />
+      <Search color="#4A708B" />
       <TextInput
         value={value}
         onChangeText={onChangeText}
