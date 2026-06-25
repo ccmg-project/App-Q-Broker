@@ -1,7 +1,8 @@
 import type { AnswerOption } from '../../types';
 
 import * as React from 'react';
-import { Pressable, Text, View } from '@/components/ui';
+import { Text, View } from '@/components/ui';
+import { SpeakerButton } from '../shared/speaker-button';
 
 type ReviewOptionRowProps = {
   option: AnswerOption;
@@ -54,9 +55,9 @@ export function ReviewOptionRow({ option, userSelected, isCorrect }: ReviewOptio
         <Text className={badgeTextCls}>{option.key}</Text>
       </View>
       <Text className={answerTextCls}>{option.text}</Text>
-      <Pressable className="ml-2 p-1" hitSlop={8}>
-        <Text className="text-base text-neutral-400">🔊</Text>
-      </Pressable>
+      <View className="ml-2">
+        <SpeakerButton size="sm" />
+      </View>
     </View>
   );
 }

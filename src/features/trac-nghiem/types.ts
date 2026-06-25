@@ -25,6 +25,8 @@ export type Question = {
   text: string;
   options: AnswerOption[];
   correctKey: 'A' | 'B' | 'C' | 'D';
+  /** Giải thích chi tiết đáp án (mock data, sau này lấy từ API) */
+  explanation?: string;
 };
 
 export type ExamHistory = {
@@ -34,4 +36,6 @@ export type ExamHistory = {
   score: number;
   totalQuestions: number;
   durationSeconds: number;
+  /** Đáp án người dùng đã chọn, dùng để xem lại bài làm */
+  answers?: Record<string, string>;
 };

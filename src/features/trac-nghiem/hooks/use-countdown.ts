@@ -1,7 +1,9 @@
 import * as React from 'react';
 
-export function useCountdown(totalSeconds: number) {
-  const [remaining, setRemaining] = React.useState(totalSeconds);
+export function useCountdown(totalSeconds: number, initialElapsed = 0) {
+  const [remaining, setRemaining] = React.useState(
+    Math.max(totalSeconds - initialElapsed, 0),
+  );
 
   React.useEffect(() => {
     if (remaining <= 0)

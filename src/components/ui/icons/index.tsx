@@ -13,6 +13,8 @@ export * from './clipboard-check';
 export * from './clock';
 export * from './document';
 export * from './essay';
+export * from './eye';
+export * from './eye-slash';
 export * from './feed';
 export * from './filter';
 export * from './gamepad';

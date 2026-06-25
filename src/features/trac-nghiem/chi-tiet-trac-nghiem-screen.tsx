@@ -61,6 +61,7 @@ export function ChiTietTracNghiemScreen() {
         showsVerticalScrollIndicator={false}
       >
         <ReviewQuestionCard
+          key={currentQuestion.id}
           question={currentQuestion}
           userAnswer={answers[currentQuestion.id]}
         />
