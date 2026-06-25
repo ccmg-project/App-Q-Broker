@@ -25,14 +25,24 @@ export function useSelectedTheme() {
     [_setTheme],
   );
 
-  const selectedTheme = (theme ?? 'system') as ColorSchemeType;
+  // Force light theme
+  const selectedTheme = 'light' as ColorSchemeType;
+
+  // If stored theme is not light, update it
+  React.useEffect(() => {
+    if (theme !== 'light') {
+      setSelectedTheme('light');
+    }
+  }, [theme, setSelectedTheme]);
+
   return { selectedTheme, setSelectedTheme } as const;
 }
 // to be used in the root file to load the selected theme from MMKV
 export function loadSelectedTheme() {
   const theme = storage.getString(SELECTED_THEME);
-  if (theme !== undefined) {
-    console.log('theme', theme);
-    Uniwind.setTheme(theme as ColorSchemeType);
+  // Always force light theme
+  Uniwind.setTheme('light');
+  if (theme !== 'light') {
+    storage.set(SELECTED_THEME, 'light');
   }
 }

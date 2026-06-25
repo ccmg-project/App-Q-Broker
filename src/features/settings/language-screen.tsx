@@ -69,7 +69,7 @@ export function LanguageScreen() {
                   source={{ uri: 'https://flagcdn.com/w160/vn.png' }}
                   placeholder={null}
                   style={{ width: 40, height: 40, borderRadius: 20 }}
-                  className="h-10 w-10 rounded-full"
+                  className="size-10 rounded-full"
                   contentFit="cover"
                 />
               )}
@@ -79,7 +79,8 @@ export function LanguageScreen() {
               <Check width={20} height={20} color="#0284c7" />
             )}
           </View>
-
+        </SettingsContainer>
+        <SettingsContainer>
           {/* English */}
           <View className="flex-row items-center justify-between pr-4">
             <SettingsItem
@@ -90,7 +91,7 @@ export function LanguageScreen() {
                   source={{ uri: 'https://flagcdn.com/w160/us.png' }}
                   placeholder={null}
                   style={{ width: 40, height: 40, borderRadius: 20 }}
-                  className="h-10 w-10 rounded-full"
+                  className="size-10 rounded-full"
                   contentFit="cover"
                 />
               )}

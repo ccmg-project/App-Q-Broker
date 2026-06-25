@@ -2,18 +2,16 @@ import Env from 'env';
 import { useRouter } from 'expo-router';
 import * as React from 'react';
 import { useColorScheme } from 'react-native';
-import { FocusAwareStatusBar, ScrollView, Text, View } from '@/components/ui';
+import { FocusAwareStatusBar, ScrollView, View } from '@/components/ui';
 import { ClipboardCheck, Headphone } from '@/components/ui/icons';
 import { Essay } from '@/components/ui/icons/essay';
 import { Globe } from '@/components/ui/icons/globe';
 import { Info } from '@/components/ui/icons/info';
 import { Play } from '@/components/ui/icons/play';
 import { UserPlus } from '@/components/ui/icons/user-plus';
-import { translate } from '@/lib/i18n';
 import { Avatar } from './components/avatar';
 import { SettingsContainer } from './components/settings-container';
 import { SettingsItem } from './components/settings-item';
-import { ThemeItem } from './components/theme-item';
 
 function RenderIcon({
   IconComponent,
@@ -38,7 +36,7 @@ export function SettingsScreen() {
     <View className="flex-1">
       <FocusAwareStatusBar />
       <ScrollView>
-        <View className="flex-1 px-4 pt-12">
+        <View className="flex-1 px-4 py-12">
           <Avatar
             name="John Doe"
             userId="847294"
@@ -47,9 +45,6 @@ export function SettingsScreen() {
             onCopyId={() => console.log('ID copied')}
           />
 
-          <Text className="mt-4 text-xl font-bold">
-            {translate('settings.title')}
-          </Text>
           {/* Ngon ngu va Chu de */}
           <SettingsContainer>
             <SettingsItem
@@ -58,8 +53,11 @@ export function SettingsScreen() {
               onPress={() => router.push('/settings/language')}
               icon={<RenderIcon IconComponent={Globe} isDark={isDark} />} // Swap with a language icon if you have one
             />
-            <ThemeItem />
           </SettingsContainer>
+
+          {/* <SettingsContainer>
+            <ThemeItem />
+          </SettingsContainer> */}
           {/* Dieu khoan dich vu */}
 
           <SettingsContainer>
@@ -70,8 +68,6 @@ export function SettingsScreen() {
               icon={<RenderIcon IconComponent={Essay} isDark={isDark} />}
             />
           </SettingsContainer>
-
-          {/* Cham soc khach hang */}
 
           <SettingsContainer>
             <SettingsItem
@@ -90,6 +86,7 @@ export function SettingsScreen() {
               onPress={() => router.push('/settings/invite')}
             />
           </SettingsContainer>
+
           <SettingsContainer>
             <SettingsItem
               text="settings.customer.survey"
@@ -100,6 +97,14 @@ export function SettingsScreen() {
               onPress={() => router.push('/settings/survey')}
             />
           </SettingsContainer>
+
+          <SettingsContainer>
+            <SettingsItem
+              text="settings.guide"
+              icon={<RenderIcon IconComponent={Play} isDark={isDark} />}
+            />
+          </SettingsContainer>
+
           <SettingsContainer>
             <SettingsItem
               text="settings.version"
@@ -107,13 +112,10 @@ export function SettingsScreen() {
               icon={<RenderIcon IconComponent={Info} isDark={isDark} />}
             />
           </SettingsContainer>
-          <SettingsContainer>
-            <SettingsItem
-              text="settings.guide"
-              icon={<RenderIcon IconComponent={Play} isDark={isDark} />}
-            />
+
+          {/* <SettingsContainer>
             <SettingsItem text="settings.logout" />
-          </SettingsContainer>
+          </SettingsContainer> */}
         </View>
       </ScrollView>
     </View>
