@@ -103,7 +103,6 @@ export function HomeMenu({ visible, onClose, userName = 'Khách', avatar }: Home
           <PoweredByFooter className="mt-6 items-center" />
         </ScrollView>
 
-        {/* Thông báo tính năng đang phát triển (Flashcard, Từ điển) */}
         <UnderDevelopmentModal
           visible={devModalVisible}
           onClose={() => setDevModalVisible(false)}

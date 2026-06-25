@@ -68,14 +68,17 @@
     "greetingTitle": "Chào, {{name}}",
     "history": "Lịch sử",
     "learnMore": "Tìm hiểu thêm",
+    "lesson": "Bài học",
     "menuDictionary": "Từ điển",
     "menuFlashcard": "Flashcard",
     "menuHistory": "Lịch sử làm bài",
     "menuHome": "Trang chủ",
     "quiz": "Trắc nghiệm",
+    "registration": "Phiếu đăng ký",
     "support": "Hỗ trợ",
     "title": "Chào mừng",
     "version": "Phiên bản {{version}}",
+    "vip": "Gói VIP",
     "wrong-answers": "Câu sai"
   },
   "onboarding": {

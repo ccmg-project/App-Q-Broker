@@ -1,7 +1,7 @@
 import type { BottomSheetModal as BottomSheetModalRef } from '@gorhom/bottom-sheet';
 import type { ReactNode, Ref } from 'react';
 
-import type { CourseFilters, FilterKey } from '@/features/home/course-types';
+import type { CourseFilters, CourseOrg, FilterKey } from '@/features/home/course-types';
 
 import { BottomSheetScrollView } from '@gorhom/bottom-sheet';
 import { twMerge } from 'tailwind-merge';
@@ -14,6 +14,7 @@ import {
   LANGUAGE_OPTIONS,
   LEVEL_OPTIONS,
   PRICE_OPTIONS,
+  PROVIDER_OPTIONS,
 } from '@/features/home/course-types';
 
 const FilterScrollView = withUniwind(BottomSheetScrollView);
@@ -21,12 +22,16 @@ const FilterScrollView = withUniwind(BottomSheetScrollView);
 export function FilterModal({
   ref,
   filters,
+  activeProvider,
+  onProviderChange,
   onToggle,
   onReset,
   onApply,
 }: {
   ref?: Ref<BottomSheetModalRef>;
   filters: CourseFilters;
+  activeProvider: CourseOrg;
+  onProviderChange: (value: CourseOrg) => void;
   onToggle: (key: FilterKey, value: string) => void;
   onReset: () => void;
   onApply: () => void;
@@ -43,6 +48,18 @@ export function FilterModal({
         </View>
 
         <FilterScrollView className="flex-1 px-4">
+          <FilterSection title="Nhà cung cấp">
+            {PROVIDER_OPTIONS.map(option => (
+              <FilterCheckbox
+                key={option.value}
+                label={option.label}
+                checked={activeProvider === option.value}
+                onToggle={() => onProviderChange(option.value)}
+                round
+              />
+            ))}
+          </FilterSection>
+
           <FilterSection title="Học phí">
             {PRICE_OPTIONS.map(option => (
               <FilterCheckbox
@@ -121,25 +138,30 @@ function FilterCheckbox({
   label,
   checked,
   onToggle,
+  round = false,
 }: {
   label: string;
   checked: boolean;
   onToggle: () => void;
+  round?: boolean;
 }) {
   return (
     <Pressable
-      accessibilityRole="checkbox"
+      accessibilityRole={round ? 'radio' : 'checkbox'}
       accessibilityState={{ checked }}
       onPress={onToggle}
       className="flex-row items-center gap-3 py-2"
     >
       <View
         className={twMerge(
-          'size-6 items-center justify-center rounded-md border-2 border-neutral-300 dark:border-neutral-600',
-          checked && 'border-blue-600 bg-blue-600',
+          'size-6 items-center justify-center border-2 border-neutral-300 dark:border-neutral-600',
+          round ? 'rounded-full' : 'rounded-md',
+          checked && round && 'border-blue-600',
+          checked && !round && 'border-blue-600 bg-blue-600',
         )}
       >
-        {checked && <CheckIcon width={14} height={14} color="#fff" />}
+        {checked && round && <View className="size-3 rounded-full bg-blue-600" />}
+        {checked && !round && <CheckIcon width={14} height={14} color="#fff" />}
       </View>
       <Text className="text-base text-neutral-700 dark:text-neutral-200">
         {label}

@@ -17,7 +17,7 @@ export function HomeHeader({ userName = 'Khách', onMenuPress }: HomeHeaderProps
 
   return (
     <View
-      className="border-b border-neutral-200 bg-white px-4 pb-4 dark:border-neutral-700 dark:bg-neutral-800"
+      className="bg-[#d6eaf7] px-4 pb-4 dark:bg-neutral-800"
       style={{ paddingTop: insets.top + 8 }}
     >
       <View className="flex-row items-center gap-4">
@@ -32,13 +32,13 @@ export function HomeHeader({ userName = 'Khách', onMenuPress }: HomeHeaderProps
         </Pressable>
 
         <View className="flex-1">
-          <Text className="text-xl font-bold text-neutral-900 dark:text-white">
+          <Text className="text-2xl font-bold text-neutral-900 dark:text-white">
             {translate('home.greetingTitle', { name: userName })}
           </Text>
-          <Text className="text-sm text-neutral-500 dark:text-neutral-400">
+          <Text className="text-base font-bold text-neutral-500 dark:text-neutral-400">
             {translate('home.greetingQuestion')}
           </Text>
-          <Text className="text-sm text-neutral-500 dark:text-neutral-400">
+          <Text className="text-base font-bold text-neutral-500 dark:text-neutral-400">
             {translate('home.greetingHint')}
           </Text>
         </View>

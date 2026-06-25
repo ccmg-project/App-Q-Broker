@@ -17,7 +17,7 @@ export type Course = {
   thumbnail: string;
 };
 
-export const FILTERS = ['Tất cả', 'GRESA', 'TREBS'] as const;
+export const FILTERS = ['GRESA', 'TREBS'] as const;
 export type Filter = (typeof FILTERS)[number];
 
 export type FilterKey = 'price' | 'level' | 'format' | 'language';
@@ -29,6 +29,11 @@ export const EMPTY_FILTERS: CourseFilters = {
   format: [],
   language: [],
 };
+
+export const PROVIDER_OPTIONS: { value: CourseOrg; label: string }[] = [
+  { value: 'GRESA', label: 'GRESA' },
+  { value: 'TREBS', label: 'TREBS' },
+];
 
 export const PRICE_OPTIONS: { value: PriceType; label: string }[] = [
   { value: 'free', label: 'Miễn phí' },
