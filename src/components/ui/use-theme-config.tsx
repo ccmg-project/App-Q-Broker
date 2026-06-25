@@ -13,7 +13,7 @@ const DarkTheme: Theme = {
   colors: {
     ..._DarkTheme.colors,
     primary: colors.primary[500],
-    background: colors.background.navy,
+    background: colors.darkBackground,
     text: colors.text.white,
     border: colors.gray[600],
     card: colors.gray[800],
@@ -25,7 +25,7 @@ const LightTheme: Theme = {
   colors: {
     ...DefaultTheme.colors,
     primary: colors.primary[500],
-    background: colors.brand.background,
+    background: colors.lightBackground,
     text: colors.text.primary,
     border: colors.gray[200],
     card: colors.background.primary,
