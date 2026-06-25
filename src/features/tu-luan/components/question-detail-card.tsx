@@ -12,27 +12,19 @@ type QuestionDetailCardProps = {
 
 export function QuestionDetailCard({ question }: QuestionDetailCardProps) {
   return (
-    <View className="overflow-hidden rounded-2xl bg-white shadow-sm dark:bg-neutral-800">
-      {/* Accent bar top */}
-      <View className="h-1 w-full bg-[#4a7eab]" />
-
-      <View className="px-5 pt-4 pb-6">
-        {/* Badge + question number row */}
-        <View className="mb-4 flex-row items-center justify-between">
-          <CategoryBadge category={question.category} />
-          <Text className="text-xs font-medium text-neutral-400 dark:text-neutral-500">
-            Câu hỏi tự luận
-          </Text>
-        </View>
-
-        {/* Question text */}
-        <Text
-          className="text-[15px]/7 font-medium text-neutral-800 dark:text-neutral-100"
-          selectable
-        >
-          {question.text}
-        </Text>
+    <View className="rounded-2xl bg-white p-5 shadow-sm dark:bg-neutral-800">
+      {/* Badge */}
+      <View className="mb-4 flex-row">
+        <CategoryBadge category={question.category} />
       </View>
+
+      {/* Question text */}
+      <Text
+        className="text-lg/8 font-medium text-neutral-800 dark:text-neutral-100"
+        selectable
+      >
+        {question.text}
+      </Text>
     </View>
   );
 }
