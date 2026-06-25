@@ -1,10 +1,11 @@
+import type { SortOption, StatusOption } from './components/filter-modal';
 import type { ExamCategory } from './types';
 import { useRouter } from 'expo-router';
 import * as React from 'react';
+
 import { FlatList } from 'react-native';
 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-
 import {
   FocusAwareStatusBar,
   Pressable,
@@ -13,6 +14,7 @@ import {
 } from '@/components/ui';
 import { CategoryTabs } from './components/category-tabs';
 import { ExamCard } from './components/exam-card';
+import { FilterModal } from './components/filter-modal';
 import { SearchBar } from './components/search-bar';
 import { StatsCard } from './components/stats-card';
 import { EXAMS } from './mock-data';
@@ -22,16 +24,28 @@ export function TracNghiemScreen() {
   const insets = useSafeAreaInsets();
   const [activeCategory, setActiveCategory] = React.useState<ExamCategory>('co-so');
   const [search, setSearch] = React.useState('');
+  const [sort, setSort] = React.useState<SortOption>('default');
+  const [status, setStatus] = React.useState<StatusOption>('all');
 
   const filteredExams = React.useMemo(() => {
-    return EXAMS.filter((exam) => {
+    let result = EXAMS.filter((exam) => {
       const matchCategory = exam.category === activeCategory;
       const matchSearch = search.trim() === ''
         ? true
         : exam.title.toLowerCase().includes(search.toLowerCase());
-      return matchCategory && matchSearch;
+      const matchStatus = status === 'all' || exam.status === status;
+      return matchCategory && matchSearch && matchStatus;
     });
-  }, [activeCategory, search]);
+
+    if (sort === 'newest') {
+      result = [...result].reverse();
+    }
+    else if (sort === 'oldest') {
+      result = [...result];
+    }
+
+    return result;
+  }, [activeCategory, search, sort, status]);
 
   const totalInCategory = EXAMS.filter(e => e.category === activeCategory).length;
   const completedInCategory = EXAMS.filter(
@@ -78,13 +92,20 @@ export function TracNghiemScreen() {
             <SearchBar value={search} onChangeText={setSearch} />
 
             {/* Section title + filter */}
-            <View className="mx-4 mt-4 mb-2 flex-row items-center justify-between">
+            <View className="mx-4 mt-4 mb-4 flex-row items-center justify-between">
               <Text className="text-sm font-semibold text-neutral-800 dark:text-white">
                 Tất cả đề kiểm tra
               </Text>
-              <Pressable className="flex-row items-center gap-1" hitSlop={8}>
-                <Text className="text-sm text-neutral-500 dark:text-neutral-400">≡ Bộ lọc</Text>
-              </Pressable>
+              <FilterModal
+                onApply={({ sort: newSort, status: newStatus }) => {
+                  setSort(newSort);
+                  setStatus(newStatus);
+                }}
+                onReset={() => {
+                  setSort('default');
+                  setStatus('all');
+                }}
+              />
             </View>
           </>
         )}
