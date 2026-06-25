@@ -20,7 +20,7 @@ export function QuestionDetailCard({ question }: QuestionDetailCardProps) {
 
       {/* Question text */}
       <Text
-        className="text-lg/8 font-medium text-neutral-800 dark:text-neutral-100"
+        className="font-medium text-neutral-800 dark:text-neutral-100"
         selectable
       >
         {question.text}

@@ -26,7 +26,7 @@ export function CategoryBadge({ category }: CategoryBadgeProps) {
   const { label, bg, text, border } = CONFIG[category];
   return (
     <View className={`rounded-lg border px-3 py-1 ${bg} ${border}`}>
-      <Text className={`text-xs font-semibold ${text}`}>{label}</Text>
+      <Text className={`text-[10px] font-semibold ${text}`}>{label}</Text>
     </View>
   );
 }

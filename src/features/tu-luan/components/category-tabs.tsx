@@ -22,10 +22,10 @@ export function CategoryTabs({ active, onChange }: CategoryTabsProps) {
           <Pressable
             key={tab.key}
             onPress={() => onChange(tab.key)}
-            className="flex-1 items-center py-4"
+            className="flex-1 items-center py-3"
           >
             <Text
-              className={`text-base font-semibold ${
+              className={`text-sm font-medium ${
                 isActive
                   ? 'text-[#4a7eab]'
                   : 'text-neutral-400 dark:text-neutral-500'

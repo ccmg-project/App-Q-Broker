@@ -31,7 +31,7 @@ export function ChiTietTuLuanScreen() {
 
   if (!currentQuestion) {
     return (
-      <View className="flex-1 items-center justify-center">
+      <View className="flex-1 items-center justify-center bg-neutral-100 dark:bg-neutral-900">
         <Text className="text-neutral-500">Không tìm thấy câu hỏi.</Text>
       </View>
     );
@@ -47,10 +47,10 @@ export function ChiTietTuLuanScreen() {
         style={{ paddingTop: insets.top, paddingBottom: 12 }}
       >
         <Pressable onPress={() => router.back()} className="p-2" hitSlop={8}>
-          <Text className="text-2xl text-neutral-800 dark:text-white">←</Text>
+          <Text className="text-lg text-neutral-800 dark:text-white">←</Text>
         </Pressable>
         <View className="flex-1 items-center">
-          <Text className="text-xl font-bold text-neutral-900 dark:text-white">
+          <Text className="text-base font-semibold text-neutral-900 dark:text-white">
             Chi tiết câu hỏi
           </Text>
           <Text className="text-xs text-neutral-400 dark:text-neutral-500">
@@ -63,7 +63,14 @@ export function ChiTietTuLuanScreen() {
             {questions.length}
           </Text>
         </View>
-        <View className="size-10" />
+        <View className="flex-row items-center">
+          <Pressable className="p-2" hitSlop={8}>
+            <Text className="text-sm text-neutral-600 dark:text-neutral-300">•••</Text>
+          </Pressable>
+          <Pressable onPress={() => router.back()} className="p-2" hitSlop={8}>
+            <Text className="text-base text-neutral-600 dark:text-neutral-300">✕</Text>
+          </Pressable>
+        </View>
       </View>
 
       <ScrollView
