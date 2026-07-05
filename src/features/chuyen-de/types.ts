@@ -34,3 +34,17 @@ export type Chapter = {
   title: string;
   sections: SubSection[];
 };
+
+export type LuyenTapAnswerOption = {
+  key: 'A' | 'B' | 'C' | 'D';
+  text: string;
+};
+
+export type LuyenTapQuestion = {
+  id: string;
+  index: number;
+  text: string;
+  options: LuyenTapAnswerOption[];
+  correctKey: 'A' | 'B' | 'C' | 'D';
+  explanation?: string;
+};

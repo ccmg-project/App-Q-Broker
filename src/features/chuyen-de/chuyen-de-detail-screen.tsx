@@ -1,4 +1,4 @@
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as React from 'react';
 import { ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -17,6 +17,7 @@ import { MenuCard } from './components/menu-card';
 import { PoweredByFooter } from './components/powered-by-footer';
 
 export function ChuyenDeDetailScreen() {
+  const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const [showDevNotice, setShowDevNotice] = React.useState(false);
@@ -76,7 +77,11 @@ export function ChuyenDeDetailScreen() {
           iconBg="#FFEDD5"
           title="Luyện tập trắc nghiệm"
           subtitle="Mỗi lượt ôn tập lấy ngẫu nhiên 40 câu hỏi từ ngân hàng chuyên đề."
-          onPress={() => setShowDevNotice(true)}
+          onPress={() =>
+            router.push({
+              pathname: '/chuyen-de/luyen-tap/[id]',
+              params: { id: id ?? '1' },
+            })}
         />
 
         <MenuCard
