@@ -1,8 +1,8 @@
-import { Link } from 'expo-router';
+import { Link, useRouter } from 'expo-router';
 import * as React from 'react';
-
 import { FocusAwareStatusBar, Text, View } from '@/components/ui';
 import { LockMark } from '@/components/ui/icons';
+import { useLogin } from '@/lib/auth/hooks';
 import { translate } from '@/lib/i18n';
 import {
   AuthBackground,
@@ -16,10 +16,13 @@ export function LoginScreen() {
   const [email, setEmail] = React.useState('');
   const [password, setPassword] = React.useState('');
   const [rememberMe, setRememberMe] = React.useState(true);
+  const router = useRouter();
+  const login = useLogin();
 
-  const handleLogin = React.useCallback(() => {
-    // Placeholder to connect real login API later.
-  }, []);
+  const handleLogin = React.useCallback(async () => {
+    await login({ email, password });
+    router.replace('/');
+  }, [email, login, password, router]);
 
   return (
     <>

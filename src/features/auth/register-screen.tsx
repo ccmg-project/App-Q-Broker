@@ -1,7 +1,8 @@
+import { useRouter } from 'expo-router';
 import * as React from 'react';
-
 import { FocusAwareStatusBar, View } from '@/components/ui';
 import { LockMark } from '@/components/ui/icons';
+import { useRegister } from '@/lib/auth/hooks';
 import { translate } from '@/lib/i18n';
 import googleIcon from '../../../assets/social/google.svg';
 import linkedinIcon from '../../../assets/social/linkedin.svg';
@@ -20,10 +21,13 @@ export function RegisterScreen() {
   const [email, setEmail] = React.useState('');
   const [password, setPassword] = React.useState('');
   const [acceptedPolicy, setAcceptedPolicy] = React.useState(false);
+  const router = useRouter();
+  const register = useRegister();
 
-  const handleRegister = React.useCallback(() => {
-    // Placeholder to connect real register API later.
-  }, []);
+  const handleRegister = React.useCallback(async () => {
+    await register({ username, email, password });
+    router.replace('/');
+  }, [email, password, register, router, username]);
 
   return (
     <>

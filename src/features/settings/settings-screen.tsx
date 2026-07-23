@@ -9,6 +9,9 @@ import { Globe } from '@/components/ui/icons/globe';
 import { Info } from '@/components/ui/icons/info';
 import { Play } from '@/components/ui/icons/play';
 import { UserPlus } from '@/components/ui/icons/user-plus';
+import { useMe } from '@/lib/auth/hooks';
+import { authStore } from '@/lib/auth/store';
+import { translate } from '@/lib/i18n';
 import { Avatar } from './components/avatar';
 import { SettingsContainer } from './components/settings-container';
 import { SettingsItem } from './components/settings-item';
@@ -32,17 +35,22 @@ function RenderIcon({
 export function SettingsScreen() {
   const isDark = useColorScheme() === 'dark';
   const router = useRouter();
+  const user = authStore.use.user();
+  const refreshUser = useMe();
+
+  React.useEffect(() => {
+    void refreshUser();
+  }, [refreshUser]);
+
   return (
     <View className="flex-1">
       <FocusAwareStatusBar />
       <ScrollView>
         <View className="flex-1 px-4 py-12">
           <Avatar
-            name="John Doe"
-            userId="847294"
-            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80"
-            onPress={() => console.log('Profile avatar pressed')}
-            onCopyId={() => console.log('ID copied')}
+            name={user?.name ?? translate('settings.guest')}
+            userId={user?.id}
+            src={user?.avatar ?? 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80'}
           />
 
           {/* Ngon ngu va Chu de */}

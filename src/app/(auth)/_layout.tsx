@@ -1,5 +1,5 @@
-import { Stack } from 'expo-router';
+import { AuthGuard } from '@/components/guards/auth-guard';
 
 export default function AuthLayout() {
-  return <Stack screenOptions={{ headerShown: false }} />;
+  return <AuthGuard protectedRoute={false} />;
 }

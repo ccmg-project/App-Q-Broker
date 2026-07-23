@@ -1,5 +1,6 @@
 import { Tabs } from 'expo-router';
 import { useColorScheme } from 'react-native';
+import { AuthGuard } from '@/components/guards/auth-guard';
 
 import colors from '@/components/ui/colors';
 import {
@@ -20,7 +21,7 @@ export default function TabLayout() {
   const tabBarBackground = isDark ? colors.darkBackground : colors.white;
 
   return (
-    <>
+    <AuthGuard protectedRoute>
       <Tabs
         screenOptions={{
           tabBarLabelStyle: { fontSize: 11 },
@@ -118,6 +119,6 @@ export default function TabLayout() {
       </Tabs>
 
       <AiAssistant />
-    </>
+    </AuthGuard>
   );
 }
