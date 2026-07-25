@@ -1,8 +1,10 @@
 import type { NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
+import type { Banner } from '@/redux/banner/banner-type';
 import * as React from 'react';
 import { useEffect, useRef, useState } from 'react';
-import { Dimensions, ScrollView } from 'react-native';
+import { ActivityIndicator, Dimensions, ScrollView } from 'react-native';
 import { Image, Pressable, View } from '@/components/ui';
+import { getActiveBannersApi } from '@/redux/banner/banner-api';
 import { BannerImageViewer } from './banner-image-viewer';
 
 const { width } = Dimensions.get('window');
@@ -10,50 +12,32 @@ const SLIDER_WIDTH = width - 32;
 const BANNER_ASPECT_RATIO = 2.0;
 const SLIDER_HEIGHT = Math.round(SLIDER_WIDTH / BANNER_ASPECT_RATIO);
 
-const slides = [
-  {
-    id: '1',
-    title: 'THI CÔNG',
-    subtitle: 'NHÀ PHỐ, BIỆT THỰ,\nNHÀ VĂN PHÒNG',
-    bg: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600',
-  },
-  {
-    id: '2',
-    title: 'THIẾT KẾ',
-    subtitle: 'NỘI THẤT SANG TRỌNG,\nHUÂN HOÀN HẢO',
-    bg: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=600',
-  },
-  {
-    id: '3',
-    title: 'XÂY DỰNG',
-    subtitle: 'CHẤT LƯỢNG BỀN VỮNG,\nTẬN TÂM TRỌN GÓI',
-    bg: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=600',
-  },
-  {
-    id: '4',
-    title: 'SỬA CHỮA',
-    subtitle: 'CẢI TẠO NHANH CHÓNG,\nTỐI ƯU CHI PHÍ',
-    bg: 'https://images.unsplash.com/photo-1581094288338-2314dddb7ece?w=600',
-  },
-  {
-    id: '5',
-    title: 'TƯ VẤN',
-    subtitle: 'PHONG THỦY KIẾN TRÚC,\nHOÀN TOÀN MIỄN PHÍ',
-    bg: 'https://images.unsplash.com/photo-1531538606174-0f90ff5dce83?w=600',
-  },
-  {
-    id: '6',
-    title: 'QUẢN LÝ',
-    subtitle: 'GIÁM SÁT TIẾN ĐỘ,\nMINH BẠCH VẬT TƯ',
-    bg: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600',
-  },
-];
-
 export function SliderCanvas() {
+  const [banners, setBanners] = useState<Banner[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
   const [activeIndex, setActiveIndex] = useState(0);
   const [previewUri, setPreviewUri] = useState<string | null>(null);
+
   const scrollRef = useRef<ScrollView>(null);
   const indexRef = useRef(0);
+
+  // Gọi API lấy dữ liệu banner khi component mount
+  useEffect(() => {
+    const fetchBanners = async () => {
+      try {
+        const data = await getActiveBannersApi('HOME');
+        setBanners(data);
+      }
+      catch (error) {
+        console.error('Lỗi khi tải slider banners:', error);
+      }
+      finally {
+        setLoading(false);
+      }
+    };
+
+    fetchBanners();
+  }, []);
 
   const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
     const scrollOffset = event.nativeEvent.contentOffset.x;
@@ -62,15 +46,35 @@ export function SliderCanvas() {
     setActiveIndex(currentIndex);
   };
 
+  // Auto scroll effect
   useEffect(() => {
+    if (banners.length === 0)
+      return;
+
     const timer = setInterval(() => {
-      const next = (indexRef.current + 1) % slides.length;
+      const next = (indexRef.current + 1) % banners.length;
       indexRef.current = next;
       setActiveIndex(next);
       scrollRef.current?.scrollTo({ x: next * SLIDER_WIDTH, animated: true });
     }, 3000);
+
     return () => clearInterval(timer);
-  }, []);
+  }, [banners.length]);
+
+  if (loading) {
+    return (
+      <View
+        style={{ width: SLIDER_WIDTH, height: SLIDER_HEIGHT }}
+        className="items-center justify-center rounded-3xl bg-white shadow-sm"
+      >
+        <ActivityIndicator size="small" />
+      </View>
+    );
+  }
+
+  if (banners.length === 0) {
+    return null;
+  }
 
   return (
     <View
@@ -86,15 +90,15 @@ export function SliderCanvas() {
         scrollEventThrottle={16}
         style={{ width: SLIDER_WIDTH }}
       >
-        {slides.map(slide => (
+        {banners.map(banner => (
           <Pressable
-            key={slide.id}
+            key={banner._id}
             style={{ width: SLIDER_WIDTH }}
             className="relative h-full"
-            onPress={() => setPreviewUri(slide.bg)}
+            onPress={() => setPreviewUri(banner.imageUrl)}
           >
             <Image
-              source={slide.bg}
+              source={banner.imageUrl}
               className="absolute top-0 left-0 size-full"
               contentFit="cover"
               transition={300}
@@ -104,7 +108,7 @@ export function SliderCanvas() {
       </ScrollView>
 
       <View className="absolute inset-x-0 bottom-3 flex-row items-center justify-center gap-1.5">
-        {slides.map((_, index) => (
+        {banners.map((_, index) => (
           <View
             key={index}
             className={`h-1.5 rounded-full ${
