@@ -8,11 +8,13 @@ import { Essay } from '@/components/ui/icons/essay';
 import { Globe } from '@/components/ui/icons/globe';
 import { Info } from '@/components/ui/icons/info';
 import { Play } from '@/components/ui/icons/play';
+import { UserCircle } from '@/components/ui/icons/user-circle';
 import { UserPlus } from '@/components/ui/icons/user-plus';
-import { useMe } from '@/lib/auth/hooks';
+import { useLogout, useMe } from '@/lib/auth/hooks';
 import { authStore } from '@/lib/auth/store';
 import { translate } from '@/lib/i18n';
 import { Avatar } from './components/avatar';
+import { LogoutButton } from './components/logout-button';
 import { SettingsContainer } from './components/settings-container';
 import { SettingsItem } from './components/settings-item';
 
@@ -37,6 +39,19 @@ export function SettingsScreen() {
   const router = useRouter();
   const user = authStore.use.user();
   const refreshUser = useMe();
+  const logout = useLogout();
+  const [isLoggingOut, setIsLoggingOut] = React.useState(false);
+
+  const handleLogout = React.useCallback(async () => {
+    setIsLoggingOut(true);
+    try {
+      await logout();
+      router.replace('/(auth)/welcome');
+    }
+    finally {
+      setIsLoggingOut(false);
+    }
+  }, [logout, router]);
 
   React.useEffect(() => {
     void refreshUser();
@@ -50,16 +65,25 @@ export function SettingsScreen() {
           <Avatar
             name={user?.name ?? translate('settings.guest')}
             userId={user?.id}
-            src={user?.avatar ?? 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80'}
+            src={user?.avatar ?? undefined}
           />
 
-          {/* Ngon ngu va Chu de */}
+          {/* Liên kết mục thông tin cá nhân với dữ liệu user đã tải từ auth API. */}
           <SettingsContainer>
             <SettingsItem
-              text="settings.language" // update key if needed
+              text="settings.personal-information"
+              showArrow={true}
+              onPress={() => router.push('/settings/profile')}
+              icon={<RenderIcon IconComponent={UserCircle} isDark={isDark} />}
+            />
+          </SettingsContainer>
+
+          <SettingsContainer>
+            <SettingsItem
+              text="settings.language"
               showArrow={true}
               onPress={() => router.push('/settings/language')}
-              icon={<RenderIcon IconComponent={Globe} isDark={isDark} />} // Swap with a language icon if you have one
+              icon={<RenderIcon IconComponent={Globe} isDark={isDark} />}
             />
           </SettingsContainer>
 
@@ -121,9 +145,7 @@ export function SettingsScreen() {
             />
           </SettingsContainer>
 
-          {/* <SettingsContainer>
-            <SettingsItem text="settings.logout" />
-          </SettingsContainer> */}
+          <LogoutButton loading={isLoggingOut} onPress={() => void handleLogout()} />
         </View>
       </ScrollView>
     </View>
