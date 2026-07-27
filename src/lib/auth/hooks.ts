@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { login, logout, me, register } from './api';
+import { login, logout, me, register, updateProfile } from './api';
 import { authStore } from './store';
 
 type LoginInput = Parameters<typeof login>[0];
@@ -27,8 +27,13 @@ export function useLogout() {
   const refreshToken = authStore.use.refreshToken();
   const clearSession = authStore.use.clearSession();
   return React.useCallback(async () => {
-    if (refreshToken) {
-      await logout(refreshToken);
+    try {
+      if (refreshToken) {
+        await logout(refreshToken);
+      }
+    }
+    finally {
+      // Xóa session local dù request server thất bại để không giữ phiên đã đăng xuất.
       clearSession();
     }
   }, [clearSession, refreshToken]);
@@ -38,6 +43,15 @@ export function useMe() {
   const setUser = authStore.use.setUser();
   return React.useCallback(async () => {
     const user = await me();
+    setUser(user);
+    return user;
+  }, [setUser]);
+}
+
+export function useUpdateProfile() {
+  const setUser = authStore.use.setUser();
+  return React.useCallback(async (input: Parameters<typeof updateProfile>[0]) => {
+    const user = await updateProfile(input);
     setUser(user);
     return user;
   }, [setUser]);

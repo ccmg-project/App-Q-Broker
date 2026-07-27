@@ -87,6 +87,12 @@
   "settings": {
     "about": "Về ứng dụng",
     "app_name": "Tên ứng dụng",
+    "avatar": {
+      "cancel": "Hủy",
+      "change": "Thay ảnh",
+      "title": "Ảnh đại diện",
+      "view": "Xem ảnh"
+    },
     "customer": {
       "invite": "Mời bạn bè",
       "support": "Chăm sóc khách hàng",
@@ -101,7 +107,35 @@
     "links": "Liên kết",
     "logout": "Đăng xuất",
     "more": "Thêm",
+    "personal-information": "Thông tin cá nhân",
     "privacy": "Chính sách bảo mật",
+    "profile": {
+      "birth-date": "Ngày sinh",
+      "edit": {
+        "bod": "Chỉnh sửa ngày sinh",
+        "gender": "Chỉnh sửa giới tính",
+        "name": "Chỉnh sửa họ và tên",
+        "phoneNumber": "Chỉnh sửa số điện thoại"
+      },
+      "email": "Email",
+      "gender": "Giới tính",
+      "gender-options": {
+        "female": "Nữ",
+        "male": "Nam",
+        "other": "Khác"
+      },
+      "name": "Họ và tên",
+      "not-provided": "Chưa cập nhật",
+      "phone": "Số điện thoại",
+      "placeholders": {
+        "bod": "YYYY-MM-DD",
+        "name": "Nhập họ và tên",
+        "phoneNumber": "Nhập số điện thoại"
+      },
+      "save": "Lưu",
+      "update-error": "Không thể cập nhật thông tin. Vui lòng thử lại.",
+      "value-label": "Giá trị"
+    },
     "rate": "Đánh giá",
     "share": "Chia sẻ",
     "support": "Hỗ trợ",

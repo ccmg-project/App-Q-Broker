@@ -87,6 +87,12 @@
   "settings": {
     "about": "About",
     "app_name": "App Name",
+    "avatar": {
+      "cancel": "Cancel",
+      "change": "Change photo",
+      "title": "Profile photo",
+      "view": "View photo"
+    },
     "customer": {
       "invite": "Invite friend",
       "support": "Customer Service",
@@ -101,7 +107,35 @@
     "links": "Links",
     "logout": "Logout",
     "more": "More",
+    "personal-information": "Personal information",
     "privacy": "Privacy Policy",
+    "profile": {
+      "birth-date": "Birth date",
+      "edit": {
+        "bod": "Edit birth date",
+        "gender": "Edit gender",
+        "name": "Edit name",
+        "phoneNumber": "Edit phone number"
+      },
+      "email": "Email",
+      "gender": "Gender",
+      "gender-options": {
+        "female": "Female",
+        "male": "Male",
+        "other": "Other"
+      },
+      "name": "Name",
+      "not-provided": "Not provided",
+      "phone": "Phone",
+      "placeholders": {
+        "bod": "YYYY-MM-DD",
+        "name": "Enter your name",
+        "phoneNumber": "Enter your phone number"
+      },
+      "save": "Save",
+      "update-error": "Unable to update your information. Please try again.",
+      "value-label": "Value"
+    },
     "rate": "Rate",
     "share": "Share",
     "support": "Support",
