@@ -22,6 +22,7 @@ export * from './gamepad';
 export * from './headphone';
 export * from './home';
 export * from './language';
+export * from './light-bulb';
 export * from './lock-mark';
 export * from './menu';
 export * from './message';

@@ -2,6 +2,7 @@ import * as React from 'react';
 import { View } from 'react-native';
 
 import { Text } from '@/components/ui';
+import { LightBulb } from '@/components/ui/icons';
 
 type HintSectionProps = {
   hints: string[];
@@ -15,7 +16,7 @@ export function HintSection({ hints }: HintSectionProps) {
     <View className="rounded-2xl bg-[#fff] p-5 shadow-sm dark:bg-neutral-800">
       {/* Header */}
       <View className="mb-4 flex-row items-center gap-2">
-        <Text className="text-xl leading-none">💡</Text>
+        <LightBulb width={22} height={22} />
         <Text className="text-lg font-bold text-neutral-800 dark:text-white">
           Gợi ý
         </Text>

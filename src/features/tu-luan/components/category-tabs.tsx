@@ -5,23 +5,30 @@ import { Pressable, Text, View } from '@/components/ui';
 
 type CategoryTabsProps = {
   active: QuestionCategory;
+  categories?: QuestionCategory[];
   onChange: (category: QuestionCategory) => void;
 };
 
-const TABS: { key: QuestionCategory; label: string }[] = [
-  { key: 'co-so', label: 'Kiến thức cơ sở' },
-  { key: 'chuyen-mon', label: 'Kiến thức chuyên môn' },
-];
+const TAB_LABELS: Record<QuestionCategory, string> = {
+  'co-so': 'Kiến thức cơ sở',
+  'chuyen-mon': 'Kiến thức chuyên môn',
+};
 
-export function CategoryTabs({ active, onChange }: CategoryTabsProps) {
+const DEFAULT_CATEGORIES: QuestionCategory[] = ['co-so', 'chuyen-mon'];
+
+export function CategoryTabs({
+  active,
+  categories = DEFAULT_CATEGORIES,
+  onChange,
+}: CategoryTabsProps) {
   return (
     <View className="flex-row border-b border-neutral-200 bg-white dark:border-neutral-700 dark:bg-neutral-800">
-      {TABS.map((tab) => {
-        const isActive = tab.key === active;
+      {categories.map((category) => {
+        const isActive = category === active;
         return (
           <Pressable
-            key={tab.key}
-            onPress={() => onChange(tab.key)}
+            key={category}
+            onPress={() => onChange(category)}
             className="flex-1 items-center py-3"
           >
             <Text
@@ -31,7 +38,7 @@ export function CategoryTabs({ active, onChange }: CategoryTabsProps) {
                   : 'text-neutral-400 dark:text-neutral-500'
               }`}
             >
-              {tab.label}
+              {TAB_LABELS[category]}
             </Text>
             {isActive && (
               <View className="absolute inset-x-4 bottom-0 h-0.5 rounded-full bg-[#4a7eab]" />
