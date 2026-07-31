@@ -1,56 +1,70 @@
-import type { ExamHistory } from './types';
+import type { ExamCategory, ExamHistory } from './types';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import * as React from 'react';
 
 import { ScrollView } from 'react-native';
 
 import { FocusAwareStatusBar, Text, View } from '@/components/ui';
+import { useExam, useExamHistory } from './api';
 import { ScreenHeader } from './components/shared/screen-header';
+import { ErrorState, LoadingState } from './components/shared/screen-state';
 import { ExamBanner } from './components/trac-nghiem-detail/exam-banner';
 import { ExamDetailActions } from './components/trac-nghiem-detail/exam-detail-actions';
 import { ExamHistoryEmpty } from './components/trac-nghiem-detail/exam-history-empty';
 import { ExamHistoryList } from './components/trac-nghiem-detail/exam-history-list';
 import { ExamInfoCard } from './components/trac-nghiem-detail/exam-info-card';
 import { ResumeBanner } from './components/trac-nghiem-detail/resume-banner';
-import { getExamById, getHistoryByExamId } from './mock-data';
-import { clearExamProgress, getExamProgress, getStoredHistory } from './storage';
+import { clearExamProgress, getExamProgress } from './storage';
 
 export function TracNghiemDetailScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, category } = useLocalSearchParams<{
+    id: string;
+    category: ExamCategory;
+  }>();
   const router = useRouter();
 
-  const exam = getExamById(id ?? '');
+  const examId = id ?? '';
+  const examCategory = category ?? 'co-so';
+
+  const examQuery = useExam({ variables: { category: examCategory, examId } });
+  const historyQuery = useExamHistory({ variables: { examId } });
+  const refetchHistory = historyQuery.refetch;
 
   const [hasProgress, setHasProgress] = React.useState(false);
-  const [history, setHistory] = React.useState<ExamHistory[]>([]);
 
   // Cập nhật trạng thái "đang làm dở" + lịch sử mỗi khi màn hình được focus lại
   // (ví dụ: sau khi người dùng thoát hoặc vừa hoàn thành một lượt làm bài).
   useFocusEffect(
     React.useCallback(() => {
-      setHasProgress(!!getExamProgress(id ?? ''));
-      // Lượt đã hoàn thành (lưu cục bộ, mới nhất ở đầu) + dữ liệu seed mẫu.
-      setHistory([...getStoredHistory(id ?? ''), ...getHistoryByExamId(id ?? '')]);
-    }, [id]),
+      setHasProgress(!!getExamProgress(examId));
+      refetchHistory();
+    }, [examId, refetchHistory]),
   );
 
-  if (!exam) {
+  if (examQuery.isPending) {
+    return <LoadingState label="Đang tải thông tin đề…" />;
+  }
+
+  if (examQuery.isError || !examQuery.data) {
     return (
-      <View className="flex-1 items-center justify-center">
-        <Text className="text-neutral-500">Không tìm thấy đề thi.</Text>
-      </View>
+      <ErrorState error={examQuery.error} onRetry={examQuery.refetch} />
     );
   }
+
+  const exam = examQuery.data;
+  const history = historyQuery.data ?? [];
 
   function goToExam(resume: boolean) {
     router.push({
       pathname: '/trac-nghiem/lam-bai-kiem-tra/[id]',
-      params: resume ? { id: exam!.id, resume: '1' } : { id: exam!.id },
+      params: resume
+        ? { id: examId, category: examCategory, resume: '1' }
+        : { id: examId, category: examCategory },
     });
   }
 
   function handleRestart() {
-    clearExamProgress(exam!.id);
+    clearExamProgress(examId);
     setHasProgress(false);
     goToExam(false);
   }
@@ -58,10 +72,7 @@ export function TracNghiemDetailScreen() {
   function openReview(item: ExamHistory) {
     router.push({
       pathname: '/trac-nghiem/xem-lai/[id]',
-      params: {
-        id: item.examId,
-        answers: JSON.stringify(item.answers ?? {}),
-      },
+      params: { id: item.id },
     });
   }
 

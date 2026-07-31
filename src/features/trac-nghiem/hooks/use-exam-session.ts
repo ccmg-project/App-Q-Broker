@@ -1,81 +1,94 @@
-import type { Exam, Question } from '../types';
+import type { Exam, ExamCategory, Question } from '../types';
 
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as React from 'react';
 
-import {
-  addHistoryRecord,
-  clearExamProgress,
-  getExamProgress,
-  saveExamProgress,
-} from '../storage';
+import { showErrorMessage } from '@/components/ui';
+import { createIdempotencyKey, getApiErrorMessage } from '@/lib/api';
+import { clearExamProgress, getExamProgress, saveExamProgress } from '../storage';
 import { useCountdown } from './use-countdown';
 
-type CompletedAttempt = {
-  examId: string;
-  questionCount: number;
-  questions: Question[];
+/** Dữ liệu một lượt làm bài mà `submitter` cần để dựng request nộp lên BE. */
+export type ExamSubmitPayload = {
   answers: Record<string, string>;
+  questions: Question[];
+  /** Thời gian đã làm, tính bằng giây. */
   elapsed: number;
+  /** ISO timestamp lúc bắt đầu làm bài. */
+  startedAt: string;
+  /** Idempotency-Key giữ nguyên suốt lượt nộp (kể cả khi retry). */
+  idempotencyKey: string;
 };
 
-// Ghi lại lượt vừa hoàn thành vào lịch sử (mock: lưu cục bộ).
-function recordCompletedAttempt({
-  examId,
-  questionCount,
-  questions,
-  answers,
-  elapsed,
-}: CompletedAttempt) {
-  const correctCount = questions.filter(q => answers[q.id] === q.correctKey).length;
-  const now = new Date();
-  addHistoryRecord({
-    id: `h-${Date.now()}`,
-    examId,
-    date: `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`,
-    score: correctCount,
-    totalQuestions: questionCount,
-    durationSeconds: elapsed,
-    answers,
-  });
-}
+/**
+ * Chiến lược nộp bài, do màn hình cung cấp — nhờ vậy cùng một phiên làm bài
+ * dùng được cho cả đề thường (`POST /exams/:examId/submit`) lẫn đề tự luyện
+ * (`POST /custom-exams/submit`).
+ */
+export type ExamSubmitter = {
+  isPending: boolean;
+  submit: (payload: ExamSubmitPayload) => Promise<{ historyId: string }>;
+};
+
+type UseExamSessionOptions = {
+  exam: Exam;
+  questions: Question[];
+  category: ExamCategory;
+  submitter: ExamSubmitter;
+  /**
+   * Lưu tiến độ dang dở vào MMKV để cho phép "tiếp tục" sau (đề thường).
+   * Đề tự luyện là phiên dùng-một-lần nên tắt. Mặc định `true`.
+   */
+  persistProgress?: boolean;
+  /** Prefix cho Idempotency-Key, giúp phân biệt loại đề khi debug. */
+  idempotencyScope?: string;
+};
 
 /**
  * Quản lý toàn bộ phiên làm bài: đáp án, vị trí câu, đồng hồ, các dialog
  * nộp bài / thoát, khôi phục tiến độ khi "tiếp tục", lưu tiến độ khi thoát
- * và ghi lịch sử khi hoàn thành.
+ * và nộp bài lên BE khi hoàn thành.
+ *
+ * Hook chỉ được mount khi `exam` và `questions` đã tải xong, vì đồng hồ đếm
+ * ngược lấy tổng thời gian ngay ở lần render đầu tiên.
  */
-export function useExamSession(exam: Exam | undefined, questions: Question[]) {
+export function useExamSession({
+  exam,
+  questions,
+  category,
+  submitter,
+  persistProgress = true,
+  idempotencyScope = 'exam-submit',
+}: UseExamSessionOptions) {
   const router = useRouter();
   const { resume } = useLocalSearchParams<{ resume?: string }>();
 
-  const examId = exam?.id ?? '';
-  const durationMinutes = exam?.durationMinutes ?? 120;
-  const questionCount = exam?.questionCount ?? questions.length;
+  const examId = exam.id;
 
   // Khôi phục tiến độ đã lưu khi người dùng chọn "Tiếp tục".
   const saved = React.useMemo(
-    () => (resume === '1' ? getExamProgress(examId) : null),
-    [resume, examId],
+    () =>
+      resume === '1' && persistProgress ? getExamProgress(examId) : null,
+    [resume, examId, persistProgress],
   );
 
   const [currentIndex, setCurrentIndex] = React.useState(saved?.currentIndex ?? 0);
   const [answers, setAnswers] = React.useState<Record<string, string>>(saved?.answers ?? {});
   const [showConfirm, setShowConfirm] = React.useState(false);
   const [showExit, setShowExit] = React.useState(false);
-  const [submitting, setSubmitting] = React.useState(false);
 
   const { display: timerDisplay, elapsed } = useCountdown(
-    durationMinutes * 60,
+    exam.durationMinutes * 60,
     saved?.elapsed ?? 0,
   );
 
+  // Cùng một lượt thi phải giữ nguyên key khi retry, nếu không BE sẽ ghi thành
+  // hai lượt khác nhau.
+  const idempotencyKeyRef = React.useRef(createIdempotencyKey(idempotencyScope));
+  const startedAtRef = React.useRef(new Date().toISOString());
+
   const currentQuestion = questions[currentIndex];
   const answeredCount = Object.keys(answers).length;
-
-  // Dọn timer giả lập nộp bài khi unmount.
-  const submitTimerRef = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  React.useEffect(() => () => clearTimeout(submitTimerRef.current), []);
 
   function selectAnswer(key: string) {
     if (!currentQuestion)
@@ -83,22 +96,27 @@ export function useExamSession(exam: Exam | undefined, questions: Question[]) {
     setAnswers(prev => ({ ...prev, [currentQuestion.id]: key }));
   }
 
-  // Mock: giả lập hệ thống ghi nhận bài làm rồi chuyển sang trang kết quả.
-  function submitExam() {
+  async function submitExam() {
     setShowConfirm(false);
-    setSubmitting(true);
-    recordCompletedAttempt({ examId, questionCount, questions, answers, elapsed });
-    clearExamProgress(examId);
-    submitTimerRef.current = setTimeout(() => {
+    try {
+      const { historyId } = await submitter.submit({
+        answers,
+        questions,
+        elapsed,
+        startedAt: startedAtRef.current,
+        idempotencyKey: idempotencyKeyRef.current,
+      });
+      if (persistProgress) {
+        clearExamProgress(examId);
+      }
       router.replace({
         pathname: '/trac-nghiem/ket-qua/[id]',
-        params: {
-          id: examId,
-          answers: JSON.stringify(answers),
-          elapsed: String(elapsed),
-        },
+        params: { id: historyId, category },
       });
-    }, 1800);
+    }
+    catch (error) {
+      showErrorMessage(getApiErrorMessage(error));
+    }
   }
 
   function handleSubmit() {
@@ -110,15 +128,17 @@ export function useExamSession(exam: Exam | undefined, questions: Question[]) {
     submitExam();
   }
 
-  // Lưu tiến độ rồi thoát để có thể tiếp tục sau.
+  // Lưu tiến độ rồi thoát để có thể tiếp tục sau (chỉ với đề thường).
   function confirmExit() {
-    saveExamProgress({
-      examId,
-      answers,
-      currentIndex,
-      elapsed,
-      updatedAt: Date.now(),
-    });
+    if (persistProgress) {
+      saveExamProgress({
+        examId,
+        answers,
+        currentIndex,
+        elapsed,
+        updatedAt: Date.now(),
+      });
+    }
     setShowExit(false);
     router.back();
   }
@@ -134,7 +154,7 @@ export function useExamSession(exam: Exam | undefined, questions: Question[]) {
     setShowConfirm,
     showExit,
     setShowExit,
-    submitting,
+    submitting: submitter.isPending,
     selectAnswer,
     handleSubmit,
     submitExam,

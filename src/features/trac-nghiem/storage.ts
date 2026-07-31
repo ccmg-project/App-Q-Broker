@@ -1,10 +1,9 @@
-import type { ExamHistory } from './types';
-
 import { getItem, removeItem, setItem } from '@/lib/storage';
 
 /**
  * Tiến độ một bài thi đang làm dở, lưu cục bộ (MMKV) để cho phép tiếp tục sau.
- * Sau này khi có API có thể đồng bộ lên server.
+ * Chỉ dữ liệu dang dở nằm ở máy; lịch sử các lượt đã nộp do BE quản lý
+ * (`GET /v1/users/me/exam-history`).
  */
 export type ExamProgress = {
   examId: string;
@@ -26,16 +25,4 @@ export function saveExamProgress(progress: ExamProgress): void {
 
 export function clearExamProgress(examId: string): void {
   removeItem(progressKey(examId));
-}
-
-const historyKey = (examId: string) => `trac-nghiem.history.${examId}`;
-
-/** Lịch sử các lượt đã hoàn thành của một đề (lưu cục bộ, mới nhất ở đầu). */
-export function getStoredHistory(examId: string): ExamHistory[] {
-  return getItem<ExamHistory[]>(historyKey(examId)) ?? [];
-}
-
-export function addHistoryRecord(record: ExamHistory): void {
-  const list = getStoredHistory(record.examId);
-  setItem(historyKey(record.examId), [record, ...list]);
 }

@@ -13,7 +13,8 @@ type ExamHistoryListProps = {
 
 /**
  * Danh sách lịch sử làm bài của một đề: ngày làm + điểm số,
- * icon xanh nếu đạt (>= 60%), đỏ nếu chưa đạt.
+ * icon xanh nếu đạt, đỏ nếu chưa đạt. Kết quả đạt/không đạt do BE chấm
+ * (ngưỡng 70% điểm), FE không tự tính lại.
  * Bấm vào một lượt sẽ mở màn chi tiết để xem lại bài làm.
  */
 export function ExamHistoryList({ history, onPressItem }: ExamHistoryListProps) {
@@ -24,7 +25,7 @@ export function ExamHistoryList({ history, onPressItem }: ExamHistoryListProps) 
       </Text>
       <View className="mx-4 gap-3">
         {history.map((item) => {
-          const passed = item.score / item.totalQuestions >= 0.6;
+          const passed = item.isPassed;
           return (
             <Pressable
               key={item.id}

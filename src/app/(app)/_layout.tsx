@@ -7,7 +7,7 @@ import {
   Essay as EssayIcon,
   Home as HomeIcon,
   PenOnPaper as PenOnPaperIcon,
-  Settings as SettingsIcon,
+  UserCircle as UserCircleIcon,
 } from '@/components/ui/icons';
 import { AiAssistant } from '@/features/ai-assistant';
 
@@ -94,13 +94,12 @@ export default function TabLayout() {
         <Tabs.Screen
           name="settings"
           options={{
-            title: 'Settings',
+            title: 'Tài khoản',
             headerShown: false,
             tabBarIcon: ({ focused }) => (
-              <SettingsIcon
+              <UserCircleIcon
                 color={focused ? activeColor : inactiveColor}
                 filled={focused}
-                backgroundColor={tabBarBackground}
               />
             ),
             tabBarButtonTestID: 'settings-tab',

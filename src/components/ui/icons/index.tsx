@@ -1,6 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 export * from './ai-gear';
 export * from './ai-robot';
+export * from './arrow-left';
 export * from './arrow-right';
 export * from './arrow-up';
 export * from './bell';

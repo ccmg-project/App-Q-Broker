@@ -1,7 +1,9 @@
 import * as React from 'react';
+import { useColorScheme } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Pressable, Text, View } from '@/components/ui';
+import { ArrowLeft } from '@/components/ui/icons';
 
 type ScreenHeaderProps = {
   title: string;
@@ -15,6 +17,8 @@ type ScreenHeaderProps = {
  */
 export function ScreenHeader({ title, onBack, onClose }: ScreenHeaderProps) {
   const insets = useSafeAreaInsets();
+  const isDark = useColorScheme() === 'dark';
+  const iconColor = isDark ? '#ffffff' : '#111827';
 
   return (
     <View
@@ -22,19 +26,19 @@ export function ScreenHeader({ title, onBack, onClose }: ScreenHeaderProps) {
       style={{ paddingTop: insets.top, paddingBottom: 12 }}
     >
       <Pressable onPress={onBack} className="p-2" hitSlop={8}>
-        <Text className="text-lg text-neutral-800 dark:text-white">←</Text>
+        <ArrowLeft color={iconColor} width={24} height={24} />
       </Pressable>
 
       <Text className="flex-1 text-center text-base font-semibold text-neutral-900 dark:text-white">
         {title}
       </Text>
 
-      <View className="flex-row items-center">
-        <Pressable className="p-2" hitSlop={8}>
+      <View className="flex-row items-center gap-1.5 pr-1">
+        <Pressable className="rounded-xl border border-neutral-300 px-2.5 py-1 dark:border-neutral-600" hitSlop={8}>
           <Text className="text-sm text-neutral-600 dark:text-neutral-300">•••</Text>
         </Pressable>
-        <Pressable onPress={onClose ?? onBack} className="p-2" hitSlop={8}>
-          <Text className="text-base text-neutral-600 dark:text-neutral-300">✕</Text>
+        <Pressable onPress={onClose ?? onBack} className="rounded-xl border border-neutral-300 px-3 py-1 dark:border-neutral-600" hitSlop={8}>
+          <Text className="text-sm font-medium text-neutral-600 dark:text-neutral-300">✕</Text>
         </Pressable>
       </View>
     </View>

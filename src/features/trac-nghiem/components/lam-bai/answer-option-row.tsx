@@ -2,7 +2,7 @@ import type { AnswerOption } from '../../types';
 
 import * as React from 'react';
 import { Pressable, Text, View } from '@/components/ui';
-import { Speaker } from '@/components/ui/icons';
+import { SpeakerButton } from '../shared/speaker-button';
 
 type AnswerOptionRowProps = {
   option: AnswerOption;
@@ -14,7 +14,7 @@ export function AnswerOptionRow({ option, selected, onPress }: AnswerOptionRowPr
   return (
     <Pressable
       onPress={onPress}
-      className={`mb-3 flex-row items-center rounded-2xl bg-white px-4 py-4 dark:bg-neutral-800 ${
+      className={`mb-3 flex-row items-center rounded-2xl bg-white p-4 dark:bg-neutral-800 ${
         selected ? 'border-2 border-[#4a7eab]' : 'border border-transparent'
       }`}
     >
@@ -28,11 +28,7 @@ export function AnswerOptionRow({ option, selected, onPress }: AnswerOptionRowPr
         </Text>
       </View>
       <Text className="flex-1 text-sm text-neutral-800 dark:text-white">{option.text}</Text>
-      <Pressable className="ml-2 p-1" hitSlop={8}>
-        <Text className="text-base text-neutral-400">
-          <Speaker />
-        </Text>
-      </Pressable>
+      <SpeakerButton size="sm" />
     </Pressable>
   );
 }

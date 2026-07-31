@@ -1,53 +1,45 @@
+import type { ExamCategory } from './types';
+
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as React from 'react';
 import { ScrollView } from 'react-native';
 
-import { FocusAwareStatusBar, Text, View } from '@/components/ui';
+import { FocusAwareStatusBar, View } from '@/components/ui';
 
+import { useExamResult } from './api';
 import { CertificateCard } from './components/ket-qua/certificate-card';
 import { ResultActions } from './components/ket-qua/result-actions';
 import { ScreenHeader } from './components/shared/screen-header';
-import { getExamById, getQuestionsByExamId } from './mock-data';
+import { ErrorState, LoadingState } from './components/shared/screen-state';
+
+function formatDuration(seconds: number): string {
+  const minutes = Math.floor(seconds / 60);
+  const rest = seconds % 60;
+  return `${String(minutes).padStart(2, '0')}:${String(rest).padStart(2, '0')}`;
+}
 
 export function KetQuaTracNghiemScreen() {
-  const { id, answers: answersParam, elapsed } = useLocalSearchParams<{
+  // `id` ở màn này là ID bản ghi lịch sử do BE trả về sau khi nộp bài,
+  // không phải ID bộ đề.
+  const { id, category } = useLocalSearchParams<{
     id: string;
-    answers: string;
-    elapsed: string;
+    category: ExamCategory;
   }>();
   const router = useRouter();
 
-  const exam = getExamById(id ?? '');
-  const questions = React.useMemo(() => getQuestionsByExamId(id ?? ''), [id]);
+  const resultQuery = useExamResult({ variables: { historyId: id ?? '' } });
 
-  const answers: Record<string, string> = React.useMemo(() => {
-    try {
-      return JSON.parse(answersParam ?? '{}');
-    }
-    catch {
-      return {};
-    }
-  }, [answersParam]);
-
-  const elapsedSeconds = Number(elapsed ?? 0);
-  const correctCount = questions.filter(q => answers[q.id] === q.correctKey).length;
-  const totalCount = questions.length;
-  const isPassed = correctCount / totalCount >= 0.6;
-
-  const elapsedMm = Math.floor(elapsedSeconds / 60);
-  const elapsedSs = elapsedSeconds % 60;
-  const elapsedDisplay = `${String(elapsedMm).padStart(2, '0')}:${String(elapsedSs).padStart(2, '0')}`;
-
-  const today = new Date();
-  const dateStr = `${today.getDate()}/${today.getMonth() + 1}/${today.getFullYear()}`;
-
-  if (!exam) {
-    return (
-      <View className="flex-1 items-center justify-center">
-        <Text className="text-neutral-500">Không tìm thấy đề thi.</Text>
-      </View>
-    );
+  if (resultQuery.isPending) {
+    return <LoadingState label="Đang tải kết quả…" />;
   }
+
+  if (resultQuery.isError || !resultQuery.data) {
+    return <ErrorState error={resultQuery.error} onRetry={resultQuery.refetch} />;
+  }
+
+  const result = resultQuery.data;
+  const submittedAt = new Date(result.submittedAt);
+  const dateStr = `${submittedAt.getDate()}/${submittedAt.getMonth() + 1}/${submittedAt.getFullYear()}`;
 
   return (
     <View className="flex-1">
@@ -60,22 +52,29 @@ export function KetQuaTracNghiemScreen() {
         showsVerticalScrollIndicator={false}
       >
         <CertificateCard
-          examTitle={exam.title}
-          correctCount={correctCount}
-          totalCount={totalCount}
-          elapsedDisplay={elapsedDisplay}
-          isPassed={isPassed}
+          examTitle={result.examName}
+          correctCount={result.score}
+          totalCount={result.totalQuestions}
+          elapsedDisplay={formatDuration(result.durationSeconds)}
+          isPassed={result.isPassed}
           dateStr={dateStr}
         />
       </ScrollView>
 
       <ResultActions
         onRetry={() =>
-          router.replace({ pathname: '/trac-nghiem/lam-bai-kiem-tra/[id]', params: { id: exam.id } })}
+          // Đề tự luyện đã bị BE xoá sau khi nộp nên không mở lại theo examId
+          // được; đưa người dùng về danh sách để tạo đề ngẫu nhiên mới.
+          result.isCustom
+            ? router.replace('/trac-nghiem')
+            : router.replace({
+                pathname: '/trac-nghiem/lam-bai-kiem-tra/[id]',
+                params: { id: result.examId, category: category ?? 'co-so' },
+              })}
         onReview={() =>
           router.push({
             pathname: '/trac-nghiem/xem-lai/[id]',
-            params: { id: exam.id, answers: answersParam ?? '{}' },
+            params: { id: result.historyId },
           })}
         onShareZalo={() => {
           // TODO: integrate Zalo share SDK

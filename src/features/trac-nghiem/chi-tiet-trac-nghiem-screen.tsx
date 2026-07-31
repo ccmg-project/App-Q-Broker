@@ -4,39 +4,34 @@ import { ScrollView } from 'react-native';
 
 import { FocusAwareStatusBar, Pressable, Text, View } from '@/components/ui';
 
+import { useExamResult } from './api';
 import { ReviewQuestionCard } from './components/chi-tiet/review-question-card';
 import { QuestionNavBar } from './components/shared/question-nav-bar';
 import { ScreenHeader } from './components/shared/screen-header';
-import { getExamById, getQuestionsByExamId } from './mock-data';
+import { ErrorState, LoadingState } from './components/shared/screen-state';
 
 export function ChiTietTracNghiemScreen() {
-  const { id, answers: answersParam } = useLocalSearchParams<{
-    id: string;
-    answers: string;
-  }>();
+  // `id` là ID bản ghi lịch sử; BE trả kèm snapshot từng câu tại thời điểm nộp
+  // bài nên màn xem lại không cần tải lại đề gốc.
+  const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
 
-  const exam = getExamById(id ?? '');
-  const questions = React.useMemo(() => getQuestionsByExamId(id ?? ''), [id]);
-
-  const answers: Record<string, string> = React.useMemo(() => {
-    try {
-      return JSON.parse(answersParam ?? '{}');
-    }
-    catch {
-      return {};
-    }
-  }, [answersParam]);
-
+  const resultQuery = useExamResult({ variables: { historyId: id ?? '' } });
   const [currentIndex, setCurrentIndex] = React.useState(0);
-  const currentQuestion = questions[currentIndex];
 
-  if (!exam || !currentQuestion) {
-    return (
-      <View className="flex-1 items-center justify-center">
-        <Text className="text-neutral-500">Không tìm thấy đề thi.</Text>
-      </View>
-    );
+  if (resultQuery.isPending) {
+    return <LoadingState label="Đang tải bài làm…" />;
+  }
+
+  if (resultQuery.isError || !resultQuery.data) {
+    return <ErrorState error={resultQuery.error} onRetry={resultQuery.refetch} />;
+  }
+
+  const questions = resultQuery.data.questions;
+  const current = questions[currentIndex];
+
+  if (!current) {
+    return <ErrorState error={new Error('Bài làm này không có dữ liệu câu hỏi.')} />;
   }
 
   const centerActions = (
@@ -61,9 +56,9 @@ export function ChiTietTracNghiemScreen() {
         showsVerticalScrollIndicator={false}
       >
         <ReviewQuestionCard
-          key={currentQuestion.id}
-          question={currentQuestion}
-          userAnswer={answers[currentQuestion.id]}
+          key={current.question.id}
+          question={current.question}
+          userAnswer={current.chosenKey}
         />
       </ScrollView>
 

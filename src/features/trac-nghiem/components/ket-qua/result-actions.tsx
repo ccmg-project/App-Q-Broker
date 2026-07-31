@@ -14,7 +14,7 @@ export function ResultActions({ onRetry, onReview, onShareZalo }: ResultActionsP
 
   return (
     <View
-      className="absolute right-0 bottom-0 left-0 border-t border-neutral-200 bg-white px-4 dark:border-neutral-700 dark:bg-neutral-800"
+      className="absolute inset-x-0 bottom-0 border-t border-neutral-200 bg-white px-4 dark:border-neutral-700 dark:bg-neutral-800"
       style={{ paddingBottom: insets.bottom + 8, paddingTop: 12 }}
     >
       <Pressable
