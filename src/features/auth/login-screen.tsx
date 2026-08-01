@@ -2,7 +2,7 @@ import { Link, useRouter } from 'expo-router';
 import * as React from 'react';
 import { FocusAwareStatusBar, Text, View } from '@/components/ui';
 import { LockMark } from '@/components/ui/icons';
-import { useLogin } from '@/lib/auth/hooks';
+import { useLogin } from '@/lib/auth';
 import { translate } from '@/lib/i18n';
 import {
   AuthBackground,
@@ -18,11 +18,20 @@ export function LoginScreen() {
   const [rememberMe, setRememberMe] = React.useState(true);
   const router = useRouter();
   const login = useLogin();
+  const [errorMessage, setErrorMessage] = React.useState<string | null>(null);
 
   const handleLogin = React.useCallback(async () => {
-    await login({ email, password });
-    router.replace('/');
+    setErrorMessage(null);
+    try {
+      await login.mutateAsync({ email, password });
+      router.replace('/');
+    }
+    catch (error) {
+      setErrorMessage(error instanceof Error ? error.message : 'Đăng nhập thất bại.');
+    }
   }, [email, login, password, router]);
+
+  const canSubmit = email.length > 0 && password.length > 0;
 
   return (
     <>
@@ -43,6 +52,7 @@ export function LoginScreen() {
             <FloatingInput
               autoCapitalize="none"
               autoComplete="email"
+              editable={!login.isPending}
               keyboardType="email-address"
               label={translate('auth.login.emailLabel')}
               onChangeText={setEmail}
@@ -54,6 +64,7 @@ export function LoginScreen() {
             <FloatingInput
               autoCapitalize="none"
               autoComplete="password"
+              editable={!login.isPending}
               label={translate('auth.login.passwordLabel')}
               onChangeText={setPassword}
               placeholder="********"
@@ -80,9 +91,23 @@ export function LoginScreen() {
             </Link>
           </View>
 
+          {errorMessage
+            ? (
+                <Text
+                  accessibilityLiveRegion="polite"
+                  className="mt-4 text-center text-xs text-red-500"
+                  testID="login-error"
+                >
+                  {errorMessage}
+                </Text>
+              )
+            : null}
+
           {/* Nút gửi form đăng nhập. */}
           <AuthSubmitButton
+            disabled={!canSubmit}
             label={translate('auth.login.submit')}
+            loading={login.isPending}
             onPress={handleLogin}
             testID="login-submit-button"
             topMarginClassName="mt-16"

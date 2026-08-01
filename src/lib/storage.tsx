@@ -4,7 +4,14 @@ export const storage = createMMKV();
 
 export function getItem<T>(key: string): T | null {
   const value = storage.getString(key);
-  return value ? JSON.parse(value) || null : null;
+  if (!value)
+    return null;
+  try {
+    return (JSON.parse(value) as T | null) ?? null;
+  }
+  catch {
+    return null;
+  }
 }
 
 export async function setItem<T>(key: string, value: T) {
@@ -12,5 +19,6 @@ export async function setItem<T>(key: string, value: T) {
 }
 
 export async function removeItem(key: string) {
-  storage.remove(key);
+  // MMKV API is `delete`, not `remove`. Keep the wrapper aligned with the underlying impl.
+  (storage as unknown as { delete: (key: string) => void }).delete(key);
 }

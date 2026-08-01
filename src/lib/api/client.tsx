@@ -1,46 +1,28 @@
-import type { AxiosError, InternalAxiosRequestConfig } from 'axios';
-import type { AuthResponse } from '@/lib/auth/types';
+import type { AxiosInstance } from 'axios';
 import axios from 'axios';
 import Env from 'env';
-import { authStore, getAccessToken } from '@/lib/auth/store';
 
-export const client = axios.create({
-  baseURL: Env.EXPO_PUBLIC_API_URL,
-});
+import { getAccessToken } from '@/lib/auth/store';
 
-client.interceptors.request.use((config: InternalAxiosRequestConfig) => {
-  const token = getAccessToken();
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
-  }
-  return config;
-});
+const DEFAULT_TIMEOUT_MS = 15_000;
 
-let refreshPromise: Promise<string> | null = null;
+export function createApiClient(options: { baseURL: string; timeoutMs?: number }): AxiosInstance {
+  const instance = axios.create({
+    baseURL: options.baseURL,
+    timeout: options.timeoutMs ?? DEFAULT_TIMEOUT_MS,
+  });
 
-client.interceptors.response.use(undefined, async (error: AxiosError) => {
-  const original = error.config as (InternalAxiosRequestConfig & { _retry?: boolean }) | undefined;
-  if (error.response?.status !== 401 || !original || original._retry || original.url?.includes('/auth/refresh-token')) {
-    return Promise.reject(error);
-  }
+  instance.interceptors.request.use((config) => {
+    const token = getAccessToken();
+    if (token) {
+      config.headers.set('Authorization', `Bearer ${token}`);
+    }
+    return config;
+  });
 
-  const refreshToken = authStore.getState().refreshToken;
-  if (!refreshToken)
-    return Promise.reject(error);
+  return instance;
+}
 
-  original._retry = true;
-  refreshPromise ??= client.post<AuthResponse>('/v1/auth/refresh-token', { refreshToken })
-    .then(({ data }) => {
-      authStore.getState().setSession({ ...data, user: authStore.getState().user });
-      return data.accessToken;
-    })
-    .catch((refreshError) => {
-      authStore.getState().clearSession();
-      throw refreshError;
-    })
-    .finally(() => { refreshPromise = null; });
-
-  const accessToken = await refreshPromise;
-  original.headers.Authorization = `Bearer ${accessToken}`;
-  return client(original);
-});
+// Generic client for non-auth endpoints. Auth modules should NOT use this -
+// they go through lib/auth/client.ts which adds refresh-token handling.
+export const client = createApiClient({ baseURL: Env.EXPO_PUBLIC_API_URL });

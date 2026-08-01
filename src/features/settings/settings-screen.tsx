@@ -10,7 +10,7 @@ import { Info } from '@/components/ui/icons/info';
 import { Play } from '@/components/ui/icons/play';
 import { UserCircle } from '@/components/ui/icons/user-circle';
 import { UserPlus } from '@/components/ui/icons/user-plus';
-import { useLogout, useMe } from '@/lib/auth/hooks';
+import { useLogout, useMe } from '@/lib/auth';
 import { authStore } from '@/lib/auth/store';
 import { translate } from '@/lib/i18n';
 import { Avatar } from './components/avatar';
@@ -38,14 +38,14 @@ export function SettingsScreen() {
   const isDark = useColorScheme() === 'dark';
   const router = useRouter();
   const user = authStore.use.user();
-  const refreshUser = useMe();
+  const { refresh: refreshUser } = useMe();
   const logout = useLogout();
   const [isLoggingOut, setIsLoggingOut] = React.useState(false);
 
   const handleLogout = React.useCallback(async () => {
     setIsLoggingOut(true);
     try {
-      await logout();
+      await logout.mutateAsync();
       router.replace('/(auth)/welcome');
     }
     finally {
