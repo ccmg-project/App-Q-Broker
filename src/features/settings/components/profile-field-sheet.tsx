@@ -28,6 +28,8 @@ const GENDER_LABELS: Record<(typeof GENDER_OPTIONS)[number], TxKeyPath> = {
   other: 'settings.profile.gender-options.other',
 };
 
+export { GENDER_LABELS };
+
 type ProfileFieldSheetProps = {
   field: ProfileField | null;
   value?: string | null;
@@ -47,9 +49,9 @@ export function ProfileFieldSheet({
   onClose,
   onSave,
 }: ProfileFieldSheetProps) {
-  const [draft, setDraft] = React.useState(
-    field === 'bod' ? formatBirthDate(value) : value ?? '',
-  );
+  const initialValue = field === 'bod' ? formatBirthDate(value) : value ?? '';
+  const [draft, setDraft] = React.useState(initialValue);
+  const hasChanged = draft !== initialValue;
   const { ref, present, dismiss } = useModal();
 
   React.useEffect(() => {
@@ -116,7 +118,7 @@ export function ProfileFieldSheet({
 
         <Pressable
           onPress={() => void onSave(isBirthDate ? normalizeBirthDate(draft) : draft.trim())}
-          disabled={saving || !draft.trim()}
+          disabled={saving || !hasChanged}
           className="mt-6 items-center rounded-xl bg-[#26313D] px-4 py-3 disabled:opacity-50"
           accessibilityRole="button"
         >

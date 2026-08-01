@@ -1,5 +1,6 @@
 const ISO_DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})/;
-const DISPLAY_DATE_PATTERN = /^(\d{2})\/(\d{2})\/(\d{4})$/;
+// Hỗ trợ dd/mm/yyyy hoặc d/m/yyyy (1-2 chữ số ngày/tháng)
+const DISPLAY_DATE_PATTERN = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/;
 function pad(value: number): string {
   return String(value).padStart(2, '0');
 }

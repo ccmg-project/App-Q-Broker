@@ -7,7 +7,7 @@ import { ArrowRight } from '@/components/ui/icons';
 import { useAuth, useUpdateProfile } from '@/lib/auth/hooks';
 import { translate } from '@/lib/i18n';
 import { formatBirthDate } from './components/profile-date';
-import { ProfileFieldSheet } from './components/profile-field-sheet';
+import { GENDER_LABELS, ProfileFieldSheet } from './components/profile-field-sheet';
 
 export function ProfileScreen() {
   const isDark = useColorScheme() === 'dark';
@@ -73,11 +73,12 @@ export function ProfileScreen() {
         <ProfileRow field="name" label={translate('settings.profile.name')} value={user?.name} onPress={handleOpenField} />
         <ProfileRow label={translate('settings.profile.email')} value={user?.email} />
         <ProfileRow field="phoneNumber" label={translate('settings.profile.phone')} value={user?.phoneNumber} onPress={handleOpenField} />
-        <ProfileRow field="gender" label={translate('settings.profile.gender')} value={user?.gender} onPress={handleOpenField} />
+        <ProfileRow field="gender" label={translate('settings.profile.gender')} value={user?.gender ? translate(GENDER_LABELS[user.gender as keyof typeof GENDER_LABELS]) : undefined} onPress={handleOpenField} />
         <ProfileRow field="bod" label={translate('settings.profile.birth-date')} value={formatBirthDate(user?.bod)} onPress={handleOpenField} />
       </ScrollView>
 
       <ProfileFieldSheet
+        key={activeField}
         field={activeField}
         value={activeField ? user?.[activeField] : undefined}
         visible={Boolean(activeField)}
