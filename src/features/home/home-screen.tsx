@@ -7,15 +7,16 @@ import {
   ScrollView,
   View,
 } from '@/components/ui';
+import { BannerCarousel } from '@/features/home/components/banner-carousel';
 import { NotificationBanner } from '@/features/home/components/notification-banner';
 import { authLog, useMe } from '@/lib/auth';
 import { authStore } from '@/lib/auth/store';
+import { BannerPosition } from '@/lib/banners';
 import { translate } from '@/lib/i18n';
 import { ExploreCourses } from './components/explore-courses';
 import { HomeHeader } from './components/home-header';
 import { HomeMenu } from './components/home-menu';
 import { NavigationGrid } from './components/navigation-grid';
-import { SliderCanvas } from './components/slider-canvas';
 
 export function HomeScreen() {
   const [showMenu, setShowMenu] = useState(false);
@@ -46,7 +47,7 @@ export function HomeScreen() {
       <ScrollView className="flex-1" showsVerticalScrollIndicator={false}>
         <View className="px-4">
 
-          <SliderCanvas />
+          <BannerCarousel position={BannerPosition.HOME} />
 
           <NavigationGrid />
 
