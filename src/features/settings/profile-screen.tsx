@@ -4,17 +4,16 @@ import * as React from 'react';
 import { ScrollView, useColorScheme } from 'react-native';
 import { FocusAwareStatusBar, Pressable, Text, View } from '@/components/ui';
 import { ArrowRight } from '@/components/ui/icons';
-import { useAuth, useUpdateProfile } from '@/lib/auth/hooks';
+import { useAuthSession, useUpdateProfile } from '@/lib/auth';
 import { translate } from '@/lib/i18n';
 import { formatBirthDate } from './components/profile-date';
 import { GENDER_LABELS, ProfileFieldSheet } from './components/profile-field-sheet';
 
 export function ProfileScreen() {
   const isDark = useColorScheme() === 'dark';
-  const { user } = useAuth();
+  const { user } = useAuthSession();
   const updateProfile = useUpdateProfile();
   const [activeField, setActiveField] = React.useState<ProfileField | null>(null);
-  const [saving, setSaving] = React.useState(false);
   const [error, setError] = React.useState<string>();
 
   const handleOpenField = React.useCallback((field: ProfileField) => {
@@ -23,25 +22,21 @@ export function ProfileScreen() {
   }, []);
 
   const handleCloseSheet = React.useCallback(() => {
-    if (!saving)
+    if (!updateProfile.isPending)
       setActiveField(null);
-  }, [saving]);
+  }, [updateProfile.isPending]);
 
   const handleSaveField = React.useCallback(async (value: string) => {
     if (!activeField)
       return;
 
-    setSaving(true);
     setError(undefined);
     try {
-      await updateProfile({ [activeField]: value });
+      await updateProfile.mutateAsync({ [activeField]: value } as never);
       setActiveField(null);
     }
     catch {
       setError(translate('settings.profile.update-error'));
-    }
-    finally {
-      setSaving(false);
     }
   }, [activeField, updateProfile]);
 
@@ -82,7 +77,7 @@ export function ProfileScreen() {
         field={activeField}
         value={activeField ? user?.[activeField] : undefined}
         visible={Boolean(activeField)}
-        saving={saving}
+        saving={updateProfile.isPending}
         error={error}
         onClose={handleCloseSheet}
         onSave={handleSaveField}

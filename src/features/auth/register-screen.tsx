@@ -1,8 +1,8 @@
 import { useRouter } from 'expo-router';
 import * as React from 'react';
-import { FocusAwareStatusBar, View } from '@/components/ui';
+import { FocusAwareStatusBar, Text, View } from '@/components/ui';
 import { LockMark } from '@/components/ui/icons';
-import { useRegister } from '@/lib/auth/hooks';
+import { authLog, useRegister } from '@/lib/auth';
 import { translate } from '@/lib/i18n';
 import googleIcon from '../../../assets/social/google.svg';
 import linkedinIcon from '../../../assets/social/linkedin.svg';
@@ -17,17 +17,41 @@ import {
 } from './components';
 
 export function RegisterScreen() {
-  const [username, setUsername] = React.useState('');
+  const [name, setName] = React.useState('');
   const [email, setEmail] = React.useState('');
   const [password, setPassword] = React.useState('');
   const [acceptedPolicy, setAcceptedPolicy] = React.useState(false);
+  const [errorMessage, setErrorMessage] = React.useState<string | null>(null);
   const router = useRouter();
   const register = useRegister();
 
   const handleRegister = React.useCallback(async () => {
-    await register({ username, email, password });
-    router.replace('/');
-  }, [email, password, register, router, username]);
+    if (!acceptedPolicy) {
+      setErrorMessage('Vui lòng đồng ý điều khoản sử dụng trước khi tiếp tục.');
+      authLog.warn('register', 'blocked: policy not accepted');
+      return;
+    }
+    setErrorMessage(null);
+    authLog.info('register', 'submit', {
+      email: authLog.maskEmail(email),
+      hasName: name.length > 0,
+      hasPassword: password.length > 0,
+    });
+    try {
+      await register.mutateAsync({ name, email, password });
+      authLog.info('register', 'navigate → /');
+      router.replace('/(app)');
+    }
+    catch (error) {
+      authLog.error('register', 'submit failed', {
+        message: error instanceof Error ? error.message : 'unknown',
+        name: error instanceof Error ? error.name : 'unknown',
+      });
+      setErrorMessage(error instanceof Error ? error.message : 'Đăng ký thất bại.');
+    }
+  }, [acceptedPolicy, email, name, password, register, router]);
+
+  const canSubmit = name.length > 0 && email.length > 0 && password.length > 0;
 
   return (
     <>
@@ -47,17 +71,19 @@ export function RegisterScreen() {
           <View className="gap-5">
             <FloatingInput
               autoCapitalize="words"
-              autoComplete="username"
+              autoComplete="name"
+              editable={!register.isPending}
               label={translate('auth.register.usernameLabel')}
-              onChangeText={setUsername}
+              onChangeText={setName}
               placeholder="Jacob josef"
               testID="register-username-input"
-              value={username}
+              value={name}
             />
 
             <FloatingInput
               autoCapitalize="none"
               autoComplete="email"
+              editable={!register.isPending}
               keyboardType="email-address"
               label={translate('auth.register.emailLabel')}
               onChangeText={setEmail}
@@ -69,6 +95,7 @@ export function RegisterScreen() {
             <FloatingInput
               autoCapitalize="none"
               autoComplete="password-new"
+              editable={!register.isPending}
               label={translate('auth.register.passwordLabel')}
               onChangeText={setPassword}
               placeholder={translate('auth.register.passwordPlaceholder')}
@@ -89,9 +116,23 @@ export function RegisterScreen() {
             />
           </View>
 
+          {errorMessage
+            ? (
+                <Text
+                  accessibilityLiveRegion="polite"
+                  className="mt-4 text-center text-xs text-red-500"
+                  testID="register-error"
+                >
+                  {errorMessage}
+                </Text>
+              )
+            : null}
+
           {/* Nút gửi form đăng ký. */}
           <AuthSubmitButton
+            disabled={!canSubmit}
             label={translate('auth.register.submit')}
+            loading={register.isPending}
             onPress={handleRegister}
             testID="register-submit-button"
             topMarginClassName="mt-6"
@@ -100,14 +141,17 @@ export function RegisterScreen() {
           {/* Nhóm nút đăng ký bằng mạng xã hội. */}
           <View className="mt-8 flex-row items-center justify-center gap-5">
             <SocialIconButton
+              disabled={register.isPending}
               source={twitterIcon}
               testID="register-twitter-button"
             />
             <SocialIconButton
+              disabled={register.isPending}
               source={googleIcon}
               testID="register-google-button"
             />
             <SocialIconButton
+              disabled={register.isPending}
               source={linkedinIcon}
               testID="register-linkedin-button"
             />

@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
 
 import { PoweredByFooter } from '@/components/powered-by-footer';
 import {
@@ -7,7 +8,7 @@ import {
   View,
 } from '@/components/ui';
 import { NotificationBanner } from '@/features/home/components/notification-banner';
-import { useMe } from '@/lib/auth/hooks';
+import { authLog, useMe } from '@/lib/auth';
 import { authStore } from '@/lib/auth/store';
 import { translate } from '@/lib/i18n';
 import { ExploreCourses } from './components/explore-courses';
@@ -19,11 +20,15 @@ import { SliderCanvas } from './components/slider-canvas';
 export function HomeScreen() {
   const [showMenu, setShowMenu] = useState(false);
   const user = authStore.use.user();
-  const fetchMe = useMe();
+  const { refresh: refreshMe } = useMe();
 
-  useEffect(() => {
-    void fetchMe();
-  }, [fetchMe]);
+  // Chỉ refresh khi tab Home được focus, không refresh mỗi lần re-render.
+  useFocusEffect(
+    useCallback(() => {
+      authLog.debug('home', 'focus → refresh /v1/auth/me');
+      void refreshMe();
+    }, [refreshMe]),
+  );
 
   const userName = user?.name ?? translate('settings.guest');
   const avatar = user?.avatar ?? 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80';

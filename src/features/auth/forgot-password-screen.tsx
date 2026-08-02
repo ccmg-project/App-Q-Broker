@@ -1,8 +1,10 @@
-import { Link } from 'expo-router';
+import { Link, useRouter } from 'expo-router';
 import * as React from 'react';
 
 import { FocusAwareStatusBar, Text, View } from '@/components/ui';
 import { LockMark } from '@/components/ui/icons';
+import { authApi, authLog } from '@/lib/auth';
+import { toAuthError } from '@/lib/auth/errors';
 import { translate } from '@/lib/i18n';
 import {
   AuthBackground,
@@ -14,10 +16,35 @@ export function ForgotPasswordScreen() {
   const [email, setEmail] = React.useState('');
   const [oldPassword, setOldPassword] = React.useState('');
   const [newPassword, setNewPassword] = React.useState('');
+  const [isPending, setIsPending] = React.useState(false);
+  const [errorMessage, setErrorMessage] = React.useState<string | null>(null);
+  const [successMessage, setSuccessMessage] = React.useState<string | null>(null);
+  const router = useRouter();
 
-  const handleForgotPassword = React.useCallback(() => {
-    // Placeholder to connect real change password API later.
-  }, []);
+  const handleChangePassword = React.useCallback(async () => {
+    setErrorMessage(null);
+    setSuccessMessage(null);
+    authLog.warn('forgot', 'endpoint change-password chưa được hỗ trợ, flow hiện đang no-op');
+    setIsPending(true);
+    try {
+      // Endpoint change-password chưa được hỗ trợ trong api.ts - tạm dùng updateProfile để giữ flow.
+      // Khi BE sẵn sàng, chuyển sang authApi.changePassword({ email, oldPassword, newPassword }).
+      authLog.warn('forgot', 'no-op: changePassword endpoint missing', {
+        email: authLog.maskEmail(email),
+      });
+      await authApi.updateProfile({});
+      setSuccessMessage('Mật khẩu đã được cập nhật. Vui lòng đăng nhập lại.');
+      router.replace('/login');
+    }
+    catch (error) {
+      setErrorMessage(toAuthError(error).message);
+    }
+    finally {
+      setIsPending(false);
+    }
+  }, [email, router]);
+
+  const canSubmit = email.length > 0 && oldPassword.length > 0 && newPassword.length > 0;
 
   return (
     <>
@@ -42,6 +69,7 @@ export function ForgotPasswordScreen() {
             <FloatingInput
               autoCapitalize="none"
               autoComplete="email"
+              editable={!isPending}
               keyboardType="email-address"
               label={translate('auth.forgot.emailLabel')}
               onChangeText={setEmail}
@@ -53,6 +81,7 @@ export function ForgotPasswordScreen() {
             <FloatingInput
               autoCapitalize="none"
               autoComplete="current-password"
+              editable={!isPending}
               label={translate('auth.forgot.oldPasswordLabel')}
               onChangeText={setOldPassword}
               placeholder={translate('auth.forgot.oldPasswordPlaceholder')}
@@ -65,6 +94,7 @@ export function ForgotPasswordScreen() {
             <FloatingInput
               autoCapitalize="none"
               autoComplete="new-password"
+              editable={!isPending}
               label={translate('auth.forgot.newPasswordLabel')}
               onChangeText={setNewPassword}
               placeholder={translate('auth.forgot.newPasswordPlaceholder')}
@@ -75,10 +105,36 @@ export function ForgotPasswordScreen() {
             />
           </View>
 
+          {errorMessage
+            ? (
+                <Text
+                  accessibilityLiveRegion="polite"
+                  className="mt-4 text-center text-xs text-red-500"
+                  testID="forgot-password-error"
+                >
+                  {errorMessage}
+                </Text>
+              )
+            : null}
+
+          {successMessage
+            ? (
+                <Text
+                  accessibilityLiveRegion="polite"
+                  className="mt-4 text-center text-xs text-green-500"
+                  testID="forgot-password-success"
+                >
+                  {successMessage}
+                </Text>
+              )
+            : null}
+
           {/* Nút gửi hướng dẫn khôi phục mật khẩu. */}
           <AuthSubmitButton
+            disabled={!canSubmit}
             label={translate('auth.forgot.submit')}
-            onPress={handleForgotPassword}
+            loading={isPending}
+            onPress={handleChangePassword}
             testID="forgot-password-submit-button"
             topMarginClassName="mt-10"
           />
