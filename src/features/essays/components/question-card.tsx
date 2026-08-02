@@ -1,4 +1,4 @@
-import type { TuLuanQuestion } from '../types';
+import type { EssaysQuestion } from '../types';
 import * as React from 'react';
 
 import { Pressable, Text, View } from '@/components/ui';
@@ -6,7 +6,7 @@ import { Pressable, Text, View } from '@/components/ui';
 import { CategoryBadge } from './category-badge';
 
 type QuestionCardProps = {
-  item: TuLuanQuestion;
+  item: EssaysQuestion;
   onPress: () => void;
 };
 

@@ -77,7 +77,7 @@ export default function TabLayout() {
         />
 
         <Tabs.Screen
-          name="tu-luan"
+          name="essays"
           options={{
             title: 'Tự luận',
             headerShown: false,
@@ -88,7 +88,7 @@ export default function TabLayout() {
                 backgroundColor={tabBarBackground}
               />
             ),
-            tabBarButtonTestID: 'tu-luan-tab',
+            tabBarButtonTestID: 'essays-tab',
           }}
         />
 

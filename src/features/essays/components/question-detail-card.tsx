@@ -1,4 +1,4 @@
-import type { TuLuanQuestion } from '../types';
+import type { EssaysQuestion } from '../types';
 import * as React from 'react';
 import { View } from 'react-native';
 
@@ -7,7 +7,7 @@ import { Text } from '@/components/ui';
 import { CategoryBadge } from './category-badge';
 
 type QuestionDetailCardProps = {
-  question: TuLuanQuestion;
+  question: EssaysQuestion;
 };
 
 export function QuestionDetailCard({ question }: QuestionDetailCardProps) {
