@@ -1,6 +1,6 @@
 import { Stack } from 'expo-router';
 
-export default function TuLuanLayout() {
+export default function EssaysLayout() {
   return (
     <Stack screenOptions={{ headerShown: false }} />
   );

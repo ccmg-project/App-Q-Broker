@@ -1,33 +1,76 @@
-import type { QuestionCategory } from './types';
+import type { EssaysQuestion, QuestionCategory } from './types';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as React from 'react';
 import { ScrollView } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FocusAwareStatusBar, Pressable, Text, View } from '@/components/ui';
 
+import { toEssayError, useEssays } from '@/lib/essays';
 import { HintSection } from './components/hint-section';
 import { QuestionDetailCard } from './components/question-detail-card';
 import { QuestionNavBar } from './components/question-nav-bar';
-import { TU_LUAN_QUESTIONS } from './mock-data';
+import {
 
-export function ChiTietTuLuanScreen() {
+  toApiCategory,
+  toEssaysQuestions,
+} from './types';
+
+export function EssaysDetailScreen() {
   const { id, category } = useLocalSearchParams<{ id: string; category: QuestionCategory }>();
   const router = useRouter();
   const insets = useSafeAreaInsets();
 
-  // Filter questions by category so Prev/Next navigates within same category
-  const questions = React.useMemo(() => {
-    return TU_LUAN_QUESTIONS.filter(q => q.category === (category ?? 'co-so'));
-  }, [category]);
+  const activeCategory: QuestionCategory = category ?? 'co-so';
+  const apiCategory = toApiCategory(activeCategory);
 
-  const initialIndex = React.useMemo(
-    () => Math.max(0, questions.findIndex(q => q.id === id)),
+  // Lấy list theo category để có prev/next trong cùng nhóm.
+  const { data, isLoading, isError } = useEssays({ category: apiCategory });
+
+  const questions = React.useMemo<EssaysQuestion[]>(
+    () => (data ? toEssaysQuestions(data) : []),
+    [data],
+  );
+
+  // id từ URL được dùng để xác định câu ban đầu; prev/next điều khiển index cục bộ.
+  // Tách `urlIndex` (từ URL) và `localIndex` (do prev/next) để tránh setState trong effect.
+  const urlIndex = React.useMemo(
+    () => {
+      const found = questions.findIndex(q => q.id === id);
+      return found >= 0 ? found : 0;
+    },
     [id, questions],
   );
 
-  const [currentIndex, setCurrentIndex] = React.useState(initialIndex);
+  // Lazy init - chỉ chạy 1 lần khi mount, sau đó prev/next điều khiển localIndex.
+  const [localIndex, setLocalIndex] = React.useState(() => urlIndex);
+  const [lastSyncedUrlIndex, setLastSyncedUrlIndex] = React.useState(urlIndex);
+
+  // Đồng bộ localIndex khi URL thực sự thay đổi (vd: deep link, refetch làm list đổi).
+  if (urlIndex !== lastSyncedUrlIndex) {
+    setLastSyncedUrlIndex(urlIndex);
+    setLocalIndex(urlIndex);
+  }
+
+  const currentIndex = localIndex;
   const currentQuestion = questions[currentIndex];
+
+  if (isLoading) {
+    return (
+      <View className="flex-1 items-center justify-center bg-neutral-100 dark:bg-neutral-900">
+        <Text className="text-neutral-500">Đang tải câu hỏi...</Text>
+      </View>
+    );
+  }
+
+  if (isError) {
+    const message = toEssayError(new Error('request failed')).message;
+    return (
+      <View className="flex-1 items-center justify-center bg-neutral-100 dark:bg-neutral-900">
+        <Text className="text-neutral-500">{message}</Text>
+      </View>
+    );
+  }
 
   if (!currentQuestion) {
     return (
@@ -91,8 +134,8 @@ export function ChiTietTuLuanScreen() {
       <QuestionNavBar
         currentIndex={currentIndex}
         total={questions.length}
-        onPrev={() => setCurrentIndex(i => i - 1)}
-        onNext={() => setCurrentIndex(i => i + 1)}
+        onPrev={() => setLocalIndex(i => i - 1)}
+        onNext={() => setLocalIndex(i => i + 1)}
       />
     </View>
   );

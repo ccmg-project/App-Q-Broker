@@ -1,31 +1,57 @@
-import type { QuestionCategory } from './types';
+import type { EssaysQuestion, QuestionCategory } from './types';
 import { useRouter } from 'expo-router';
 import * as React from 'react';
 import { FlatList } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FocusAwareStatusBar, Pressable, Text, View } from '@/components/ui';
 
+import { useEssays } from '@/lib/essays';
 import { CategoryTabs } from './components/category-tabs';
 import { QuestionCard } from './components/question-card';
 import { SearchBar } from './components/search-bar';
-import { TU_LUAN_QUESTIONS } from './mock-data';
+import {
 
-export function TuLuanScreen() {
+  QUESTION_CATEGORIES,
+
+  toApiCategory,
+  toEssaysQuestions,
+} from './types';
+
+export function EssaysScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const [activeCategory, setActiveCategory] = React.useState<QuestionCategory>('co-so');
   const [search, setSearch] = React.useState('');
 
+  // Chuẩn hoá input trước khi đẩy xuống API để tránh spam request khi user gõ.
+  const trimmedSearch = search.trim();
+  const apiCategory = toApiCategory(activeCategory);
+
+  // Chỉ gửi search param khi đủ dài - BE text-index tốn resource, tránh call rỗng.
+  const apiQuery = React.useMemo(
+    () =>
+      trimmedSearch.length > 0
+        ? { category: apiCategory, search: trimmedSearch }
+        : { category: apiCategory },
+    [apiCategory, trimmedSearch],
+  );
+
+  const { data, isLoading, isError } = useEssays(apiQuery);
+
+  // Map domain Essay → EssaysQuestion để components không phụ thuộc BE.
+  const questions = React.useMemo<EssaysQuestion[]>(
+    () => (data ? toEssaysQuestions(data) : []),
+    [data],
+  );
+
+  // Filter client-side theo activeCategory để tận dụng cache list khi user đổi tab
+  // mà không cần gọi lại API (BE đã trả đúng category).
   const filteredQuestions = React.useMemo(() => {
-    return TU_LUAN_QUESTIONS.filter((q) => {
-      const matchCategory = q.category === activeCategory;
-      const matchSearch = search.trim() === ''
-        ? true
-        : q.text.toLowerCase().includes(search.toLowerCase());
-      return matchCategory && matchSearch;
-    });
-  }, [activeCategory, search]);
+    if (questions.length === 0)
+      return [];
+    return questions.filter(q => q.category === activeCategory);
+  }, [activeCategory, questions]);
 
   return (
     <View className="flex-1">
@@ -53,7 +79,11 @@ export function TuLuanScreen() {
       </View>
 
       {/* Category tabs */}
-      <CategoryTabs active={activeCategory} onChange={setActiveCategory} />
+      <CategoryTabs
+        active={activeCategory}
+        categories={QUESTION_CATEGORIES}
+        onChange={setActiveCategory}
+      />
 
       <FlatList
         data={filteredQuestions}
@@ -63,7 +93,7 @@ export function TuLuanScreen() {
             item={item}
             onPress={() =>
               router.push({
-                pathname: '/tu-luan/chi-tiet/[id]',
+                pathname: '/essays/detail/[id]',
                 params: {
                   id: item.id,
                   category: activeCategory,
@@ -73,7 +103,13 @@ export function TuLuanScreen() {
         )}
         ListEmptyComponent={(
           <View className="mt-16 items-center">
-            <Text className="text-sm text-neutral-400">Không tìm thấy câu hỏi</Text>
+            <Text className="text-sm text-neutral-400">
+              {isLoading
+                ? 'Đang tải câu hỏi...'
+                : isError
+                  ? 'Không thể tải câu hỏi, vui lòng thử lại.'
+                  : 'Không tìm thấy câu hỏi'}
+            </Text>
           </View>
         )}
         contentContainerStyle={{ paddingTop: 16, paddingBottom: 32 }}
