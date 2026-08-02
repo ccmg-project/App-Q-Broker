@@ -144,7 +144,7 @@ function CourseCard({
     <Pressable
       accessibilityRole="button"
       onPress={onPress}
-      className="relative h-50 overflow-hidden rounded-3xl"
+      className="relative h-50 overflow-hidden rounded-xl"
     >
       <Image
         source={{ uri: course.thumbnail }}
