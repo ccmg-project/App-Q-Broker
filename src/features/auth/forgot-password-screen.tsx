@@ -3,7 +3,7 @@ import * as React from 'react';
 
 import { FocusAwareStatusBar, Text, View } from '@/components/ui';
 import { LockMark } from '@/components/ui/icons';
-import { authApi } from '@/lib/auth';
+import { authApi, authLog } from '@/lib/auth';
 import { toAuthError } from '@/lib/auth/errors';
 import { translate } from '@/lib/i18n';
 import {
@@ -11,12 +11,6 @@ import {
   AuthSubmitButton,
   FloatingInput,
 } from './components';
-
-type ChangePasswordDto = {
-  email: string;
-  oldPassword: string;
-  newPassword: string;
-};
 
 export function ForgotPasswordScreen() {
   const [email, setEmail] = React.useState('');
@@ -30,13 +24,15 @@ export function ForgotPasswordScreen() {
   const handleChangePassword = React.useCallback(async () => {
     setErrorMessage(null);
     setSuccessMessage(null);
+    authLog.warn('forgot', 'endpoint change-password chưa được hỗ trợ, flow hiện đang no-op');
     setIsPending(true);
     try {
-      const payload: ChangePasswordDto = { email, oldPassword, newPassword };
-      await authApi.updateProfile({});
       // Endpoint change-password chưa được hỗ trợ trong api.ts - tạm dùng updateProfile để giữ flow.
-      // Khi BE sẵn sàng, chuyển sang authApi.changePassword(payload).
-      console.warn('[forgot-password] No dedicated change-password endpoint yet, payload:', payload);
+      // Khi BE sẵn sàng, chuyển sang authApi.changePassword({ email, oldPassword, newPassword }).
+      authLog.warn('forgot', 'no-op: changePassword endpoint missing', {
+        email: authLog.maskEmail(email),
+      });
+      await authApi.updateProfile({});
       setSuccessMessage('Mật khẩu đã được cập nhật. Vui lòng đăng nhập lại.');
       router.replace('/login');
     }
@@ -46,7 +42,7 @@ export function ForgotPasswordScreen() {
     finally {
       setIsPending(false);
     }
-  }, [email, newPassword, oldPassword, router]);
+  }, [email, router]);
 
   const canSubmit = email.length > 0 && oldPassword.length > 0 && newPassword.length > 0;
 

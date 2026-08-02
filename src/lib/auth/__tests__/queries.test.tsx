@@ -36,10 +36,9 @@ function makeWrapper() {
 }
 
 const authResponseDto = {
-  accessToken: 'access-1',
-  refreshToken: 'refresh-1',
-  expiresIn: 3600,
+  // BE trả về `data: { user, tokens }` - kiểm tra cả unwrap lẫn mapping sang Session.
   user: { id: 'u1', email: 'a@example.com', name: 'An' },
+  tokens: { accessToken: 'access-1', refreshToken: 'refresh-1', expiresIn: 3600 },
 };
 
 beforeEach(() => {

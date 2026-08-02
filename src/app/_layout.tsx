@@ -12,6 +12,7 @@ import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { useThemeConfig } from '@/components/ui/use-theme-config';
 
 import { APIProvider } from '@/lib/api';
+import { authLog } from '@/lib/auth';
 import { authStore } from '@/lib/auth/store';
 import { loadSelectedTheme } from '@/lib/hooks/use-selected-theme';
 // Import  global CSS file
@@ -38,7 +39,12 @@ export default function RootLayout() {
   // Load theme on mount
   React.useEffect(() => {
     loadSelectedTheme();
-    void authStore.getState().hydrate();
+    authLog.debug('root', 'hydrate start');
+    void authStore.getState().hydrate().then(() => {
+      authLog.info('root', 'hydrate done', {
+        isAuthenticated: authStore.getState().isAuthenticated,
+      });
+    });
   }, []);
 
   const onLayoutRootView = React.useCallback(() => {

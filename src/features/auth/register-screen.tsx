@@ -2,7 +2,7 @@ import { useRouter } from 'expo-router';
 import * as React from 'react';
 import { FocusAwareStatusBar, Text, View } from '@/components/ui';
 import { LockMark } from '@/components/ui/icons';
-import { useRegister } from '@/lib/auth';
+import { authLog, useRegister } from '@/lib/auth';
 import { translate } from '@/lib/i18n';
 import googleIcon from '../../../assets/social/google.svg';
 import linkedinIcon from '../../../assets/social/linkedin.svg';
@@ -28,14 +28,25 @@ export function RegisterScreen() {
   const handleRegister = React.useCallback(async () => {
     if (!acceptedPolicy) {
       setErrorMessage('Vui lòng đồng ý điều khoản sử dụng trước khi tiếp tục.');
+      authLog.warn('register', 'blocked: policy not accepted');
       return;
     }
     setErrorMessage(null);
+    authLog.info('register', 'submit', {
+      email: authLog.maskEmail(email),
+      hasName: name.length > 0,
+      hasPassword: password.length > 0,
+    });
     try {
       await register.mutateAsync({ name, email, password });
-      router.replace('/');
+      authLog.info('register', 'navigate → /');
+      router.replace('/(app)');
     }
     catch (error) {
+      authLog.error('register', 'submit failed', {
+        message: error instanceof Error ? error.message : 'unknown',
+        name: error instanceof Error ? error.name : 'unknown',
+      });
       setErrorMessage(error instanceof Error ? error.message : 'Đăng ký thất bại.');
     }
   }, [acceptedPolicy, email, name, password, register, router]);

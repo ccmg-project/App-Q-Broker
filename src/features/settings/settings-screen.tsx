@@ -1,5 +1,5 @@
 import Env from 'env';
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import * as React from 'react';
 import { useColorScheme } from 'react-native';
 import { FocusAwareStatusBar, ScrollView, View } from '@/components/ui';
@@ -10,7 +10,7 @@ import { Info } from '@/components/ui/icons/info';
 import { Play } from '@/components/ui/icons/play';
 import { UserCircle } from '@/components/ui/icons/user-circle';
 import { UserPlus } from '@/components/ui/icons/user-plus';
-import { useLogout, useMe } from '@/lib/auth';
+import { authLog, useLogout, useMe } from '@/lib/auth';
 import { authStore } from '@/lib/auth/store';
 import { translate } from '@/lib/i18n';
 import { Avatar } from './components/avatar';
@@ -53,9 +53,13 @@ export function SettingsScreen() {
     }
   }, [logout, router]);
 
-  React.useEffect(() => {
-    void refreshUser();
-  }, [refreshUser]);
+  // Chỉ refresh user khi tab Settings được focus - tránh loop vô hạn.
+  useFocusEffect(
+    React.useCallback(() => {
+      authLog.debug('settings', 'focus → refresh /v1/auth/me');
+      void refreshUser();
+    }, [refreshUser]),
+  );
 
   return (
     <View className="flex-1">

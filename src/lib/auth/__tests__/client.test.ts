@@ -201,7 +201,6 @@ describe('createAuthClient', () => {
             accessToken: 'NEW-ACCESS',
             refreshToken: 'NEW-REFRESH',
             expiresIn: 3600,
-            user: { id: 'u1' },
           },
         },
         status: 200,

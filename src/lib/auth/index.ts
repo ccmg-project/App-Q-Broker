@@ -11,6 +11,8 @@ export {
   toAuthError,
 } from './errors';
 
+export { authLog } from './logger';
+
 export {
   authQueryKeys,
   useAuthSession,
@@ -31,8 +33,10 @@ export {
 export type {
   ApiEnvelope,
   AuthResponseDto,
+  AuthTokensDto,
   LoginDto,
   LogoutDto,
+  RefreshResponseDto,
   RefreshTokenDto,
   RegisterDto,
   Session,

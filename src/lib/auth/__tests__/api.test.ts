@@ -21,12 +21,13 @@ const { getAuthHttpClient } = jest.requireMock('@/lib/auth/client') as {
   getAuthHttpClient: () => { post: jest.Mock; get: jest.Mock; patch: jest.Mock };
 };
 
+// BE trả về `data: { user, tokens: { accessToken, refreshToken, expiresIn } }`.
 const authResponseDto = {
-  accessToken: 'access-1',
-  refreshToken: 'refresh-1',
-  expiresIn: 3600,
-  user: { id: 'u1', email: 'a@example.com' },
+  user: { id: 'u1', email: 'a@example.com', name: 'An' },
+  tokens: { accessToken: 'access-1', refreshToken: 'refresh-1', expiresIn: 3600 },
 };
+
+const refreshResponseDto = { accessToken: 'access-1', refreshToken: 'refresh-1', expiresIn: 3600 };
 
 describe('authApi', () => {
   beforeEach(() => {
@@ -34,7 +35,7 @@ describe('authApi', () => {
     authStore.getState().clearSession();
   });
 
-  it('login unwraps envelope and returns response dto', async () => {
+  it('login unwraps envelope and returns nested { user, tokens }', async () => {
     getAuthHttpClient().post.mockResolvedValueOnce({ data: { data: authResponseDto } });
 
     const result = await authApi.login({ email: 'a@example.com', password: 'secret' });
@@ -100,5 +101,18 @@ describe('authApi', () => {
       undefined,
     );
     expect(result).toEqual(user);
+  });
+
+  it('refreshToken returns flat tokens payload', async () => {
+    getAuthHttpClient().post.mockResolvedValueOnce({ data: { data: refreshResponseDto } });
+
+    const result = await authApi.refreshToken({ refreshToken: 'refresh-1' });
+
+    expect(getAuthHttpClient().post).toHaveBeenCalledWith(
+      '/v1/auth/refresh-token',
+      { refreshToken: 'refresh-1' },
+      undefined,
+    );
+    expect(result).toEqual(refreshResponseDto);
   });
 });

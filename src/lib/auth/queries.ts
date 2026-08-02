@@ -12,6 +12,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import * as React from 'react';
 import { authApi } from './api';
+import { authLog } from './logger';
 import { authStore } from './store';
 
 export const authQueryKeys = {
@@ -21,24 +22,48 @@ export const authQueryKeys = {
 
 function toSession(dto: AuthResponseDto): Session {
   return {
-    accessToken: dto.accessToken,
-    refreshToken: dto.refreshToken,
-    expiresIn: dto.expiresIn,
-    user: dto.user,
+    accessToken: dto.tokens?.accessToken ?? null,
+    refreshToken: dto.tokens?.refreshToken ?? null,
+    expiresIn: dto.tokens?.expiresIn ?? 0,
+    user: dto.user ?? null,
   };
 }
 
 export function useLogin() {
   return useMutation<Session, Error, LoginDto>({
     mutationFn: async input => toSession(await authApi.login(input)),
-    onSuccess: session => authStore.getState().setSession(session),
+    onSuccess: (session) => {
+      authLog.debug('query', 'login success', {
+        hasUser: Boolean(session.user),
+        accessToken: authLog.maskToken(session.accessToken),
+      });
+      authStore.getState().setSession(session);
+    },
+    onError: (error) => {
+      authLog.warn('query', 'login error', {
+        message: error.message,
+        name: error.name,
+      });
+    },
   });
 }
 
 export function useRegister() {
   return useMutation<Session, Error, RegisterDto>({
     mutationFn: async input => toSession(await authApi.register(input)),
-    onSuccess: session => authStore.getState().setSession(session),
+    onSuccess: (session) => {
+      authLog.debug('query', 'register success', {
+        hasUser: Boolean(session.user),
+        accessToken: authLog.maskToken(session.accessToken),
+      });
+      authStore.getState().setSession(session);
+    },
+    onError: (error) => {
+      authLog.warn('query', 'register error', {
+        message: error.message,
+        name: error.name,
+      });
+    },
   });
 }
 
@@ -46,10 +71,13 @@ export function useLogout() {
   return useMutation<void, Error, void>({
     mutationFn: async () => {
       const refreshToken = authStore.getState().refreshToken;
-      if (!refreshToken)
+      if (!refreshToken) {
+        authLog.debug('query', 'logout skipped: no refresh token');
         return;
+      }
       try {
         await authApi.logout({ refreshToken });
+        authLog.debug('query', 'logout ok');
       }
       finally {
         // Luôn clear local session dù server có lỗi - tránh giữ phiên đã đăng xuất.
@@ -69,6 +97,10 @@ export function useMe(options: { enabled?: boolean } = {}) {
     queryFn: ({ signal }) => authApi.me({ signal }),
     enabled: enabled && hasToken,
     staleTime: 60_000,
+    // Chỉ refetch khi thật sự cần - tránh loop khi component remount.
+    refetchOnMount: false,
+    refetchOnWindowFocus: false,
+    refetchOnReconnect: true,
   });
 
   React.useEffect(() => {
@@ -77,9 +109,15 @@ export function useMe(options: { enabled?: boolean } = {}) {
     }
   }, [query.data]);
 
+  // `refresh` phải có reference ổn định để useEffect deps không bắn liên tục.
+  const refresh = React.useCallback(
+    () => queryClient.invalidateQueries({ queryKey: authQueryKeys.me() }),
+    [queryClient],
+  );
+
   return {
     ...query,
-    refresh: () => queryClient.invalidateQueries({ queryKey: authQueryKeys.me() }),
+    refresh,
   };
 }
 

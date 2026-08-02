@@ -2,7 +2,7 @@ import { Link, useRouter } from 'expo-router';
 import * as React from 'react';
 import { FocusAwareStatusBar, Text, View } from '@/components/ui';
 import { LockMark } from '@/components/ui/icons';
-import { useLogin } from '@/lib/auth';
+import { authLog, useLogin } from '@/lib/auth';
 import { translate } from '@/lib/i18n';
 import {
   AuthBackground,
@@ -22,11 +22,17 @@ export function LoginScreen() {
 
   const handleLogin = React.useCallback(async () => {
     setErrorMessage(null);
+    authLog.info('login', 'submit', { email: authLog.maskEmail(email) });
     try {
       await login.mutateAsync({ email, password });
-      router.replace('/');
+      authLog.info('login', 'navigate → /');
+      router.replace('/(app)');
     }
     catch (error) {
+      authLog.error('login', 'submit failed', {
+        message: error instanceof Error ? error.message : 'unknown',
+        name: error instanceof Error ? error.name : 'unknown',
+      });
       setErrorMessage(error instanceof Error ? error.message : 'Đăng nhập thất bại.');
     }
   }, [email, login, password, router]);

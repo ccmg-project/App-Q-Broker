@@ -2,9 +2,11 @@ import type { AxiosInstance } from 'axios';
 import axios from 'axios';
 import Env from 'env';
 
+import { authLog } from '@/lib/auth/logger';
 import { getAccessToken } from '@/lib/auth/store';
 
 const DEFAULT_TIMEOUT_MS = 15_000;
+const SCOPE = 'api.client';
 
 export function createApiClient(options: { baseURL: string; timeoutMs?: number }): AxiosInstance {
   const instance = axios.create({
@@ -17,6 +19,11 @@ export function createApiClient(options: { baseURL: string; timeoutMs?: number }
     if (token) {
       config.headers.set('Authorization', `Bearer ${token}`);
     }
+    authLog.debug(SCOPE, 'request', {
+      method: (config.method ?? 'get').toString().toUpperCase(),
+      url: config.url,
+      hasToken: Boolean(token),
+    });
     return config;
   });
 
