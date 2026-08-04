@@ -1,6 +1,6 @@
-import type { SvgProps } from 'react-native-svg';
+import { Path, type SvgProps } from 'react-native-svg';
 import * as React from 'react';
-import Svg, { Path } from 'react-native-svg';
+import Svg from 'react-native-svg';
 
 export function Crown({ color = '#000', ...props }: SvgProps) {
   return (

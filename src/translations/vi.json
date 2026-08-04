@@ -152,5 +152,23 @@
     "vietnamese": "Tiếng Việt",
     "website": "Trang web"
   },
-  "welcome": "chào mừng"
+  "welcome": "chào mừng",
+  "ranking": {
+    "you": "Bạn",
+    "youAnonymous": "Người dùng ẩn danh",
+    "currentRank": "Thứ hạng hiện tại",
+    "totalPoints": "Điểm tích lũy",
+    "pointsNeededPrefix": "",
+    "pointsNeededSuffix": "để thăng hạng",
+    "rulesLink": "Xem quy tắc"
+  },
+  "streak": {
+    "title": "Chuỗi học tập",
+    "dayPrefix": "Ngày ",
+    "pointsAwarded": "+{{points}}",
+    "milestonesTitle": "Mốc thưởng",
+    "milestoneLabel": "{{days}} ngày",
+    "longestStreakPrefix": "Kỷ lục: ",
+    "longestStreakSuffix": " ngày liên tiếp"
+  }
 }

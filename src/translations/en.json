@@ -152,5 +152,23 @@
     "vietnamese": "Vietnamese",
     "website": "Website"
   },
-  "welcome": "Welcome to obytes app site"
+  "welcome": "Welcome to obytes app site",
+  "ranking": {
+    "you": "You",
+    "youAnonymous": "Anonymous User",
+    "currentRank": "Current rank",
+    "totalPoints": "Total points",
+    "pointsNeededPrefix": "",
+    "pointsNeededSuffix": "to rank up",
+    "rulesLink": "View rules"
+  },
+  "streak": {
+    "title": "Learning Streak",
+    "dayPrefix": "Day ",
+    "pointsAwarded": "+{{points}}",
+    "milestonesTitle": "Reward Milestones",
+    "milestoneLabel": "{{days}} days",
+    "longestStreakPrefix": "Best streak: ",
+    "longestStreakSuffix": " consecutive days"
+  }
 }
