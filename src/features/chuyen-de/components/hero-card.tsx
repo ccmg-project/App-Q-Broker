@@ -10,7 +10,7 @@ export function HeroCard() {
   return (
     <View className="mx-4 mt-4 overflow-hidden rounded-2xl">
       <ImageBackground
-        source={require('@/assets/courses/course-1.jpg')}
+        source={require('@/../assets/courses/course-1.jpg')}
         style={{ width: cardWidth, height: cardWidth * 0.52 }}
         resizeMode="cover"
       >

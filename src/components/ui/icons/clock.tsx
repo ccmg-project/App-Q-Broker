@@ -1,17 +1,12 @@
 import type { SvgProps } from 'react-native-svg';
 import * as React from 'react';
-import Svg, { Path } from 'react-native-svg';
+import Svg, { Circle, Polyline } from 'react-native-svg';
 
 export function Clock({ color = '#000', ...props }: SvgProps) {
   return (
-    <Svg width={24} height={24} viewBox="0 0 24 24" fill="none" {...props}>
-      <Path
-        d="M12 8v4l3 3m6-3a9 9 0 1 1-9-9c2.52 0 4.93 1.04 6.66 2.87M21 3v5h-5"
-        stroke={color}
-        strokeWidth={2}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+    <Svg width={24} height={24} fill="none" viewBox="0 0 24 24" stroke={color} strokeWidth={2} {...props}>
+      <Circle cx="12" cy="12" r="10" />
+      <Polyline points="12 6 12 12 16 14" />
     </Svg>
   );
 }

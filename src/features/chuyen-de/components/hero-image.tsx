@@ -8,7 +8,7 @@ export function HeroImage() {
 
   return (
     <ImageBackground
-      source={require('@/assets/courses/course-1.jpg')}
+      source={require('@/../assets/courses/course-1.jpg')}
       style={{ width, height: width * 0.52 }}
       resizeMode="cover"
     >

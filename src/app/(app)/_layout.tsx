@@ -116,6 +116,22 @@ export default function TabLayout() {
             headerShown: false,
           }}
         />
+
+        {/* Ranking pages — ẩn khỏi thanh tab nhưng vẫn điều hướng được */}
+        <Tabs.Screen
+          name="leaderboard"
+          options={{
+            href: null,
+            headerShown: false,
+          }}
+        />
+        <Tabs.Screen
+          name="ranking-rules"
+          options={{
+            href: null,
+            headerShown: false,
+          }}
+        />
       </Tabs>
 
       <AiAssistant />

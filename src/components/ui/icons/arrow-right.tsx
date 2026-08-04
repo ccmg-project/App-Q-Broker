@@ -1,27 +1,12 @@
 import type { SvgProps } from 'react-native-svg';
 import * as React from 'react';
-import { StyleSheet } from 'react-native';
-import Svg, { Path } from 'react-native-svg';
+import Svg, { Line, Polyline } from 'react-native-svg';
 
-import { isRTL } from '@/lib/i18n';
-
-export function ArrowRight({ color = '#CCC', style, ...props }: SvgProps) {
+export function ArrowRight({ color = '#000', ...props }: SvgProps) {
   return (
-    <Svg
-      width={7}
-      height={14}
-      viewBox="0 0 7 14"
-      fill="none"
-      {...props}
-      style={StyleSheet.flatten([
-        style,
-        { transform: [{ scaleX: isRTL ? -1 : 1 }] },
-      ])}
-    >
-      <Path
-        d="M.872 13.101a.874.874 0 0 0 .621-.253l5.252-5.253a.875.875 0 0 0 0-1.234L1.493 1.11A.875.875 0 0 0 .26 2.343l4.63 4.63-4.63 4.632A.876.876 0 0 0 .872 13.1Z"
-        fill={color}
-      />
+    <Svg width={24} height={24} fill="none" viewBox="0 0 24 24" stroke={color} strokeWidth={2} {...props}>
+      <Line x1="5" y1="12" x2="19" y2="12" />
+      <Polyline points="12 5 19 12 12 19" />
     </Svg>
   );
 }
