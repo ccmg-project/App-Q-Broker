@@ -1,29 +1,37 @@
 import type { LearningStreakOverview } from '../ranking-types';
-import { translate } from '@/lib/i18n';
-import { Fire, Gift } from '@/components/ui/icons';
 import { ScrollView, Text, View } from '@/components/ui';
+import { Fire, Gift } from '@/components/ui/icons';
+import { translate } from '@/lib/i18n';
 
-const getDayReward = (day: number): number => {
-  if (day === 3) return 50;
-  if (day === 7) return 150;
-  if (day === 15) return 300;
-  if (day === 30) return 700;
+function getDayReward(day: number): number {
+  if (day === 3)
+    return 50;
+  if (day === 7)
+    return 150;
+  if (day === 15)
+    return 300;
+  if (day === 30)
+    return 700;
   return 10;
-};
+}
 
-const getMilestoneReward = (milestone: number): number => {
-  if (milestone === 3) return 50;
-  if (milestone === 7) return 150;
-  if (milestone === 15) return 300;
-  if (milestone === 30) return 700;
+function getMilestoneReward(milestone: number): number {
+  if (milestone === 3)
+    return 50;
+  if (milestone === 7)
+    return 150;
+  if (milestone === 15)
+    return 300;
+  if (milestone === 30)
+    return 700;
   return 0;
-};
+}
 
-interface StreakDayCardProps {
+type StreakDayCardProps = {
   day: number;
   currentStreak: number;
   isTodayDone: boolean;
-}
+};
 
 function StreakDayCard({ day, currentStreak, isTodayDone }: StreakDayCardProps) {
   const isCompleted = day < currentStreak || (day === currentStreak && isTodayDone);
@@ -31,229 +39,121 @@ function StreakDayCard({ day, currentStreak, isTodayDone }: StreakDayCardProps) 
   const isMilestone = day === 3 || day === 7 || day === 15 || day === 30;
   const rewardPoints = getDayReward(day);
 
-  let cardBg = '#F8FAFC';
-  let cardBorder = '#E2E8F0';
-  let cardBorderStyle: 'solid' | 'dashed' = 'solid';
-  let cardScale = 1;
+  const cardClasses = [
+    'flex-1 items-center py-2 px-1 rounded-xl border min-w-12',
+    isCompleted ? 'bg-orange-100/20 border-amber-300/50' : '',
+    isCurrent ? 'bg-amber-100/20 border-dashed border-amber-300 scale-105' : '',
+    !isCompleted && !isCurrent ? 'bg-slate-100/30 border-slate-200/50' : '',
+  ].filter(Boolean).join(' ');
 
-  if (isCompleted) {
-    cardBg = 'rgba(255, 237, 213, 0.2)';
-    cardBorder = 'rgba(253, 230, 138, 0.5)';
-  } else if (isCurrent) {
-    cardBg = 'rgba(254, 243, 199, 0.2)';
-    cardBorder = '#FDE68A';
-    cardBorderStyle = 'dashed';
-    cardScale = 1.03;
-  } else {
-    cardBg = 'rgba(241, 245, 249, 0.3)';
-    cardBorder = 'rgba(241, 245, 249, 0.5)';
-  }
+  const dayTextClasses = [
+    'text-[9px] font-bold uppercase tracking-wide mb-1.5',
+    isCompleted ? 'text-orange-500' : '',
+    isCurrent ? 'text-amber-600' : '',
+    !isCompleted && !isCurrent ? 'text-slate-400' : '',
+  ].filter(Boolean).join(' ');
 
-  let dayTextColor = '#94A3B8';
-  if (isCompleted) dayTextColor = '#F97316';
-  else if (isCurrent) dayTextColor = '#D97706';
+  const circleClasses = [
+    'w-8 h-8 rounded-full items-center justify-center my-1',
+    isCompleted ? 'bg-orange-500' : '',
+    isCurrent ? 'bg-amber-100' : '',
+    !isCompleted && !isCurrent ? 'bg-slate-100' : '',
+  ].filter(Boolean).join(' ');
 
-  let circleBg = '#F1F5F9';
-  let iconColor = '#CBD5E1';
-  if (isCompleted) {
-    circleBg = '#F97316';
-    iconColor = '#FFFFFF';
-  } else if (isCurrent) {
-    circleBg = '#FEF3C7';
-    iconColor = '#F59E0B';
-  } else if (isMilestone) {
-    iconColor = '#94A3B8';
-  }
+  const iconColor = isCompleted ? '#FFFFFF' : isCurrent ? '#F59E0B' : isMilestone ? '#94A3B8' : '#CBD5E1';
 
-  let rewardTextColor = '#64748B';
-  if (isCompleted) rewardTextColor = '#EA580C';
-  else if (isCurrent) rewardTextColor = '#D97706';
+  const rewardTextClasses = [
+    'text-[9px] font-black mt-1',
+    isCompleted ? 'text-orange-600' : '',
+    isCurrent ? 'text-amber-600' : '',
+    !isCompleted && !isCurrent ? 'text-slate-500' : '',
+  ].filter(Boolean).join(' ');
 
   return (
-    <View
-      style={{
-        flex: 1,
-        alignItems: 'center',
-        paddingVertical: 8,
-        paddingHorizontal: 4,
-        borderRadius: 12,
-        backgroundColor: cardBg,
-        borderColor: cardBorder,
-        borderStyle: cardBorderStyle,
-        borderWidth: 1,
-        minWidth: 48,
-        transform: [{ scale: cardScale }],
-      }}
-    >
-      <Text
-        style={{
-          color: dayTextColor,
-          fontSize: 9,
-          fontWeight: 'bold',
-          textTransform: 'uppercase',
-          letterSpacing: 0.5,
-          marginBottom: 6,
-        }}
-      >
-        {translate('streak.dayPrefix')}{day}
+    <View className={cardClasses}>
+      <Text className={dayTextClasses}>
+        {translate('streak.dayPrefix')}
+        {day}
       </Text>
 
-      <View
-        style={{
-          width: 32,
-          height: 32,
-          borderRadius: 16,
-          backgroundColor: circleBg,
-          alignItems: 'center',
-          justifyContent: 'center',
-          marginVertical: 4,
-        }}
-      >
-        {isCompleted ? (
-          <Fire color={iconColor} width={16} height={16} />
-        ) : isMilestone ? (
-          <Gift color={iconColor} width={16} height={16} />
-        ) : (
-          <Fire color={iconColor} width={16} height={16} />
-        )}
+      <View className={circleClasses}>
+        {isCompleted
+          ? (
+              <Fire color={iconColor} width={16} height={16} />
+            )
+          : isMilestone
+            ? (
+                <Gift color={iconColor} width={16} height={16} />
+              )
+            : (
+                <Fire color={iconColor} width={16} height={16} />
+              )}
       </View>
 
-      <Text
-        style={{
-          color: rewardTextColor,
-          fontSize: 9,
-          fontWeight: '900',
-          marginTop: 4,
-        }}
-      >
-        +{rewardPoints}
+      <Text className={rewardTextClasses}>
+        +
+        {rewardPoints}
       </Text>
     </View>
   );
 }
 
-interface MilestoneNodeProps {
+type MilestoneNodeProps = {
   milestone: number;
   currentStreak: number;
   nextMilestone: number | null;
-}
+};
 
 function MilestoneNode({ milestone, currentStreak, nextMilestone }: MilestoneNodeProps) {
   const isMilestoneReached = currentStreak >= milestone;
   const isNext = nextMilestone === milestone;
   const reward = getMilestoneReward(milestone);
 
-  let circleBg = '#FFFFFF';
-  let circleBorder = '#E2E8F0';
-  let textColor = '#94A3B8';
-  let scale = 1;
+  const circleClasses = [
+    'w-7 h-7 rounded-full items-center justify-center border',
+    isMilestoneReached ? 'bg-orange-500 border-orange-600' : '',
+    isNext ? 'bg-white border-orange-400 scale-110' : '',
+    !isMilestoneReached && !isNext ? 'bg-white border-slate-200' : '',
+  ].filter(Boolean).join(' ');
 
-  if (isMilestoneReached) {
-    circleBg = '#F97316';
-    circleBorder = '#EA580C';
-    textColor = '#FFFFFF';
-  } else if (isNext) {
-    circleBg = '#FFFFFF';
-    circleBorder = '#FB923C';
-    textColor = '#EA580C';
-    scale = 1.1;
-  }
+  const textColor = isMilestoneReached ? '#FFFFFF' : isNext ? '#EA580C' : '#94A3B8';
 
-  let rewardColor = '#94A3B8';
-  if (isMilestoneReached) rewardColor = '#EA580C';
-  else if (isNext) rewardColor = '#F97316';
+  const rewardColor = isMilestoneReached ? '#EA580C' : isNext ? '#F97316' : '#94A3B8';
 
   return (
-    <View style={{ alignItems: 'center' }}>
-      <View
-        style={{
-          width: 28,
-          height: 28,
-          borderRadius: 14,
-          backgroundColor: circleBg,
-          borderWidth: 1,
-          borderColor: circleBorder,
-          alignItems: 'center',
-          justifyContent: 'center',
-          transform: [{ scale }],
-        }}
-      >
-        <Text
-          style={{
-            color: textColor,
-            fontSize: 10,
-            fontWeight: 'bold',
-          }}
-        >
+    <View className="items-center">
+      <View className={circleClasses}>
+        <Text className="text-[10px] font-bold" style={{ color: textColor }}>
           {isMilestoneReached ? '✓' : milestone}
         </Text>
       </View>
 
-      <Text
-        style={{
-          color: rewardColor,
-          fontSize: 9,
-          fontWeight: 'bold',
-          marginTop: 6,
-        }}
-      >
-        +{reward}
+      <Text className="mt-1.5 text-[9px] font-bold" style={{ color: rewardColor }}>
+        +
+        {reward}
       </Text>
-      <Text
-        style={{
-          color: '#94A3B8',
-          fontSize: 8,
-          fontWeight: 'bold',
-          marginTop: 4,
-        }}
-      >
+      <Text className="mt-1 text-[8px] font-bold text-slate-400">
         {translate('streak.milestoneLabel', { days: milestone })}
       </Text>
     </View>
   );
 }
 
-interface DailyStreakBoardProps {
+type DailyStreakBoardProps = {
   streak: LearningStreakOverview | null;
   loading: boolean;
-}
+};
 
 export function DailyStreakBoard({ streak, loading }: DailyStreakBoardProps) {
   if (loading) {
     return (
-      <View
-        style={{
-          marginHorizontal: 16,
-          marginVertical: 8,
-          padding: 16,
-          borderRadius: 16,
-          backgroundColor: '#FFFFFF',
-          shadowColor: '#000',
-          shadowOffset: { width: 0, height: 1 },
-          shadowOpacity: 0.05,
-          shadowRadius: 2,
-          elevation: 1,
-        }}
-      >
-        <View
-          style={{
-            height: 20,
-            width: 128,
-            backgroundColor: '#E2E8F0',
-            borderRadius: 4,
-            marginBottom: 16,
-          }}
-        />
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 8 }}>
-          {[1, 2, 3, 4, 5, 6, 7].map((idx) => (
+      <View className="mx-4 my-2 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
+        <View className="mb-4 h-5 w-32 rounded-sm bg-slate-200" />
+        <View className="flex-row justify-between gap-2">
+          {[1, 2, 3, 4, 5, 6, 7].map(idx => (
             <View
               key={idx}
-              style={{
-                flex: 1,
-                height: 64,
-                backgroundColor: '#F1F5F9',
-                borderRadius: 8,
-              }}
+              className="h-16 flex-1 rounded-lg bg-slate-100"
             />
           ))}
         </View>
@@ -261,7 +161,8 @@ export function DailyStreakBoard({ streak, loading }: DailyStreakBoardProps) {
     );
   }
 
-  if (!streak) return null;
+  if (!streak)
+    return null;
 
   const currentStreak = streak.currentStreakDays;
   const isTodayDone = streak.todayCompleted;
@@ -271,8 +172,10 @@ export function DailyStreakBoard({ streak, loading }: DailyStreakBoardProps) {
   const days = Array.from({ length: 7 }, (_, i) => startDay + i);
 
   const getProgressPercent = (): number => {
-    if (currentStreak < 3) return 0;
-    if (currentStreak >= 30) return 100;
+    if (currentStreak < 3)
+      return 0;
+    if (currentStreak >= 30)
+      return 100;
 
     if (currentStreak >= 3 && currentStreak < 7) {
       return ((currentStreak - 3) / (7 - 3)) * 33.3;
@@ -289,26 +192,11 @@ export function DailyStreakBoard({ streak, loading }: DailyStreakBoardProps) {
   const progressPercent = getProgressPercent();
 
   return (
-    <View
-      style={{
-        // marginHorizontal: 16,
-        marginVertical: 8,
-        padding: 16,
-        borderRadius: 16,
-        backgroundColor: '#FFFFFF',
-        borderWidth: 1,
-        borderColor: '#F8FAFC',
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 1 },
-        shadowOpacity: 0.05,
-        shadowRadius: 2,
-        elevation: 1,
-      }}
-    >
-      <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 14 }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+    <View className="my-2 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
+      <View className="mb-3.5 flex-row items-center">
+        <View className="flex-row items-center gap-1.5">
           <Fire color="#F97316" width={18} height={18} />
-          <Text style={{ fontWeight: 'bold', fontSize: 14, color: '#1E293B' }}>
+          <Text className="text-sm font-bold text-slate-800">
             {translate('streak.title')}
           </Text>
         </View>
@@ -319,8 +207,8 @@ export function DailyStreakBoard({ streak, loading }: DailyStreakBoardProps) {
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={{ paddingRight: 8 }}
       >
-        <View style={{ flexDirection: 'row', gap: 8 }}>
-          {days.map((day) => (
+        <View className="flex-row gap-2">
+          {days.map(day => (
             <StreakDayCard
               key={day}
               day={day}
@@ -331,56 +219,17 @@ export function DailyStreakBoard({ streak, loading }: DailyStreakBoardProps) {
         </View>
       </ScrollView>
 
-      <View
-        style={{
-          marginTop: 20,
-          paddingTop: 16,
-          borderTopWidth: 1,
-          borderTopColor: '#F8FAFC',
-        }}
-      >
-        <Text
-          style={{
-            fontWeight: 'bold',
-            fontSize: 11,
-            color: '#64748B',
-            marginBottom: 16,
-          }}
-        >
+      <View className="mt-5 border-t border-slate-100 pt-4">
+        <Text className="mb-4 text-[11px] font-bold text-slate-500">
           {translate('streak.milestonesTitle')}
         </Text>
-        <View
-          style={{
-            flexDirection: 'row',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            paddingHorizontal: 10,
-            position: 'relative',
-          }}
-        >
+        <View className="relative flex-row items-center justify-between px-2.5">
+          <View className="absolute top-3.5 right-5 left-5 h-0.75 rounded-sm bg-slate-100" />
           <View
-            style={{
-              position: 'absolute',
-              left: 20,
-              right: 20,
-              top: 14,
-              height: 3,
-              backgroundColor: '#F1F5F9',
-              borderRadius: 2,
-            }}
+            className="absolute top-3.5 left-5 h-0.75 rounded-sm"
+            style={{ width: `${progressPercent}%`, backgroundColor: '#FB923C' }}
           />
-          <View
-            style={{
-              position: 'absolute',
-              left: 20,
-              top: 14,
-              height: 3,
-              width: `${progressPercent}%`,
-              backgroundColor: '#FB923C',
-              borderRadius: 2,
-            }}
-          />
-          {[3, 7, 15, 30].map((milestone) => (
+          {[3, 7, 15, 30].map(milestone => (
             <MilestoneNode
               key={milestone}
               milestone={milestone}
@@ -392,23 +241,15 @@ export function DailyStreakBoard({ streak, loading }: DailyStreakBoardProps) {
       </View>
 
       {streak.longestStreakDays > 0 && (
-        <View
-          style={{
-            marginTop: 16,
-            paddingTop: 12,
-            borderTopWidth: 1,
-            borderTopColor: '#F8FAFC',
-            alignItems: 'center',
-          }}
-        >
-          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-            <Text style={{ fontSize: 10, color: '#94A3B8', fontWeight: 'bold' }}>
+        <View className="mt-4 items-center border-t border-slate-100 pt-3">
+          <View className="flex-row items-center">
+            <Text className="text-[10px] font-bold text-slate-400">
               {translate('streak.longestStreakPrefix')}
             </Text>
-            <Text style={{ fontSize: 10, color: '#F97316', fontWeight: '900' }}>
+            <Text className="text-[10px] font-black text-orange-500">
               {streak.longestStreakDays}
             </Text>
-            <Text style={{ fontSize: 10, color: '#94A3B8', fontWeight: 'bold' }}>
+            <Text className="text-[10px] font-bold text-slate-400">
               {translate('streak.longestStreakSuffix')}
             </Text>
           </View>

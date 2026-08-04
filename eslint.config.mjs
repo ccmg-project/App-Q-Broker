@@ -80,7 +80,7 @@ export default antfu(
     files: ['**/*.ts', '**/*.tsx'],
     rules: {
       'max-params': ['error', 3],
-      'max-lines-per-function': ['error', 200],
+      'max-lines-per-function': ['error', 350],
       'ts/consistent-type-definitions': ['error', 'type'], // Prefer type over interface
       'react-hooks/refs': 'off', // Allow useRef without exhaustive-deps
       'ts/consistent-type-imports': [

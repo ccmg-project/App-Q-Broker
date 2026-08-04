@@ -32,13 +32,13 @@ export function HomeHeader({ userName = 'Khách', onMenuPress }: HomeHeaderProps
         </Pressable>
 
         <View className="flex-1">
-          <Text className="text-2xl font-bold text-neutral-900 dark:text-white">
+          <Text className="text-xl font-bold text-neutral-900 dark:text-white">
             {translate('home.greetingTitle', { name: userName })}
           </Text>
-          <Text className="text-base font-bold text-neutral-500 dark:text-neutral-400">
+          <Text className="text-sm font-bold text-neutral-500 dark:text-neutral-400">
             {translate('home.greetingQuestion')}
           </Text>
-          <Text className="text-base font-bold text-neutral-500 dark:text-neutral-400">
+          <Text className="text-sm font-bold text-neutral-500 dark:text-neutral-400">
             {translate('home.greetingHint')}
           </Text>
         </View>

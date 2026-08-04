@@ -1,6 +1,10 @@
 import type { StoreApi, UseBoundStore } from 'zustand';
 import { Linking } from 'react-native';
 
+export function getCurrentTimestamp(): string {
+  return new Date().toISOString();
+}
+
 export function openLinkInBrowser(url: string) {
   Linking.canOpenURL(url).then(canOpen => canOpen && Linking.openURL(url));
 }

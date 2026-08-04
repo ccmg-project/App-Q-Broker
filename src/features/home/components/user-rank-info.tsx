@@ -1,45 +1,32 @@
 import type { MyRankResponse } from '../ranking-types';
-import { translate } from '@/lib/i18n';
+import { router } from 'expo-router';
 import { Image, Pressable, Text, View } from '@/components/ui';
 import { ArrowRight, Info, Star } from '@/components/ui/icons';
-import { router } from 'expo-router';
+import {
+  getLocalizedTierNameWithLevel,
+  getTierColor,
+} from '@/features/ranking';
+import { TierBadge } from '@/features/ranking/components';
+import { translate } from '@/lib/i18n';
 
-const DEFAULT_AVATAR_URL =
-  'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80';
+const DEFAULT_AVATAR_URL
+  = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80';
 
-export const getTierColor = (tier: string) => {
-  const clean = (tier || '').toLowerCase();
-  if (clean.includes('bronze') || clean.includes('đồng') || clean.includes('dong'))
-    return { text: '#9A3412', bg: '#FFEDD5' };
-  if (clean.includes('silver') || clean.includes('bạc') || clean.includes('bac'))
-    return { text: '#475569', bg: '#F1F5F9' };
-  if (clean.includes('gold') || clean.includes('vàng') || clean.includes('vang'))
-    return { text: '#CA8A04', bg: '#FEF9C3' };
-  if (clean.includes('platinum') || clean.includes('bạch kim') || clean.includes('bach kim'))
-    return { text: '#1D4ED8', bg: '#DBEAFE' };
-  if (clean.includes('diamond') || clean.includes('kim cương') || clean.includes('kim cuong'))
-    return { text: '#6D28D9', bg: '#EDE9FE' };
-  if (clean.includes('master') || clean.includes('cao thủ') || clean.includes('cao thu'))
-    return { text: '#E11D48', bg: '#FFE4E6' };
-  if (clean.includes('legend') || clean.includes('huyền thoại') || clean.includes('huyen thoai'))
-    return { text: '#0891B2', bg: '#ECFEFF' };
-  return { text: '#1E293B', bg: '#F8FAFC' };
+const TierNameBadge: React.FC<{ tier: string }> = ({ tier }) => {
+  const colors = getTierColor(tier);
+  return (
+    <View
+      className="rounded-sm px-1.5 py-0.5"
+      style={{ backgroundColor: colors.bg }}
+    >
+      <Text className="text-[9px] font-bold" style={{ color: colors.text }}>
+        {getLocalizedTierNameWithLevel(tier)}
+      </Text>
+    </View>
+  );
 };
 
-type TierName = string;
-export const getLocalizedTierName = (tier: TierName): string => {
-  const clean = (tier || '').toLowerCase();
-  if (clean.includes('bronze') || clean.includes('đồng') || clean.includes('dong')) return 'Đồng';
-  if (clean.includes('silver') || clean.includes('bạc') || clean.includes('bac')) return 'Bạc';
-  if (clean.includes('gold') || clean.includes('vàng') || clean.includes('vang')) return 'Vàng';
-  if (clean.includes('platinum') || clean.includes('bạch kim') || clean.includes('bach kim')) return 'Bạch Kim';
-  if (clean.includes('diamond') || clean.includes('kim cương') || clean.includes('kim cuong')) return 'Kim Cương';
-  if (clean.includes('master') || clean.includes('cao thủ') || clean.includes('cao thu')) return 'Cao Thủ';
-  if (clean.includes('legend') || clean.includes('huyền thoại') || clean.includes('huyen thoai')) return 'Huyền Thoại';
-  return tier;
-};
-
-interface UserRankInfoProps {
+type UserRankInfoProps = {
   myRank: MyRankResponse;
   variant?: 'light' | 'dark';
   showProgress?: boolean;
@@ -48,7 +35,7 @@ interface UserRankInfoProps {
   showRulesLink?: boolean;
   onRulesClick?: () => void;
   avatarUrl?: string;
-}
+};
 
 export function UserRankInfo({
   myRank,
@@ -61,144 +48,123 @@ export function UserRankInfo({
   avatarUrl = DEFAULT_AVATAR_URL,
 }: UserRankInfoProps) {
   const isDark = variant === 'dark';
-  const colors = getTierColor(myRank.tier);
   const isAnonymous = myRank.privacy?.isAnonymous === true;
   const displayAvatar = isAnonymous ? DEFAULT_AVATAR_URL : avatarUrl;
 
   const handleRulesClick = () => {
     if (onRulesClick) {
       onRulesClick();
-    } else {
+    }
+    else {
       router.push('/ranking-rules');
     }
   };
 
   return (
-    <View style={{ flexDirection: 'column', gap: 12 }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-        <View style={{ position: 'relative' }}>
+    <View className="flex-col gap-3">
+      <View className="flex-row items-center gap-3">
+        <View className="relative">
           <Image
             source={{ uri: displayAvatar }}
-            style={{ width: 48, height: 48, borderRadius: 24, borderWidth: 1, borderColor: '#F1F5F9' }}
+            className="h-12 w-12 rounded-full border border-slate-100"
             alt="avatar"
           />
+          <TierBadge tierName={myRank.tier} size={22} absolute />
         </View>
-        <View style={{ flex: 1, minWidth: 0 }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, minWidth: 0 }}>
+        <View className="min-w-0 flex-1">
+          <View className="min-w-0 flex-row items-center gap-1.5">
             <Text
               numberOfLines={1}
-              style={{
-                fontWeight: 'bold',
-                fontSize: 14,
-                color: isDark ? '#FFFFFF' : '#0F172A',
-              }}
+              className={isDark ? 'text-sm font-bold text-white' : 'text-sm font-bold text-slate-900'}
             >
               {isAnonymous
                 ? myRank.privacy?.effectiveDisplayName ?? translate('ranking.youAnonymous')
                 : translate('ranking.you')}
             </Text>
-            <View
-              style={{
-                paddingHorizontal: 6,
-                paddingVertical: 2,
-                borderRadius: 4,
-                backgroundColor: colors.bg,
-              }}
-            >
-              <Text
-                style={{
-                  color: colors.text,
-                  fontWeight: 'bold',
-                  fontSize: 9,
-                }}
-              >
-                {getLocalizedTierName(myRank.tier)}
-              </Text>
-            </View>
+            <TierNameBadge tier={myRank.tier} />
           </View>
           {showRank && (
-            <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 2 }}>
-              <Text
-                style={{
-                  fontSize: 12,
-                  color: isDark ? '#94A3B8' : '#64748B',
-                }}
-              >
-                {translate('ranking.currentRank')}{' '}
+            <View className="mt-0.5 flex-row items-center">
+              <Text className={isDark ? 'text-xs text-slate-400' : 'text-xs text-slate-500'}>
+                {translate('ranking.currentRank')}
+                {' '}
               </Text>
-              <Text
-                style={{
-                  fontWeight: 'bold',
-                  fontSize: 12,
-                  color: isDark ? '#FBBF24' : '#1E293B',
-                }}
-              >
-                #{myRank.rank}
+              <Text className={isDark ? 'text-xs font-bold text-amber-400' : 'text-xs font-bold text-slate-800'}>
+                #
+                {myRank.rank}
               </Text>
             </View>
           )}
         </View>
-        <Pressable onPress={() => router.push('/leaderboard')} style={{ alignItems: 'flex-end', flexShrink: 0, flexDirection: 'row', gap: 4 }}>
+        <Pressable
+          onPress={() => router.push('/leaderboard')}
+          className="shrink-0 flex-row items-end gap-1"
+        >
           <View>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 2, justifyContent: 'flex-end' }}>
+            <View className="flex-row items-center justify-end gap-0.5">
               <Star color={isDark ? '#FBBF24' : '#F59E0B'} width={12} height={12} />
               <Text
-                style={{
-                  fontWeight: '900',
-                  fontSize: 14,
-                  color: isDark ? '#FFFFFF' : '#1E293B',
-                }}
+                className={isDark ? 'text-sm font-black text-white' : 'text-sm font-black text-slate-800'}
               >
                 {myRank.point.toLocaleString()}
               </Text>
             </View>
             {!isDark && (
-              <Text style={{ fontSize: 9, color: '#94A3B8', fontWeight: '500', textAlign: 'right' }}>
+              <Text className="text-right text-[9px] font-medium text-slate-400">
                 {translate('ranking.totalPoints')}
               </Text>
             )}
           </View>
           {showArrow && (
-            <ArrowRight color="#94A3B8" width={16} height={16} />
+            <View className="size-6 items-center justify-center">
+              <ArrowRight color="#94A3B8" width={16} height={16} />
+            </View>
           )}
         </Pressable>
       </View>
 
       {showProgress && myRank.pointsNeeded > 0 && (
-        <View style={{ marginTop: 4, borderTopWidth: 1, borderTopColor: '#F8FAFC', paddingTop: 10 }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 4, marginBottom: 6 }}>
-            <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center' }}>
-              <Text style={{ fontWeight: 'bold', fontSize: 12, color: '#D97706' }}>
-                +{myRank.pointsNeeded.toLocaleString()} Point
+        <View className="mt-1 border-t border-slate-100 pt-2.5">
+          <View className="mb-1.5 flex-row items-center justify-between gap-1">
+            <View className="flex-1 flex-row items-center">
+              <Text className="text-xs font-bold text-amber-600">
+                +
+                {myRank.pointsNeeded.toLocaleString()}
+                {' '}
+                Point
               </Text>
-              <Text style={{ fontSize: 12, color: '#64748B' }}>
-                {' '}{translate('ranking.pointsNeededSuffix')}
+              <Text className="text-xs text-slate-500">
+                {' '}
+                {translate('ranking.pointsNeededSuffix')}
               </Text>
             </View>
             {showRulesLink && (
               <Pressable
                 onPress={handleRulesClick}
-                style={{ flexDirection: 'row', alignItems: 'center', gap: 2 }}
+                className="flex-row items-center gap-0.5"
               >
                 <Info color="#94A3B8" width={13} height={13} />
-                <Text style={{ fontSize: 11, color: '#94A3B8' }}>{translate('ranking.rulesLink')}</Text>
+                <Text className="text-[11px] text-slate-400">{translate('ranking.rulesLink')}</Text>
               </Pressable>
             )}
           </View>
-          <View style={{ width: '100%', height: 6, borderRadius: 3, backgroundColor: '#F1F5F9', overflow: 'hidden', position: 'relative' }}>
+          <View className="relative h-1.5 w-full overflow-hidden rounded-sm bg-slate-100">
             <View
+              className="h-full rounded-sm"
               style={{
-                height: '100%',
-                borderRadius: 3,
                 width: `${myRank.percentage}%`,
                 backgroundColor: '#3B82F6',
               }}
             />
           </View>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 4 }}>
-            <Text style={{ fontSize: 9, color: '#94A3B8', fontWeight: '500' }}>{getLocalizedTierName(myRank.tier)}</Text>
-            <Text style={{ fontSize: 9, color: '#64748B', fontWeight: '600' }}>
-              {myRank.percentage}%
+          <View className="mt-1 flex-row items-center justify-between">
+            <View className="flex-row items-center gap-1">
+              {/* <TierBadge tierName={myRank.tier} size={14} variant="small" /> */}
+              <Text className="text-[9px] font-medium text-slate-400">{getLocalizedTierNameWithLevel(myRank.tier)}</Text>
+            </View>
+            <Text className="text-[9px] font-semibold text-slate-500">
+              {myRank.percentage}
+              %
             </Text>
           </View>
         </View>

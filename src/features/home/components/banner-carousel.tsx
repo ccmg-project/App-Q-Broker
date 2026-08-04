@@ -120,7 +120,7 @@ export function BannerCarousel({ position, testID = 'banner-carousel' }: BannerC
     <View
       testID={testID}
       style={{ width: sliderWidth, height: sliderHeight }}
-      className="relative overflow-hidden rounded-xl bg-white shadow-sm"
+      className="relative overflow-hidden rounded-lg bg-white shadow-sm"
     >
       <ScrollView
         ref={scrollRef}
