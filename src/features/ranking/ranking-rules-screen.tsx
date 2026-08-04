@@ -1,24 +1,24 @@
-import { useState } from 'react';
-import { ScrollView, View, Text, Pressable } from '@/components/ui';
-import { FocusAwareStatusBar } from '@/components/ui/focus-aware-status-bar';
-import { PoweredByFooter } from '@/components/powered-by-footer';
+import type {
+  RankingConfigResponse,
+} from './ranking-types';
 import { router } from 'expo-router';
+import { useState } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { PoweredByFooter } from '@/components/powered-by-footer';
+import { Pressable, ScrollView, Text, View } from '@/components/ui';
+import { FocusAwareStatusBar } from '@/components/ui/focus-aware-status-bar';
 import { ChevronLeft } from '@/components/ui/icons';
 import {
   DailyCapBanner,
   PointRulesSection,
   TierListSection,
 } from './components';
-import type {
-  RankingConfigResponse,
-} from './ranking-types';
 
 type TabKey = 'rules' | 'tiers';
 
-interface RankingRulesScreenProps {
+type RankingRulesScreenProps = {
   currentTierCode?: string;
-}
+};
 
 export function RankingRulesScreen({ currentTierCode = 'Silver' }: RankingRulesScreenProps) {
   const insets = useSafeAreaInsets();
@@ -66,7 +66,8 @@ export function RankingRulesScreen({ currentTierCode = 'Silver' }: RankingRulesS
   const handleBack = () => {
     if (router.canGoBack()) {
       router.back();
-    } else {
+    }
+    else {
       router.replace('/');
     }
   };
@@ -99,10 +100,10 @@ export function RankingRulesScreen({ currentTierCode = 'Silver' }: RankingRulesS
 
       {/* Tab Bar */}
       <View
-        className="flex-row bg-white px-4 py-2.5 border-b border-neutral-100"
+        className="flex-row border-b border-neutral-100 bg-white px-4 py-2.5"
       >
         <View
-          className="flex-1 flex-row bg-slate-50 p-0.5 rounded-full border border-neutral-100"
+          className="flex-1 flex-row rounded-xl bg-slate-100 p-0.5"
         >
           {(['rules', 'tiers'] as TabKey[]).map((tab) => {
             const isActive = activeTab === tab;
@@ -110,14 +111,10 @@ export function RankingRulesScreen({ currentTierCode = 'Silver' }: RankingRulesS
               <Pressable
                 key={tab}
                 onPress={() => setActiveTab(tab)}
-                className={`flex-1 flex-row items-center justify-center py-1.5 px-3 rounded-full ${isActive ? 'bg-white shadow-sm' : ''}`}
+                className={`flex-1 flex-row items-center justify-center rounded-lg px-3 py-2 ${isActive ? 'bg-white shadow-sm' : ''}`}
               >
                 <Text
-                  style={{
-                    fontSize: 13,
-                    fontWeight: '600',
-                    color: isActive ? '#1E40AF' : '#94A3B8',
-                  }}
+                  className={`text-[13px] font-semibold ${isActive ? 'text-blue-800' : 'text-slate-400'}`}
                 >
                   {tabLabels[tab]}
                 </Text>
@@ -133,11 +130,13 @@ export function RankingRulesScreen({ currentTierCode = 'Silver' }: RankingRulesS
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: 48 }}
       >
-        {activeTab === 'rules' ? (
-          <PointRulesSection rules={config.pointRules} />
-        ) : (
-          <TierListSection tiers={config.tiers} currentTierCode={currentTierCode} />
-        )}
+        {activeTab === 'rules'
+          ? (
+              <PointRulesSection rules={config.pointRules} />
+            )
+          : (
+              <TierListSection tiers={config.tiers} currentTierCode={currentTierCode} />
+            )}
         <PoweredByFooter className="items-center" />
       </ScrollView>
     </View>

@@ -13,7 +13,6 @@ import {
   Bookmark,
   Chevron,
   Clock,
-  Document,
   Home as HomeIcon,
 } from '@/components/ui/icons';
 import { UnderDevelopmentModal } from '@/components/under-development-modal';
@@ -82,11 +81,6 @@ export function HomeMenu({ visible, onClose, userName = 'Khách', avatar }: Home
             <MenuCard
               icon={Bookmark}
               label={translate('home.menuFlashcard')}
-              onPress={() => setDevModalVisible(true)}
-            />
-            <MenuCard
-              icon={Document}
-              label={translate('home.menuDictionary')}
               onPress={() => setDevModalVisible(true)}
             />
             <MenuCard

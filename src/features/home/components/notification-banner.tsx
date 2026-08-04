@@ -41,16 +41,16 @@ export function NotificationBanner({ onSupportPress, onCopyLinkPress }: Notifica
   const blinkStyle = useAnimatedStyle(() => ({ opacity: blink.value }));
 
   const content = (
-    <Text style={{ flexShrink: 0 }} className="text-sm text-[#5D4037]">
+    <Text style={{ flexShrink: 0 }} className="text-[13px] text-[#5D4037]">
       ☕ Ủng hộ phát triển ứng dụng
       {' '}
-      <Text className="font-bold text-[#2F80ED] underline" onPress={onSupportPress}>
+      <Text className="text-[13px] font-bold text-[#2F80ED] underline" onPress={onSupportPress}>
         Ủng hộ ngay
       </Text>
       {SEPARATOR}
       Thông báo lịch thi của sở xây dựng TP Hồ Chí Minh
       {' '}
-      <Text className="font-bold text-[#2F80ED] underline" onPress={onCopyLinkPress}>
+      <Text className="text-[13px] font-bold text-[#2F80ED] underline" onPress={onCopyLinkPress}>
         Sao chép link
       </Text>
       {SEPARATOR}
@@ -58,11 +58,11 @@ export function NotificationBanner({ onSupportPress, onCopyLinkPress }: Notifica
   );
 
   return (
-    <View className="mb-3 flex-row items-center overflow-hidden rounded-2xl border border-[#FFE0B2] bg-[#FFF2E0] px-4 py-3">
+    <View className="mb-3 flex-row items-center overflow-hidden rounded-lg border border-[#FFE0B2] bg-[#FFF2E0] px-3 py-3">
 
       <View className="mr-3">
         <Animated.View style={blinkStyle}>
-          <Bell filled color="#FF6C00" width={24} height={24} />
+          <Bell filled color="#FF6C00" width={18} height={18} />
         </Animated.View>
       </View>
 

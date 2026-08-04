@@ -1,42 +1,15 @@
-import { Image, View, Text, Pressable } from '@/components/ui';
-import { CrownFill } from '@/components/ui/icons';
 import type { LeaderboardItem } from '../ranking-types';
+import { Image, Pressable, Text, View } from '@/components/ui';
+import { CrownFill } from '@/components/ui/icons';
+import { TierBadge } from './tier-badge';
 
-const DEFAULT_AVATAR_URL =
-  'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80';
+const DEFAULT_AVATAR_URL
+  = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80';
 
-interface TierBadgeProps {
-  tierName: string;
-  size?: number;
-}
-
-const TierBadge: React.FC<TierBadgeProps> = ({ tierName, size = 24 }) => {
-  const getTierEmoji = (tier: string) => {
-    const clean = (tier || '').toLowerCase();
-    if (clean.includes('bronze') || clean.includes('đồng')) return '🥉';
-    if (clean.includes('silver') || clean.includes('bạc')) return '🥈';
-    if (clean.includes('gold') || clean.includes('vàng')) return '🥇';
-    if (clean.includes('platinum') || clean.includes('bạch kim')) return '💎';
-    if (clean.includes('diamond') || clean.includes('kim cương')) return '💠';
-    if (clean.includes('master') || clean.includes('cao thủ')) return '🔥';
-    if (clean.includes('legend') || clean.includes('huyền thoại')) return '⭐';
-    return '🏅';
-  };
-
-  return (
-    <View
-      className="absolute z-10 rounded-full bg-white p-0.5"
-      style={{ bottom: -2, right: -4 }}
-    >
-      <Text style={{ fontSize: size * 0.5 }}>{getTierEmoji(tierName)}</Text>
-    </View>
-  );
-};
-
-interface LeaderboardPodiumProps {
+type LeaderboardPodiumProps = {
   top3: LeaderboardItem[];
   onClick?: (item: LeaderboardItem) => void;
-}
+};
 
 const PodiumItem: React.FC<{
   item: LeaderboardItem;
@@ -104,7 +77,7 @@ const PodiumItem: React.FC<{
                 }}
                 alt="avatar"
               />
-              <TierBadge tierName={item.tier} size={20} />
+              <TierBadge tierName={item.tier} size={20} absolute />
               <View
                 className="absolute z-20 items-center justify-center"
                 style={{
@@ -159,10 +132,11 @@ export const LeaderboardPodium: React.FC<LeaderboardPodiumProps> = ({
   top3,
   onClick,
 }) => {
-  if (top3.length === 0) return null;
+  if (top3.length === 0)
+    return null;
 
   return (
-    <View className="flex-row items-end justify-center gap-2 bg-slate-100 px-4 pt-6 pb-3 border-b border-slate-200">
+    <View className="flex-row items-end justify-center gap-2 border-b border-slate-200 bg-slate-100 px-4 pt-6 pb-3">
       {/* Rank 2 */}
       {top3[1] && (
         <PodiumItem
@@ -174,7 +148,7 @@ export const LeaderboardPodium: React.FC<LeaderboardPodiumProps> = ({
 
       {/* Rank 1 */}
       {top3[0] && (
-        <View className="-mb-2 z-10">
+        <View className="z-10 -mb-2">
           <PodiumItem
             item={top3[0]}
             rank={1}

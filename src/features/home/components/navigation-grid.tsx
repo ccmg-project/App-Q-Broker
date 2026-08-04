@@ -40,7 +40,7 @@ export function NavigationGrid() {
             key={item.id}
             accessibilityRole="button"
             style={{ width: CARD_WIDTH }}
-            className="mb-3 items-center rounded-2xl bg-white py-3 shadow-sm dark:bg-neutral-800"
+            className="mb-3 items-center rounded-lg bg-white py-3 shadow-sm dark:bg-neutral-800"
           >
             <View className={`mb-1.5 size-10 items-center justify-center rounded-xl ${item.tileBg}`}>
               <Icon color={item.iconColor} width={20} height={20} />
