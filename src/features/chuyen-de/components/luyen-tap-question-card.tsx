@@ -24,17 +24,23 @@ function getOptionState(
 }
 
 type LuyenTapAnswerOptionRowProps = {
-  optionKey: 'A' | 'B' | 'C' | 'D';
+  optionKey: string;
   text: string;
   state: OptionState;
+  hasAudio: boolean;
+  isAudioPlaying: boolean;
   onPress: () => void;
+  onSpeakerPress: () => void;
 };
 
 function LuyenTapAnswerOptionRow({
   optionKey,
   text,
   state,
+  hasAudio,
+  isAudioPlaying,
   onPress,
+  onSpeakerPress,
 }: LuyenTapAnswerOptionRowProps) {
   const isAnswered = state !== 'default';
 
@@ -81,25 +87,52 @@ function LuyenTapAnswerOptionRow({
         <Text className={`text-sm font-bold ${labelStyle}`}>{circleLabel}</Text>
       </View>
       <Text className={`flex-1 text-sm/5 font-medium ${textStyle}`}>{text}</Text>
-      <Pressable className="ml-2 p-1" hitSlop={8}>
-        <Speaker color="#94a3b8" width={18} height={18} />
+      <Pressable
+        className="ml-2 p-1"
+        hitSlop={8}
+        disabled={!hasAudio}
+        onPress={hasAudio ? onSpeakerPress : undefined}
+      >
+        <Speaker
+          color={isAudioPlaying ? '#4a7eab' : '#94a3b8'}
+          width={18}
+          height={18}
+        />
       </Pressable>
     </Pressable>
   );
 }
 
+export type LuyenTapAudioState = {
+  /** URL phát nội dung câu hỏi; undefined = không có audio. */
+  questionAudioUrl?: string;
+  /** Map key đáp án → URL phát audio của đáp án đó. */
+  optionAudioUrls: Record<string, string>;
+  /** key audio hiện đang phát (`'question'` hoặc `'A'`/`'B'`/...) . */
+  playingKey: string | null;
+  /** Toggle phát audio theo key; nếu đang phát key đó thì dừng. */
+  togglePlay: (key: string) => void;
+};
+
 type LuyenTapQuestionCardProps = {
   question: LuyenTapQuestion;
   selectedKey: string | undefined;
   onSelect: (key: string) => void;
+  audio?: LuyenTapAudioState;
 };
 
 export function LuyenTapQuestionCard({
   question,
   selectedKey,
   onSelect,
+  audio,
 }: LuyenTapQuestionCardProps) {
   const [showExplanation, setShowExplanation] = React.useState(false);
+
+  const playingKey = audio?.playingKey ?? null;
+  const questionAudioUrl = audio?.questionAudioUrl;
+  const optionAudioUrls = audio?.optionAudioUrls ?? {};
+  const togglePlay = audio?.togglePlay ?? (() => {});
 
   return (
     <>
@@ -108,8 +141,16 @@ export function LuyenTapQuestionCard({
         <Text className="text-base font-bold text-neutral-900 dark:text-white">
           {`Câu hỏi ${question.index}:`}
         </Text>
-        <Pressable hitSlop={8}>
-          <Speaker color="#4a7eab" width={18} height={18} />
+        <Pressable
+          hitSlop={8}
+          disabled={!questionAudioUrl}
+          onPress={questionAudioUrl ? () => togglePlay('question') : undefined}
+        >
+          <Speaker
+            color={playingKey === 'question' ? '#4a7eab' : '#4a7eab'}
+            width={18}
+            height={18}
+          />
         </Pressable>
       </View>
 
@@ -140,8 +181,16 @@ export function LuyenTapQuestionCard({
               Giải thích
             </Text>
           </Pressable>
-          <Pressable hitSlop={8}>
-            <Speaker color="#94a3b8" width={18} height={18} />
+          <Pressable
+            hitSlop={8}
+            disabled={!questionAudioUrl}
+            onPress={questionAudioUrl ? () => togglePlay('question') : undefined}
+          >
+            <Speaker
+              color={playingKey === 'question' ? '#4a7eab' : '#94a3b8'}
+              width={18}
+              height={18}
+            />
           </Pressable>
         </View>
       </View>
@@ -159,15 +208,21 @@ export function LuyenTapQuestionCard({
       )}
 
       {/* Answer options */}
-      {question.options.map(opt => (
-        <LuyenTapAnswerOptionRow
-          key={opt.key}
-          optionKey={opt.key}
-          text={opt.text}
-          state={getOptionState(opt.key, selectedKey, question.correctKey)}
-          onPress={() => onSelect(opt.key)}
-        />
-      ))}
+      {question.options.map((opt) => {
+        const optAudioUrl = optionAudioUrls[opt.key];
+        return (
+          <LuyenTapAnswerOptionRow
+            key={opt.key}
+            optionKey={opt.key}
+            text={opt.text}
+            state={getOptionState(opt.key, selectedKey, question.correctKey)}
+            hasAudio={Boolean(optAudioUrl)}
+            isAudioPlaying={playingKey === opt.key}
+            onPress={() => onSelect(opt.key)}
+            onSpeakerPress={() => togglePlay(opt.key)}
+          />
+        );
+      })}
     </>
   );
 }

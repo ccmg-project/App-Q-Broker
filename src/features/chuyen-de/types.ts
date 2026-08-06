@@ -36,7 +36,7 @@ export type Chapter = {
 };
 
 export type LuyenTapAnswerOption = {
-  key: 'A' | 'B' | 'C' | 'D';
+  key: string;
   text: string;
 };
 
@@ -45,6 +45,6 @@ export type LuyenTapQuestion = {
   index: number;
   text: string;
   options: LuyenTapAnswerOption[];
-  correctKey: 'A' | 'B' | 'C' | 'D';
+  correctKey: string;
   explanation?: string;
 };

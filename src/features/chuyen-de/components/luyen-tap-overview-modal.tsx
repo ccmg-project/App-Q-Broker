@@ -33,7 +33,7 @@ function getQuestionStatus({ qIndex, questionId, answers, viewedIndices }: Statu
 type OptionCircleProps = {
   optionKey: 'A' | 'B' | 'C' | 'D';
   questionId: string;
-  correctKey: 'A' | 'B' | 'C' | 'D';
+  correctKey: string;
   answers: Record<string, string>;
 };
 

@@ -3,20 +3,36 @@ import { ImageBackground, useWindowDimensions } from 'react-native';
 
 import { Text, View } from '@/components/ui';
 
-export function HeroImage() {
+export function HeroImage({
+  imageUrl,
+  title,
+}: {
+  imageUrl?: string;
+  title?: string;
+}) {
   const { width } = useWindowDimensions();
+
+  // Ưu tiên imageUrl từ API; fallback ảnh bundle đã có sẵn để tránh flash trống
+  // khi caller chưa truyền (vd: mock/test).
+  const source = imageUrl
+    ? { uri: imageUrl }
+    : require('@/../assets/courses/course-1.jpg');
 
   return (
     <ImageBackground
-      source={require('@/../assets/courses/course-1.jpg')}
+      source={source}
       style={{ width, height: width * 0.52 }}
       resizeMode="cover"
     >
-      <View className="absolute inset-x-0 bottom-0 px-4 pb-4">
-        <Text className="font-bold text-white" style={{ fontSize: 16, lineHeight: 22 }}>
-          Chuyên đề 1: Các quy định pháp luật về kinh doanh bất động sản
-        </Text>
-      </View>
+      {title
+        ? (
+            <View className="absolute inset-x-0 bottom-0 px-4 pb-4">
+              <Text className="font-bold text-white" style={{ fontSize: 16, lineHeight: 22 }}>
+                {title}
+              </Text>
+            </View>
+          )
+        : null}
     </ImageBackground>
   );
 }
