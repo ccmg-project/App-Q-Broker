@@ -17,24 +17,24 @@ export function CourseCard({
       style={{ aspectRatio: 2 }}
       className="overflow-hidden rounded-2xl shadow-sm"
     >
-      {/* Ảnh nền lấp đầy toàn bộ box trên mọi kích thước màn hình */}
+      {/* Image fills the entire box across screen sizes */}
       <Image
         source={{ uri: item.image }}
         contentFit="cover"
         className="absolute inset-0 size-full"
       />
 
-      {/* Lớp phủ tối để chữ trắng dễ đọc */}
+      {/* Dark overlay for legible white text */}
       <View className="absolute inset-0 bg-black/40" />
 
-      {/* Badge GRESA */}
+      {/* GRESA badge */}
       <View className="absolute top-3 left-3 rounded-md bg-black/60 px-3 py-1">
         <Text className="text-xs font-bold tracking-wider text-white">
           {item.badge}
         </Text>
       </View>
 
-      {/* Nội dung đè lên ảnh */}
+      {/* Content overlaid on the image */}
       <View className="absolute inset-x-0 bottom-0 p-4">
         <Text className="mb-1 text-xs font-semibold tracking-widest text-neutral-200 uppercase">
           {item.category}

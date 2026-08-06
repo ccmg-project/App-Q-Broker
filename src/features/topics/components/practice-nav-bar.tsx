@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Pressable, Text, View } from '@/components/ui';
 import { Bookmark, Speaker } from '@/components/ui/icons';
 
-type LuyenTapNavBarProps = {
+type PracticeNavBarProps = {
   currentIndex: number;
   onPrev: () => void;
   onNext: () => void;
@@ -13,14 +13,14 @@ type LuyenTapNavBarProps = {
   onBookmark?: () => void;
 };
 
-export function LuyenTapNavBar({
+export function PracticeNavBar({
   currentIndex,
   onPrev,
   onNext,
   onToggleList,
   bookmarked,
   onBookmark,
-}: LuyenTapNavBarProps) {
+}: PracticeNavBarProps) {
   const insets = useSafeAreaInsets();
   const isFirst = currentIndex === 0;
 

@@ -71,10 +71,10 @@ export function CourseContentView({
       <View className="mx-4 flex flex-col items-center justify-center rounded-2xl bg-white p-6 dark:bg-neutral-800">
         <Info color="#9CA3AF" width={28} height={28} />
         <Text className="mt-3 text-base font-semibold text-neutral-700 dark:text-neutral-200">
-          Nội dung đang cập nhật
+          Content coming soon
         </Text>
         <Text className="mt-1 text-center text-xs text-neutral-500">
-          Nội dung chuyên đề này sẽ được bổ sung trong thời gian tới.
+          This topic content will be added shortly.
         </Text>
       </View>
     );
@@ -96,5 +96,5 @@ export function CourseContentView({
   );
 }
 
-// Re-export để các file khác có thể dùng chung.
+// Re-export so other files can share these primitives.
 export { ContentBlocks };

@@ -13,8 +13,8 @@ export function HeroCard({
   const { width } = useWindowDimensions();
   const cardWidth = width - 32;
 
-  // Ưu tiên imageUrl từ API; fallback ảnh bundle đã có sẵn để tránh flash trống
-  // khi caller chưa truyền (vd: mock/test).
+  // Prefer the imageUrl from the API; fall back to a bundled image to avoid an empty flash
+  // when the caller hasn't provided one (e.g. mock/test scenarios).
   const source = imageUrl
     ? { uri: imageUrl }
     : require('@/../assets/courses/course-1.jpg');
@@ -31,7 +31,7 @@ export function HeroCard({
           <Text className="text-xs font-bold tracking-wider text-white">GRESA</Text>
         </View>
 
-        {/* Tiêu đề chuyên đề */}
+        {/* Topic title */}
         {title
           ? (
               <View className="absolute inset-x-0 bottom-0 px-4 pb-4">

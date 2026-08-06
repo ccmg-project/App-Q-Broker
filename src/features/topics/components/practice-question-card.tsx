@@ -1,4 +1,4 @@
-import type { LuyenTapQuestion } from '../types';
+import type { PracticeQuestion } from '../types';
 
 import * as React from 'react';
 
@@ -23,7 +23,7 @@ function getOptionState(
   return 'default';
 }
 
-type LuyenTapAnswerOptionRowProps = {
+type PracticeAnswerOptionRowProps = {
   optionKey: string;
   text: string;
   state: OptionState;
@@ -33,7 +33,7 @@ type LuyenTapAnswerOptionRowProps = {
   onSpeakerPress: () => void;
 };
 
-function LuyenTapAnswerOptionRow({
+function PracticeAnswerOptionRow({
   optionKey,
   text,
   state,
@@ -41,7 +41,7 @@ function LuyenTapAnswerOptionRow({
   isAudioPlaying,
   onPress,
   onSpeakerPress,
-}: LuyenTapAnswerOptionRowProps) {
+}: PracticeAnswerOptionRowProps) {
   const isAnswered = state !== 'default';
 
   const containerStyle = {
@@ -103,30 +103,30 @@ function LuyenTapAnswerOptionRow({
   );
 }
 
-export type LuyenTapAudioState = {
-  /** URL phát nội dung câu hỏi; undefined = không có audio. */
+export type PracticeAudioState = {
+  /** URL for the question audio; undefined = no audio. */
   questionAudioUrl?: string;
-  /** Map key đáp án → URL phát audio của đáp án đó. */
+  /** Map option key → URL for that option's audio. */
   optionAudioUrls: Record<string, string>;
-  /** key audio hiện đang phát (`'question'` hoặc `'A'`/`'B'`/...) . */
+  /** Audio key currently playing (`'question'` or `'A'`/`'B'`/...). */
   playingKey: string | null;
-  /** Toggle phát audio theo key; nếu đang phát key đó thì dừng. */
+  /** Toggle playback by key; if the same key is playing, stop it. */
   togglePlay: (key: string) => void;
 };
 
-type LuyenTapQuestionCardProps = {
-  question: LuyenTapQuestion;
+type PracticeQuestionCardProps = {
+  question: PracticeQuestion;
   selectedKey: string | undefined;
   onSelect: (key: string) => void;
-  audio?: LuyenTapAudioState;
+  audio?: PracticeAudioState;
 };
 
-export function LuyenTapQuestionCard({
+export function PracticeQuestionCard({
   question,
   selectedKey,
   onSelect,
   audio,
-}: LuyenTapQuestionCardProps) {
+}: PracticeQuestionCardProps) {
   const [showExplanation, setShowExplanation] = React.useState(false);
 
   const playingKey = audio?.playingKey ?? null;
@@ -139,7 +139,7 @@ export function LuyenTapQuestionCard({
       {/* Question label */}
       <View className="mb-3 flex-row items-center gap-2">
         <Text className="text-base font-bold text-neutral-900 dark:text-white">
-          {`Câu hỏi ${question.index}:`}
+          {`Question ${question.index}:`}
         </Text>
         <Pressable
           hitSlop={8}
@@ -178,7 +178,7 @@ export function LuyenTapQuestionCard({
                     : 'text-neutral-400'
               }`}
             >
-              Giải thích
+              Explanation
             </Text>
           </Pressable>
           <Pressable
@@ -199,7 +199,7 @@ export function LuyenTapQuestionCard({
       {showExplanation && question.explanation && (
         <View className="mb-4 rounded-2xl border border-blue-200 bg-blue-50 px-4 py-3 dark:border-blue-800 dark:bg-blue-950">
           <Text className="text-xs font-semibold text-blue-700 dark:text-blue-300">
-            Giải thích
+            Explanation
           </Text>
           <Text className="mt-1 text-sm/5 text-blue-800 dark:text-blue-200">
             {question.explanation}
@@ -211,7 +211,7 @@ export function LuyenTapQuestionCard({
       {question.options.map((opt) => {
         const optAudioUrl = optionAudioUrls[opt.key];
         return (
-          <LuyenTapAnswerOptionRow
+          <PracticeAnswerOptionRow
             key={opt.key}
             optionKey={opt.key}
             text={opt.text}

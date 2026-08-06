@@ -23,16 +23,16 @@ export function DevNoticeModal({
       >
         <View className="w-full max-w-sm rounded-2xl bg-white p-6 dark:bg-neutral-800">
           <Text className="mb-2 text-center text-lg font-bold text-neutral-900 dark:text-white">
-            Thông báo
+            Notice
           </Text>
           <Text className="mb-5 text-center text-sm text-neutral-600 dark:text-neutral-300">
-            Chức năng đang phát triển
+            This feature is under development.
           </Text>
           <Pressable
             onPress={onClose}
             className="items-center rounded-xl bg-blue-700 py-3"
           >
-            <Text className="font-semibold text-white">Đã hiểu</Text>
+            <Text className="font-semibold text-white">Got it</Text>
           </Pressable>
         </View>
       </Pressable>

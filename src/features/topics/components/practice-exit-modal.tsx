@@ -3,13 +3,13 @@ import { Modal } from 'react-native';
 
 import { Pressable, Text, View } from '@/components/ui';
 
-type LuyenTapExitModalProps = {
+type PracticeExitModalProps = {
   visible: boolean;
   onCancel: () => void;
   onConfirm: () => void;
 };
 
-export function LuyenTapExitModal({ visible, onCancel, onConfirm }: LuyenTapExitModalProps) {
+export function PracticeExitModal({ visible, onCancel, onConfirm }: PracticeExitModalProps) {
   return (
     <Modal
       visible={visible}
@@ -27,10 +27,10 @@ export function LuyenTapExitModal({ visible, onCancel, onConfirm }: LuyenTapExit
         >
           <View className="px-6 pt-6 pb-5">
             <Text className="mb-3 text-center text-xl font-bold text-neutral-900 dark:text-white">
-              Kết thúc luyện tập?
+              End practice session?
             </Text>
             <Text className="text-center text-sm/6 text-neutral-600 dark:text-neutral-300">
-              Kết quả luyện tập hiện tại sẽ không được lưu lại. Bạn có chắc chắn muốn thoát?
+              Your current progress will not be saved. Are you sure you want to exit?
             </Text>
           </View>
 
@@ -39,12 +39,12 @@ export function LuyenTapExitModal({ visible, onCancel, onConfirm }: LuyenTapExit
           <View className="flex-row items-center justify-end gap-8 px-6 py-4">
             <Pressable onPress={onCancel} hitSlop={8}>
               <Text className="text-base font-semibold text-neutral-700 dark:text-neutral-200">
-                Hủy
+                Cancel
               </Text>
             </Pressable>
             <Pressable onPress={onConfirm} hitSlop={8}>
               <Text className="text-base font-semibold text-[#e53935]">
-                Xác nhận
+                Confirm
               </Text>
             </Pressable>
           </View>

@@ -1,5 +1,5 @@
 import type { BottomSheetBackdropProps, BottomSheetModal } from '@gorhom/bottom-sheet';
-import type { LuyenTapQuestion } from '../types';
+import type { PracticeQuestion } from '../types';
 
 import { BottomSheetScrollView, BottomSheetModal as BSModal, useBottomSheet } from '@gorhom/bottom-sheet';
 import * as React from 'react';
@@ -65,15 +65,15 @@ function OptionCircle({ optionKey, questionId, correctKey, answers }: OptionCirc
   );
 }
 
-type LuyenTapOverviewModalProps = {
-  questions: LuyenTapQuestion[];
+type PracticeOverviewModalProps = {
+  questions: PracticeQuestion[];
   answers: Record<string, string>;
   viewedIndices: Set<number>;
   bookmarks: Set<string>;
   onNavigateTo: (index: number) => void;
 };
 
-export function LuyenTapOverviewModalWithRef({ ref, questions, answers, viewedIndices, bookmarks, onNavigateTo }: LuyenTapOverviewModalProps & { ref?: React.RefObject<OverviewModalRef | null> }) {
+export function PracticeOverviewModalWithRef({ ref, questions, answers, viewedIndices, bookmarks, onNavigateTo }: PracticeOverviewModalProps & { ref?: React.RefObject<OverviewModalRef | null> }) {
   const { theme } = useUniwind();
 
   const backgroundStyle = React.useMemo(
@@ -105,22 +105,22 @@ export function LuyenTapOverviewModalWithRef({ ref, questions, answers, viewedIn
       >
         {/* Title */}
         <Text className="mt-2 mb-4 text-xl font-bold text-neutral-900 dark:text-white">
-          Tổng quan bài làm
+          Overview
         </Text>
 
         {/* Legend */}
         <View className="mb-4 flex-row flex-wrap items-center gap-2">
           <View className="flex-row items-center gap-1 rounded-full border border-neutral-300 px-3 py-1">
             <View className="size-3 rounded-full border border-neutral-400" />
-            <Text className="text-xs text-neutral-600 dark:text-neutral-400">Chưa xem</Text>
+            <Text className="text-xs text-neutral-600 dark:text-neutral-400">Not seen</Text>
           </View>
           <View className="flex-row items-center gap-1 rounded-full border border-green-400 bg-green-50 px-3 py-1 dark:bg-green-950">
             <View className="size-3 rounded-full bg-green-500" />
-            <Text className="text-xs text-green-700 dark:text-green-400">Đã trả lời</Text>
+            <Text className="text-xs text-green-700 dark:text-green-400">Answered</Text>
           </View>
           <View className="flex-row items-center gap-1 rounded-full border border-red-300 bg-red-50 px-3 py-1 dark:bg-red-950">
             <View className="size-3 rounded-full bg-red-400" />
-            <Text className="text-xs text-red-600 dark:text-red-400">Đã xem & chưa trả lời</Text>
+            <Text className="text-xs text-red-600 dark:text-red-400">Seen, unanswered</Text>
           </View>
         </View>
 
@@ -153,7 +153,7 @@ export function LuyenTapOverviewModalWithRef({ ref, questions, answers, viewedIn
                 height={18}
               />
               <Text className="ml-2 w-14 text-sm font-semibold text-neutral-800 dark:text-white">
-                {`Câu ${index + 1}`}
+                {`Q ${index + 1}`}
               </Text>
               <View className="flex-1 flex-row items-center justify-around">
                 {(['A', 'B', 'C', 'D'] as const).map(key => (
@@ -170,7 +170,7 @@ export function LuyenTapOverviewModalWithRef({ ref, questions, answers, viewedIn
           );
         })}
 
-        {/* Quay lại làm bài */}
+        {/* Back to exam */}
         <BackToExamButton />
       </BottomSheetScrollView>
     </BSModal>
@@ -185,7 +185,7 @@ function BackToExamButton() {
       className="mt-4 w-full items-center rounded-full bg-[#c8d8e4] py-4 dark:bg-neutral-700"
     >
       <Text className="text-sm font-bold tracking-widest text-[#26313D] uppercase dark:text-white">
-        Quay lại làm bài
+        Back to exam
       </Text>
     </Pressable>
   );

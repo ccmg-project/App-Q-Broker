@@ -19,7 +19,7 @@ import { HeroImage } from './components/hero-image';
 import { PoweredByFooter } from './components/powered-by-footer';
 import { SubSectionRow } from './components/sub-section-row';
 
-export function BaiHocLyThuyetScreen() {
+export function TheoryLessonScreen() {
   const { id, topicNumber: topicNumberParam } = useLocalSearchParams<{
     id: string;
     topicNumber?: string;
@@ -35,12 +35,9 @@ export function BaiHocLyThuyetScreen() {
 
   React.useEffect(() => {
     if (isError)
-      console.error('[bai-hoc-ly-thuyet] load topic failed', toTopicError(error));
+      console.error('[theory-lesson] load topic failed', toTopicError(error));
   }, [isError, error]);
 
-  // Lấy đúng nội dung chuyên đề từ mockCourseContents.
-  // Ưu tiên `topicNumber` từ params (đáng tin nhất), rồi `topic.topicNumber`,
-  // rồi parse từ topicId, cuối cùng fallback index 0.
   const { courseContent, displayedTopicNumber } = React.useMemo(() => {
     const parseNumber = (raw: unknown): number | null => {
       const n = Number(raw);
@@ -76,14 +73,14 @@ export function BaiHocLyThuyetScreen() {
       return;
     }
     router.navigate({
-      pathname: '/chuyen-de/chi-tiet/[id]',
+      pathname: '/topics/detail/[id]',
       params: { id: topicId || '1', topicNumber: displayedTopicNumber },
     });
   };
 
   const closeToDetail = () =>
     router.navigate({
-      pathname: '/chuyen-de/chi-tiet/[id]',
+      pathname: '/topics/detail/[id]',
       params: { id: topicId || '1', topicNumber: displayedTopicNumber },
     });
 
@@ -100,7 +97,7 @@ export function BaiHocLyThuyetScreen() {
           <Text className="text-lg text-neutral-800 dark:text-white">←</Text>
         </Pressable>
         <Text className="flex-1 text-center text-base font-semibold text-neutral-900 dark:text-white" numberOfLines={1}>
-          {topic?.topicName ?? `Chuyên đề ${displayedTopicNumber}`}
+          {topic?.topicName ?? `Topic ${displayedTopicNumber}`}
         </Text>
         <View className="flex-row items-center">
           <Pressable className="p-2" hitSlop={8}>

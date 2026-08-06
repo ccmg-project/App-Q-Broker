@@ -22,29 +22,29 @@ export type MenuItem = {
 
 export type ContentItem = { type: 'text' | 'bullet'; text: string };
 
-export type SubSection = {
+export type TheoryLessonSubSection = {
   id: string;
   title: string;
   content: ContentItem[];
 };
 
-export type Chapter = {
+export type TheoryLessonChapter = {
   id: string;
   badge: string;
   title: string;
-  sections: SubSection[];
+  sections: TheoryLessonSubSection[];
 };
 
-export type LuyenTapAnswerOption = {
+export type PracticeAnswerOption = {
   key: string;
   text: string;
 };
 
-export type LuyenTapQuestion = {
+export type PracticeQuestion = {
   id: string;
   index: number;
   text: string;
-  options: LuyenTapAnswerOption[];
+  options: PracticeAnswerOption[];
   correctKey: string;
   explanation?: string;
 };

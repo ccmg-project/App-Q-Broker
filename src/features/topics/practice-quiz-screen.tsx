@@ -1,5 +1,5 @@
 import type { BottomSheetModal } from '@gorhom/bottom-sheet';
-import type { LuyenTapAnswerOption, LuyenTapQuestion } from './types';
+import type { PracticeAnswerOption, PracticeQuestion } from './types';
 import type { Question, QuestionTranslation } from '@/lib/questions';
 
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -16,11 +16,11 @@ import {
 } from '@/lib/questions';
 import { useTopic } from '@/lib/topics';
 
-import { LuyenTapCompleteModal } from './components/luyen-tap-complete-modal';
-import { LuyenTapExitModal } from './components/luyen-tap-exit-modal';
-import { LuyenTapNavBar } from './components/luyen-tap-nav-bar';
-import { LuyenTapOverviewModalWithRef as LuyenTapOverviewModal } from './components/luyen-tap-overview-modal';
-import { LuyenTapQuestionCard } from './components/luyen-tap-question-card';
+import { PracticeCompleteModal } from './components/practice-complete-modal';
+import { PracticeExitModal } from './components/practice-exit-modal';
+import { PracticeNavBar } from './components/practice-nav-bar';
+import { PracticeOverviewModalWithRef as PracticeOverviewModal } from './components/practice-overview-modal';
+import { PracticeQuestionCard } from './components/practice-question-card';
 
 const PRACTICE_LIMIT = 40;
 
@@ -30,11 +30,11 @@ function resolveTranslation(question: Question): QuestionTranslation | undefined
 }
 
 /**
- * Map domain Question (BE) → local LuyenTapQuestion cho UI hiện tại.
- * - Chỉ lấy bản dịch `vi` (fallback bản đầu tiên) vì app chưa hỗ trợ đa ngôn ngữ.
- * - `correctAnswerId` đã được BE uppercase; so sánh trực tiếp với key đáp án.
+ * Map domain Question (BE) → local PracticeQuestion for the current UI.
+ * - Only the `vi` translation is used (the app does not yet support multiple languages).
+ * - `correctAnswerId` is already uppercase on the BE; compare directly with the option key.
  */
-function toLuyenTapQuestion(question: Question, index: number): LuyenTapQuestion | null {
+function toPracticeQuestion(question: Question, index: number): PracticeQuestion | null {
   const translation = resolveTranslation(question);
   if (!translation)
     return null;
@@ -42,7 +42,7 @@ function toLuyenTapQuestion(question: Question, index: number): LuyenTapQuestion
   const correctKey = String(question.correctAnswerId ?? '').trim().toUpperCase();
   const rawAnswers = Array.isArray(translation.answers) ? translation.answers : [];
 
-  const options: LuyenTapAnswerOption[] = rawAnswers
+  const options: PracticeAnswerOption[] = rawAnswers
     .map(ans => ({
       key: String(ans.id ?? '').trim().toUpperCase(),
       text: String(ans.text ?? '').trim(),
@@ -67,8 +67,8 @@ function toLuyenTapQuestion(question: Question, index: number): LuyenTapQuestion
 }
 
 /**
- * Trích các URL audio presigned từ domain Question để truyền vào useQuestionAudioBoard.
- * Bỏ qua các audio bị đánh dấu `audioMissing` (backend đã xác nhận key trỏ tới file đã xoá).
+ * Extract presigned audio URLs from the domain Question to feed useQuestionAudioBoard.
+ * Skip audio marked as `audioMissing` (the backend has confirmed the key points to a deleted file).
  */
 function extractAudioSlots(question: Question | undefined) {
   const slots: { questionUrl?: string; optionUrls: Record<string, string> } = {
@@ -95,7 +95,7 @@ function extractAudioSlots(question: Question | undefined) {
   return slots;
 }
 
-export function LuyenTapTracNghiemScreen() {
+export function PracticeQuizScreen() {
   const { id, topicNumber } = useLocalSearchParams<{
     id: string;
     topicNumber?: string;
@@ -123,15 +123,15 @@ export function LuyenTapTracNghiemScreen() {
 
   React.useEffect(() => {
     if (isError)
-      console.error('[luyen-tap-trac-nghiem] load questions failed', toQuestionError(error));
+      console.error('[practice-quiz] load questions failed', toQuestionError(error));
   }, [isError, error]);
 
-  const questions = React.useMemo<LuyenTapQuestion[]>(() => {
+  const questions = React.useMemo<PracticeQuestion[]>(() => {
     if (!apiQuestions)
       return [];
-    const mapped: LuyenTapQuestion[] = [];
+    const mapped: PracticeQuestion[] = [];
     apiQuestions.forEach((q, idx) => {
-      const item = toLuyenTapQuestion(q, idx + 1);
+      const item = toPracticeQuestion(q, idx + 1);
       if (item)
         mapped.push(item);
     });
@@ -151,7 +151,7 @@ export function LuyenTapTracNghiemScreen() {
   const total = questions.length;
   const courseTitle
     = topic?.topicName
-      ?? (numericTopicNumber !== null ? `Chuyên đề ${numericTopicNumber}` : 'Luyện tập');
+      ?? (numericTopicNumber !== null ? `Topic ${numericTopicNumber}` : 'Practice');
 
   const audioSlots = React.useMemo(
     () => extractAudioSlots(apiQuestions?.[currentIndex]),
@@ -230,7 +230,7 @@ export function LuyenTapTracNghiemScreen() {
   if (numericTopicNumber === null) {
     return (
       <View className="flex-1 items-center justify-center">
-        <Text className="text-neutral-500">Không tìm thấy số chuyên đề.</Text>
+        <Text className="text-neutral-500">Topic number not found.</Text>
       </View>
     );
   }
@@ -238,7 +238,7 @@ export function LuyenTapTracNghiemScreen() {
   if (isLoading) {
     return (
       <View className="flex-1 items-center justify-center">
-        <Text className="text-neutral-500">Đang tải câu hỏi...</Text>
+        <Text className="text-neutral-500">Loading questions...</Text>
       </View>
     );
   }
@@ -247,10 +247,10 @@ export function LuyenTapTracNghiemScreen() {
     return (
       <View className="flex-1 items-center justify-center px-4">
         <Text className="text-center text-base font-semibold text-neutral-700 dark:text-neutral-200">
-          Không tải được danh sách câu hỏi
+          Failed to load questions
         </Text>
         <Text className="mt-1 text-center text-sm text-neutral-500">
-          Vui lòng thử lại sau.
+          Please try again later.
         </Text>
       </View>
     );
@@ -259,7 +259,7 @@ export function LuyenTapTracNghiemScreen() {
   if (!currentQuestion) {
     return (
       <View className="flex-1 items-center justify-center">
-        <Text className="text-neutral-500">Không tìm thấy câu hỏi.</Text>
+        <Text className="text-neutral-500">No questions found.</Text>
       </View>
     );
   }
@@ -284,7 +284,7 @@ export function LuyenTapTracNghiemScreen() {
               {courseTitle}
             </Text>
             <Text className="text-xs font-medium tracking-widest text-neutral-400 uppercase">
-              {`CÂU HỎI ${currentIndex + 1}/${total}`}
+              {`QUESTION ${currentIndex + 1}/${total}`}
             </Text>
           </View>
           <View className="flex-row items-center">
@@ -300,7 +300,7 @@ export function LuyenTapTracNghiemScreen() {
         contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 20, paddingBottom: 120 }}
         showsVerticalScrollIndicator={false}
       >
-        <LuyenTapQuestionCard
+        <PracticeQuestionCard
           question={currentQuestion}
           selectedKey={answers[currentQuestion.id]}
           onSelect={selectAnswer}
@@ -313,7 +313,7 @@ export function LuyenTapTracNghiemScreen() {
         />
       </ScrollView>
 
-      <LuyenTapNavBar
+      <PracticeNavBar
         currentIndex={currentIndex}
         onPrev={() => goToIndex(currentIndex - 1)}
         onNext={handleNext}
@@ -322,7 +322,7 @@ export function LuyenTapTracNghiemScreen() {
         onBookmark={toggleBookmark}
       />
 
-      <LuyenTapOverviewModal
+      <PracticeOverviewModal
         ref={overviewRef}
         questions={questions}
         answers={answers}
@@ -331,13 +331,13 @@ export function LuyenTapTracNghiemScreen() {
         onNavigateTo={handleNavigateFromOverview}
       />
 
-      <LuyenTapExitModal
+      <PracticeExitModal
         visible={showExitModal}
         onCancel={() => setShowExitModal(false)}
         onConfirm={handleConfirmExit}
       />
 
-      <LuyenTapCompleteModal
+      <PracticeCompleteModal
         visible={showCompleteModal}
         onConfirm={() => {
           setShowCompleteModal(false);

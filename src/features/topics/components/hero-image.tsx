@@ -12,8 +12,8 @@ export function HeroImage({
 }) {
   const { width } = useWindowDimensions();
 
-  // Ưu tiên imageUrl từ API; fallback ảnh bundle đã có sẵn để tránh flash trống
-  // khi caller chưa truyền (vd: mock/test).
+  // Prefer the imageUrl from the API; fall back to a bundled image to avoid an empty flash
+  // when the caller hasn't provided one (e.g. mock/test scenarios).
   const source = imageUrl
     ? { uri: imageUrl }
     : require('@/../assets/courses/course-1.jpg');

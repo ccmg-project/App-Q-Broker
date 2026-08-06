@@ -19,13 +19,13 @@ import { PoweredByFooter } from './components/powered-by-footer';
 function categoryLabel(category: Topic['category']): string {
   switch (category) {
     case 'CO_SO':
-      return 'Kiến thức cơ sở';
+      return 'Foundations';
     case 'CHUYEN_MON':
-      return 'Kiến thức chuyên môn';
+      return 'Specialized';
     case 'KY_NANG':
-      return 'Kỹ năng thực tế';
+      return 'Practical Skills';
     default:
-      return 'Chuyên đề';
+      return 'Topic';
   }
 }
 
@@ -36,23 +36,22 @@ function topicToCourse(topic: Topic) {
     image: topic.imageUrl,
     category: categoryLabel(topic.category),
     name: topic.topicName,
-    level: topic.category === 'CO_SO' ? 'Cơ bản' : 'Nâng cao',
+    level: topic.category === 'CO_SO' ? 'Basic' : 'Advanced',
     language: 'Vietnamese',
     isFree: true,
   };
 }
 
-export function ChuyenDeScreen() {
+export function TopicScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
 
   const { data, isLoading, isError, error } = useTopics({ limit: 50 });
   const topics = data?.topics ?? [];
 
-  // Log lỗi để debug trong dev - tránh crash UI khi mạng rớt.
   React.useEffect(() => {
     if (isError)
-      console.error('[chuyen-de-screen] load topics failed', toTopicError(error));
+      console.error('[topic-screen] load topics failed', toTopicError(error));
   }, [isError, error]);
 
   return (
@@ -72,7 +71,7 @@ export function ChuyenDeScreen() {
           <Text className="text-lg text-neutral-800 dark:text-white">←</Text>
         </Pressable>
         <Text className="flex-1 text-center text-base font-semibold text-neutral-900 dark:text-white">
-          Chuyên đề
+          Topics
         </Text>
         <View className="flex-row items-center">
           <Pressable className="p-2" hitSlop={8}>
@@ -101,10 +100,10 @@ export function ChuyenDeScreen() {
             ? (
                 <View className="flex flex-col items-center justify-center px-4 py-16 text-center">
                   <Text className="text-base font-semibold text-neutral-700 dark:text-neutral-200">
-                    Không tải được danh sách chuyên đề
+                    Failed to load topics
                   </Text>
                   <Text className="mt-1 text-sm text-neutral-500">
-                    Vui lòng thử lại sau.
+                    Please try again later.
                   </Text>
                 </View>
               )
@@ -112,10 +111,10 @@ export function ChuyenDeScreen() {
               ? (
                   <View className="flex flex-col items-center justify-center px-4 py-16 text-center">
                     <Text className="text-base font-semibold text-neutral-700 dark:text-neutral-200">
-                      Chưa có chuyên đề nào
+                      No topics available yet
                     </Text>
                     <Text className="mt-1 text-sm text-neutral-500">
-                      Các chuyên đề đang được cập nhật.
+                      New topics are being added.
                     </Text>
                   </View>
                 )
@@ -128,7 +127,7 @@ export function ChuyenDeScreen() {
                           item={course}
                           onPress={() =>
                             router.push({
-                              pathname: '/chuyen-de/chi-tiet/[id]',
+                              pathname: '/topics/detail/[id]',
                               params: {
                                 id: topic.id,
                                 topicNumber: String(topic.topicNumber ?? ''),
