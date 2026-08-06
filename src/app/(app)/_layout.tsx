@@ -46,9 +46,9 @@ export default function TabLayout() {
         />
 
         <Tabs.Screen
-          name="chuyen-de"
+          name="topics"
           options={{
-            title: 'Chuyên đề',
+            title: 'Topics',
             headerShown: false,
             tabBarIcon: ({ focused }) => (
               <BookIcon
@@ -56,7 +56,7 @@ export default function TabLayout() {
                 filled={focused}
               />
             ),
-            tabBarButtonTestID: 'chuyen-de-tab',
+            tabBarButtonTestID: 'topics-tab',
           }}
         />
 
