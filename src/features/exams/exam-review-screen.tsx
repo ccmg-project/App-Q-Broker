@@ -4,12 +4,12 @@ import { ScrollView } from 'react-native';
 
 import { FocusAwareStatusBar, Pressable, Text, View } from '@/components/ui';
 
-import { ReviewQuestionCard } from './components/chi-tiet/review-question-card';
+import { ReviewQuestionCard } from './components/details/review-question-card';
 import { QuestionNavBar } from './components/shared/question-nav-bar';
 import { ScreenHeader } from './components/shared/screen-header';
 import { getExamById, getQuestionsByExamId } from './mock-data';
 
-export function ChiTietTracNghiemScreen() {
+export function ExamReviewScreen() {
   const { id, answers: answersParam } = useLocalSearchParams<{
     id: string;
     answers: string;

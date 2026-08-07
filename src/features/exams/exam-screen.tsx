@@ -19,7 +19,7 @@ import { SearchBar } from './components/search-bar';
 import { StatsCard } from './components/stats-card';
 import { EXAMS } from './mock-data';
 
-export function TracNghiemScreen() {
+export function ExamScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const [activeCategory, setActiveCategory] = React.useState<ExamCategory>('co-so');
@@ -114,7 +114,7 @@ export function TracNghiemScreen() {
             item={item}
             onPress={() =>
               router.push({
-                pathname: '/trac-nghiem/chi-tiet/[id]',
+                pathname: '/exams/details/[id]',
                 params: { id: item.id },
               })}
           />
