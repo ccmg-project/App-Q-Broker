@@ -1,6 +1,6 @@
 import { Stack } from 'expo-router';
 
-export default function TracNghiemLayout() {
+export default function ExamLayout() {
   return (
     <Stack screenOptions={{ headerShown: false }} />
   );

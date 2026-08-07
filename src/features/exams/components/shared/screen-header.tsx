@@ -10,7 +10,7 @@ type ScreenHeaderProps = {
 };
 
 /**
- * Header dùng chung cho tất cả các screen trong feature trac-nghiem.
+ * Header dùng chung cho tất cả các screen trong feature exams.
  * Tự động tính paddingTop từ safe area insets để khớp chiều cao native header.
  */
 export function ScreenHeader({ title, onBack, onClose }: ScreenHeaderProps) {

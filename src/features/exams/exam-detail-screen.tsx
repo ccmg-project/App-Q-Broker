@@ -5,17 +5,17 @@ import * as React from 'react';
 import { ScrollView } from 'react-native';
 
 import { FocusAwareStatusBar, Text, View } from '@/components/ui';
+import { ExamBanner } from './components/exam-detail/exam-banner';
+import { ExamDetailActions } from './components/exam-detail/exam-detail-actions';
+import { ExamHistoryEmpty } from './components/exam-detail/exam-history-empty';
+import { ExamHistoryList } from './components/exam-detail/exam-history-list';
+import { ExamInfoCard } from './components/exam-detail/exam-info-card';
+import { ResumeBanner } from './components/exam-detail/resume-banner';
 import { ScreenHeader } from './components/shared/screen-header';
-import { ExamBanner } from './components/trac-nghiem-detail/exam-banner';
-import { ExamDetailActions } from './components/trac-nghiem-detail/exam-detail-actions';
-import { ExamHistoryEmpty } from './components/trac-nghiem-detail/exam-history-empty';
-import { ExamHistoryList } from './components/trac-nghiem-detail/exam-history-list';
-import { ExamInfoCard } from './components/trac-nghiem-detail/exam-info-card';
-import { ResumeBanner } from './components/trac-nghiem-detail/resume-banner';
 import { getExamById, getHistoryByExamId } from './mock-data';
 import { clearExamProgress, getExamProgress, getStoredHistory } from './storage';
 
-export function TracNghiemDetailScreen() {
+export function ExamDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
 
@@ -44,7 +44,7 @@ export function TracNghiemDetailScreen() {
 
   function goToExam(resume: boolean) {
     router.push({
-      pathname: '/trac-nghiem/lam-bai-kiem-tra/[id]',
+      pathname: '/exams/take-exam/[id]',
       params: resume ? { id: exam!.id, resume: '1' } : { id: exam!.id },
     });
   }
@@ -57,7 +57,7 @@ export function TracNghiemDetailScreen() {
 
   function openReview(item: ExamHistory) {
     router.push({
-      pathname: '/trac-nghiem/xem-lai/[id]',
+      pathname: '/exams/review/[id]',
       params: {
         id: item.examId,
         answers: JSON.stringify(item.answers ?? {}),

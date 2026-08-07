@@ -91,7 +91,7 @@ export function useExamSession(exam: Exam | undefined, questions: Question[]) {
     clearExamProgress(examId);
     submitTimerRef.current = setTimeout(() => {
       router.replace({
-        pathname: '/trac-nghiem/ket-qua/[id]',
+        pathname: '/exams/result/[id]',
         params: {
           id: examId,
           answers: JSON.stringify(answers),

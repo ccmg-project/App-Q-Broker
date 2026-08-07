@@ -48,7 +48,7 @@ export default function TabLayout() {
         <Tabs.Screen
           name="topics"
           options={{
-            title: 'Topics',
+            title: 'Chuyên đề',
             headerShown: false,
             tabBarIcon: ({ focused }) => (
               <BookIcon
@@ -61,7 +61,7 @@ export default function TabLayout() {
         />
 
         <Tabs.Screen
-          name="trac-nghiem"
+          name="exams"
           options={{
             title: 'Trắc nghiệm',
             headerShown: false,
@@ -72,7 +72,7 @@ export default function TabLayout() {
                 backgroundColor={tabBarBackground}
               />
             ),
-            tabBarButtonTestID: 'trac-nghiem-tab',
+            tabBarButtonTestID: 'exams-tab',
           }}
         />
 
@@ -95,7 +95,7 @@ export default function TabLayout() {
         <Tabs.Screen
           name="settings"
           options={{
-            title: 'Settings',
+            title: 'Tài khoản',
             headerShown: false,
             tabBarIcon: ({ focused }) => (
               <SettingsIcon
@@ -104,7 +104,7 @@ export default function TabLayout() {
                 backgroundColor={tabBarBackground}
               />
             ),
-            tabBarButtonTestID: 'settings-tab',
+            tabBarButtonTestID: 'account-tab',
           }}
         />
 

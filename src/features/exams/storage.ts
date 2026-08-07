@@ -14,7 +14,7 @@ export type ExamProgress = {
   updatedAt: number;
 };
 
-const progressKey = (examId: string) => `trac-nghiem.progress.${examId}`;
+const progressKey = (examId: string) => `exams.progress.${examId}`;
 
 export function getExamProgress(examId: string): ExamProgress | null {
   return getItem<ExamProgress>(progressKey(examId));
@@ -28,7 +28,7 @@ export function clearExamProgress(examId: string): void {
   removeItem(progressKey(examId));
 }
 
-const historyKey = (examId: string) => `trac-nghiem.history.${examId}`;
+const historyKey = (examId: string) => `exams.history.${examId}`;
 
 /** Lịch sử các lượt đã hoàn thành của một đề (lưu cục bộ, mới nhất ở đầu). */
 export function getStoredHistory(examId: string): ExamHistory[] {

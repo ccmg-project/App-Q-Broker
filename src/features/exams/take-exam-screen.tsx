@@ -4,17 +4,17 @@ import { ScrollView } from 'react-native';
 
 import { FocusAwareStatusBar, Text, View } from '@/components/ui';
 
-import { ExamCenterActions } from './components/lam-bai/exam-center-actions';
-import { ExamHeaderBar } from './components/lam-bai/exam-header-bar';
-import { ExitConfirmModal } from './components/lam-bai/exit-confirm-modal';
-import { QuestionCard } from './components/lam-bai/question-card';
-import { SubmitConfirmModal } from './components/lam-bai/submit-confirm-modal';
-import { SubmittingModal } from './components/lam-bai/submitting-modal';
 import { QuestionNavBar } from './components/shared/question-nav-bar';
+import { ExamCenterActions } from './components/take-exam/exam-center-actions';
+import { ExamHeaderBar } from './components/take-exam/exam-header-bar';
+import { ExitConfirmModal } from './components/take-exam/exit-confirm-modal';
+import { QuestionCard } from './components/take-exam/question-card';
+import { SubmitConfirmModal } from './components/take-exam/submit-confirm-modal';
+import { SubmittingModal } from './components/take-exam/submitting-modal';
 import { useExamSession } from './hooks/use-exam-session';
 import { getExamById, getQuestionsByExamId } from './mock-data';
 
-export function LamBaiKiemTraScreen() {
+export function TakeExamScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
 
   const exam = getExamById(id ?? '');

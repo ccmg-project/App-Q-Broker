@@ -20,5 +20,7 @@ export async function setItem<T>(key: string, value: T) {
 
 export async function removeItem(key: string) {
   // MMKV API is `delete`, not `remove`. Keep the wrapper aligned with the underlying impl.
-  (storage as unknown as { delete: (key: string) => void }).delete(key);
+  if (storage) {
+    (storage as unknown as { delete: (key: string) => void }).delete(key);
+  }
 }

@@ -4,12 +4,12 @@ import { ScrollView } from 'react-native';
 
 import { FocusAwareStatusBar, Text, View } from '@/components/ui';
 
-import { CertificateCard } from './components/ket-qua/certificate-card';
-import { ResultActions } from './components/ket-qua/result-actions';
+import { CertificateCard } from './components/result/certificate-card';
+import { ResultActions } from './components/result/result-actions';
 import { ScreenHeader } from './components/shared/screen-header';
 import { getExamById, getQuestionsByExamId } from './mock-data';
 
-export function KetQuaTracNghiemScreen() {
+export function ExamResultScreen() {
   const { id, answers: answersParam, elapsed } = useLocalSearchParams<{
     id: string;
     answers: string;
@@ -71,10 +71,10 @@ export function KetQuaTracNghiemScreen() {
 
       <ResultActions
         onRetry={() =>
-          router.replace({ pathname: '/trac-nghiem/lam-bai-kiem-tra/[id]', params: { id: exam.id } })}
+          router.replace({ pathname: '/exams/take-exam/[id]', params: { id: exam.id } })}
         onReview={() =>
           router.push({
-            pathname: '/trac-nghiem/xem-lai/[id]',
+            pathname: '/exams/review/[id]',
             params: { id: exam.id, answers: answersParam ?? '{}' },
           })}
         onShareZalo={() => {
