@@ -1,3 +1,3 @@
-import { ExamScreen } from '@/features/exams/exam-screen';
+import { ExamsScreen } from '@/features/exams';
 
-export default ExamScreen;
+export default ExamsScreen;

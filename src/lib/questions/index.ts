@@ -15,6 +15,7 @@ export { questionLog } from './logger';
 export {
   questionQueryKeys,
   usePracticeQuestionsByTopicNumber,
+  useQuestionById,
 } from './queries';
 
 export {

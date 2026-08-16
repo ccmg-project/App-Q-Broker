@@ -108,15 +108,6 @@ export default function TabLayout() {
           }}
         />
 
-        {/* Mở từ menu trang chủ — ẩn khỏi thanh tab nhưng vẫn điều hướng được */}
-        <Tabs.Screen
-          name="lich-su"
-          options={{
-            href: null,
-            headerShown: false,
-          }}
-        />
-
         {/* Ranking pages — ẩn khỏi thanh tab nhưng vẫn điều hướng được */}
         <Tabs.Screen
           name="leaderboard"
@@ -127,6 +118,13 @@ export default function TabLayout() {
         />
         <Tabs.Screen
           name="ranking-rules"
+          options={{
+            href: null,
+            headerShown: false,
+          }}
+        />
+        <Tabs.Screen
+          name="history"
           options={{
             href: null,
             headerShown: false,

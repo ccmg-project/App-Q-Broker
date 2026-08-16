@@ -78,12 +78,6 @@ export function TheoryLessonScreen() {
     });
   };
 
-  const closeToDetail = () =>
-    router.navigate({
-      pathname: '/topics/detail/[id]',
-      params: { id: topicId || '1', topicNumber: displayedTopicNumber },
-    });
-
   return (
     <View className="flex-1">
       <FocusAwareStatusBar />
@@ -99,14 +93,6 @@ export function TheoryLessonScreen() {
         <Text className="flex-1 text-center text-base font-semibold text-neutral-900 dark:text-white" numberOfLines={1}>
           {topic?.topicName ?? `Topic ${displayedTopicNumber}`}
         </Text>
-        <View className="flex-row items-center">
-          <Pressable className="p-2" hitSlop={8}>
-            <Text className="text-sm text-neutral-600 dark:text-neutral-300">•••</Text>
-          </Pressable>
-          <Pressable onPress={closeToDetail} className="p-2" hitSlop={8}>
-            <Text className="text-base text-neutral-600 dark:text-neutral-300">✕</Text>
-          </Pressable>
-        </View>
       </View>
 
       <ScrollView

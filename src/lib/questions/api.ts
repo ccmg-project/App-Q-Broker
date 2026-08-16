@@ -24,6 +24,26 @@ export type QuestionApi = {
     query: QueryPracticeQuestionDto,
     config?: ApiConfig,
   ) => Promise<Question[]>;
+  /**
+   * Lấy chi tiết 1 câu hỏi theo id, kèm audio presigned URL.
+   * Gọi `GET /v1/questions/:id?lang=...`.
+   */
+  getById: (
+    id: string,
+    lang?: string,
+    config?: ApiConfig,
+  ) => Promise<Question>;
+  /**
+   * Lấy nhiều câu hỏi song song theo danh sách ids.
+   * Tự chạy `getById` cho từng id (Promise.all) - BE chưa expose endpoint bulk,
+   * nên gọi song song là cách hiệu quả nhất.
+   * Trả về mảng cùng thứ tự với `ids`, slot lỗi trả về `null`.
+   */
+  getByIds: (
+    ids: string[],
+    lang?: string,
+    config?: ApiConfig,
+  ) => Promise<Array<Question | null>>;
 };
 
 const SCOPE = 'api';
@@ -147,5 +167,43 @@ export const questionApi: QuestionApi = {
         logCallErr('GET', url, err);
         throw err;
       });
+  },
+
+  getById(id, lang, config) {
+    const url = `${QUESTION_BASE_PATH}/${encodeURIComponent(id)}`;
+    const params: Record<string, string> = {};
+    if (lang)
+      params.lang = lang;
+    logCallStart('GET', url, { params });
+    return getAuthHttpClient()
+      .get<ApiEnvelope<unknown>>(url, { ...config, params } as AxiosRequestConfig)
+      .then((res) => {
+        const q = toQuestion((res.data.data ?? {}) as Record<string, unknown>);
+        logCallOk('GET', url, { id: q.id });
+        return q;
+      })
+      .catch((err) => {
+        logCallErr('GET', url, err);
+        throw err;
+      });
+  },
+
+  getByIds(ids, lang, config) {
+    const uniqueIds = Array.from(new Set(ids.filter(Boolean)));
+    logCallStart('GET-many', QUESTION_BASE_PATH, { count: uniqueIds.length, lang });
+    return Promise.all(
+      uniqueIds.map(id =>
+        questionApi
+          .getById(id, lang, config)
+          .then(q => q)
+          .catch((err) => {
+            questionLog.warn(SCOPE, 'GET byId failed', { id, err: String(err) });
+            return null;
+          }),
+      ),
+    ).then((list) => {
+      logCallOk('GET-many', QUESTION_BASE_PATH, { count: list.filter(Boolean).length });
+      return list;
+    });
   },
 };

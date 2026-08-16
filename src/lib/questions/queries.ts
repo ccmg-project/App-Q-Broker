@@ -14,6 +14,9 @@ export const questionQueryKeys = {
   // Danh sách câu hỏi luyện tập random theo chuyên đề (cho màn Luyện tập).
   practiceByTopicNumber: (query?: QueryPracticeQuestionDto) =>
     [...questionQueryKeys.all, 'practice', 'by-topic-number', query ?? {}] as const,
+  // Chi tiết một câu hỏi - cache theo id + lang để tránh trả về bản dịch sai ngôn ngữ.
+  detail: (id: string, lang?: string) =>
+    [...questionQueryKeys.all, 'detail', id, lang ?? 'default'] as const,
 };
 
 const DEFAULT_STALE_MS = 60_000;
@@ -32,5 +35,21 @@ export function usePracticeQuestionsByTopicNumber(
     refetchOnMount: false,
     refetchOnWindowFocus: false,
     refetchOnReconnect: true,
+  });
+}
+
+/**
+ * Hook lấy chi tiết câu hỏi theo id.
+ * `lang` mặc định 'vi' - tương thích với `I18nManager` của app.
+ */
+export function useQuestionById(id: string, lang: string = 'vi', options: { enabled?: boolean } = {}) {
+  const { enabled = true } = options;
+  return useQuery<Question, Error>({
+    queryKey: questionQueryKeys.detail(id, lang),
+    queryFn: ({ signal }) => questionApi.getById(id, lang, { signal }),
+    enabled: enabled && id.length > 0,
+    staleTime: DEFAULT_STALE_MS,
+    refetchOnMount: false,
+    refetchOnWindowFocus: false,
   });
 }
