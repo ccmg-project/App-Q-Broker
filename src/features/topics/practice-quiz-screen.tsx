@@ -287,11 +287,6 @@ export function PracticeQuizScreen() {
               {`QUESTION ${currentIndex + 1}/${total}`}
             </Text>
           </View>
-          <View className="flex-row items-center">
-            <Pressable onPress={handleBack} className="p-2" hitSlop={8}>
-              <Text className="text-base text-neutral-600 dark:text-neutral-300">✕</Text>
-            </Pressable>
-          </View>
         </View>
       </View>
 

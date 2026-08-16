@@ -18,8 +18,6 @@ import {
 import { UnderDevelopmentModal } from '@/components/under-development-modal';
 import { translate } from '@/lib/i18n';
 
-const APP_VERSION = '1.0.0';
-
 type HomeMenuProps = {
   visible: boolean;
   onClose: () => void;
@@ -36,7 +34,7 @@ export function HomeMenu({ visible, onClose, userName = 'Khách', avatar }: Home
 
   const goToHistory = () => {
     onClose();
-    router.push('/lich-su');
+    router.push('/history');
   };
 
   return (
@@ -89,10 +87,6 @@ export function HomeMenu({ visible, onClose, userName = 'Khách', avatar }: Home
               onPress={goToHistory}
             />
           </View>
-
-          <Text className="mt-8 text-center text-sm text-neutral-400 dark:text-neutral-500">
-            {translate('home.version', { version: APP_VERSION })}
-          </Text>
 
           <PoweredByFooter className="mt-6 items-center" />
         </ScrollView>

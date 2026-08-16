@@ -1,41 +1,66 @@
-export type ExamStatus = 'chua-lam' | 'da-lam';
+// Feature-local types cho màn Trắc nghiệm.
+// Tách bạch với `@/lib/exams` để UI dùng enum kebab-case thân thiện
+// (co-so/chuyen-mon) trong khi domain model phía backend dùng CO_SO/CHUYEN_MON.
 
-export type ExamCategory = 'co-so' | 'chuyen-mon';
+import type { ExamCategoryValue, ExamListItem } from '@/lib/exams';
 
-export type Exam = {
+/**
+ * UI category alias - dùng kebab-case cho dễ đọc trong tab/UI text.
+ * Map sang ExamCategoryValue (UPPER_SNAKE) của backend khi gọi API.
+ */
+export type ExamTab = 'co-so' | 'chuyen-mon';
+
+export const EXAM_TABS: ExamTab[] = ['co-so', 'chuyen-mon'];
+
+/**
+ * Adapter: UI category → API category.
+ * Giữ về một hằng số để BE đổi enum thì chỉ sửa một chỗ.
+ */
+export function toApiCategory(tab: ExamTab): ExamCategoryValue {
+  return tab === 'co-so' ? 'CO_SO' : 'CHUYEN_MON';
+}
+
+export function toUiCategory(category: ExamCategoryValue): ExamTab {
+  return category === 'CO_SO' ? 'co-so' : 'chuyen-mon';
+}
+
+export function examTabLabel(tab: ExamTab): string {
+  return tab === 'co-so' ? 'Cơ sở' : 'Chuyên môn';
+}
+
+/**
+ * View-model cho danh sách đề thi trên UI.
+ * Trường `totalQuestions`, `durationMinutes` được tính sẵn để render dễ.
+ */
+export type ExamListCardItem = {
   id: string;
-  order: number;
-  title: string;
-  questionCount: number;
-  durationMinutes: number;
-  category: ExamCategory;
-  status: ExamStatus;
-  image?: string;
-};
-
-export type AnswerOption = {
-  key: 'A' | 'B' | 'C' | 'D';
-  text: string;
-};
-
-export type Question = {
-  id: string;
-  examId: string;
-  index: number;
-  text: string;
-  options: AnswerOption[];
-  correctKey: 'A' | 'B' | 'C' | 'D';
-  /** Giải thích chi tiết đáp án (mock data, sau này lấy từ API) */
-  explanation?: string;
-};
-
-export type ExamHistory = {
-  id: string;
-  examId: string;
-  date: string;
-  score: number;
+  name: string;
+  category: ExamTab;
   totalQuestions: number;
-  durationSeconds: number;
-  /** Đáp án người dùng đã chọn, dùng để xem lại bài làm */
-  answers?: Record<string, string>;
+  durationMinutes: number;
 };
+
+/**
+ * View-model cho ResumeExamCard - thể hiện bài làm dở.
+ * `progress` 0-100.
+ */
+export type ResumeExamCardItem = {
+  examId: string;
+  examName: string;
+  category: ExamTab;
+  startedAt: number;
+  timeLeft: number; // seconds
+  totalQuestions: number;
+  answeredQuestions: number;
+};
+
+/** Map domain ExamListItem → ExamListCardItem cho UI. */
+export function toExamListCard(item: ExamListItem): ExamListCardItem {
+  return {
+    id: item.id,
+    name: item.name,
+    category: toUiCategory(item.category),
+    totalQuestions: item.questionCount,
+    durationMinutes: Math.max(1, Math.round(item.durationSeconds / 60)),
+  };
+}

@@ -73,18 +73,6 @@ export function TopicScreen() {
         <Text className="flex-1 text-center text-base font-semibold text-neutral-900 dark:text-white">
           Topics
         </Text>
-        <View className="flex-row items-center">
-          <Pressable className="p-2" hitSlop={8}>
-            <Text className="text-sm text-neutral-600 dark:text-neutral-300">•••</Text>
-          </Pressable>
-          <Pressable
-            onPress={() => router.back()}
-            className="p-2"
-            hitSlop={8}
-          >
-            <Text className="text-base text-neutral-600 dark:text-neutral-300">✕</Text>
-          </Pressable>
-        </View>
       </View>
       <ScrollView
         contentContainerStyle={{ paddingVertical: 16, paddingBottom: 32 }}

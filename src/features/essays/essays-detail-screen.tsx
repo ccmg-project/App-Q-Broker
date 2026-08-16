@@ -106,14 +106,6 @@ export function EssaysDetailScreen() {
             {questions.length}
           </Text>
         </View>
-        <View className="flex-row items-center">
-          <Pressable className="p-2" hitSlop={8}>
-            <Text className="text-sm text-neutral-600 dark:text-neutral-300">•••</Text>
-          </Pressable>
-          <Pressable onPress={() => router.back()} className="p-2" hitSlop={8}>
-            <Text className="text-base text-neutral-600 dark:text-neutral-300">✕</Text>
-          </Pressable>
-        </View>
       </View>
 
       <ScrollView

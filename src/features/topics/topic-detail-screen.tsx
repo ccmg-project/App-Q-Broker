@@ -82,14 +82,6 @@ export function TopicDetailScreen() {
         >
           {headerTitle}
         </Text>
-        <View className="flex-row items-center">
-          <Pressable className="p-2" hitSlop={8}>
-            <Text className="text-sm text-neutral-600 dark:text-neutral-300">•••</Text>
-          </Pressable>
-          <Pressable onPress={() => router.navigate('/topics')} className="p-2" hitSlop={8}>
-            <Text className="text-base text-neutral-600 dark:text-neutral-300">✕</Text>
-          </Pressable>
-        </View>
       </View>
 
       <ScrollView contentContainerStyle={{ paddingBottom: 40 }}>
