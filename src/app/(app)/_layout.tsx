@@ -1,24 +1,17 @@
-import { Tabs } from 'expo-router';
-import { useColorScheme } from 'react-native';
-import { AuthGuard } from '@/components/guards/auth-guard';
+import { Tabs } from "expo-router";
+import { useColorScheme } from "react-native";
+import Icon from "react-native-remix-icon";
+import { AuthGuard } from "@/components/guards/auth-guard";
 
-import colors from '@/components/ui/colors';
-import {
-  Book as BookIcon,
-  Essay as EssayIcon,
-  Home as HomeIcon,
-  PenOnPaper as PenOnPaperIcon,
-  Settings as SettingsIcon,
-} from '@/components/ui/icons';
-import { AiAssistant } from '@/features/ai-assistant';
+import colors from "@/components/ui/colors";
+import { AiAssistant } from "@/features/ai-assistant";
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
-  const isDark = colorScheme === 'dark';
+  const isDark = colorScheme === "dark";
 
-  const activeColor = isDark ? colors.white : colors.black;
-  const inactiveColor = isDark ? colors.white : colors.black;
-  const tabBarBackground = isDark ? colors.darkBackground : colors.white;
+  const activeColor = isDark ? colors.selectedIcon : colors.selectedIcon;
+  const inactiveColor = isDark ? colors.unselectedIcon : colors.unselectedIcon;
 
   return (
     <AuthGuard protectedRoute>
@@ -27,84 +20,86 @@ export default function TabLayout() {
           tabBarLabelStyle: { fontSize: 11 },
           tabBarActiveTintColor: activeColor,
           tabBarInactiveTintColor: inactiveColor,
-          sceneStyle: { backgroundColor: 'transparent' },
+          sceneStyle: { backgroundColor: "transparent" },
         }}
       >
         <Tabs.Screen
           name="index"
           options={{
-            title: 'Trang chủ',
+            title: "Trang chủ",
             headerShown: false,
             tabBarIcon: ({ focused }) => (
-              <HomeIcon
+              <Icon
+                name={focused ? "home-4-fill" : "home-4-line"}
                 color={focused ? activeColor : inactiveColor}
-                filled={focused}
+                size={24}
               />
             ),
-            tabBarButtonTestID: 'trang-chu-tab',
+            tabBarButtonTestID: "trang-chu-tab",
           }}
         />
 
         <Tabs.Screen
           name="topics"
           options={{
-            title: 'Chuyên đề',
+            title: "Chuyên đề",
             headerShown: false,
             tabBarIcon: ({ focused }) => (
-              <BookIcon
+              <Icon
+                name={focused ? "book-open-fill" : "book-open-line"}
                 color={focused ? activeColor : inactiveColor}
-                filled={focused}
+                size={24}
               />
             ),
-            tabBarButtonTestID: 'topics-tab',
+            tabBarButtonTestID: "topics-tab",
           }}
         />
 
         <Tabs.Screen
           name="exams"
           options={{
-            title: 'Trắc nghiệm',
+            title: "Trắc nghiệm",
             headerShown: false,
             tabBarIcon: ({ focused }) => (
-              <PenOnPaperIcon
+              <Icon
+                name={focused ? "edit-2-fill" : "edit-2-line"}
                 color={focused ? activeColor : inactiveColor}
-                filled={focused}
-                backgroundColor={tabBarBackground}
+                size={24}
               />
             ),
-            tabBarButtonTestID: 'exams-tab',
+            tabBarButtonTestID: "exams-tab",
           }}
         />
 
         <Tabs.Screen
           name="essays"
           options={{
-            title: 'Tự luận',
+            title: "Tự luận",
             headerShown: false,
             tabBarIcon: ({ focused }) => (
-              <EssayIcon
+              <Icon
+                name={focused ? "file-text-fill" : "file-text-line"}
                 color={focused ? activeColor : inactiveColor}
-                filled={focused}
-                backgroundColor={tabBarBackground}
+                size={24}
               />
             ),
-            tabBarButtonTestID: 'essays-tab',
+            tabBarButtonTestID: "essays-tab",
           }}
         />
 
         <Tabs.Screen
-          name="settings"
+          name="account"
           options={{
-            title: 'Tài khoản',
+            title: "Tài khoản",
             headerShown: false,
             tabBarIcon: ({ focused }) => (
-              <SettingsIcon
+              <Icon
+                name={focused ? "user-fill" : "user-line"}
                 color={focused ? activeColor : inactiveColor}
-                filled={focused}
-                backgroundColor={tabBarBackground}
+                size={24}
               />
             ),
-            tabBarButtonTestID: 'account-tab',
+            tabBarButtonTestID: "account-tab",
           }}
         />
 
@@ -125,6 +120,13 @@ export default function TabLayout() {
         />
         <Tabs.Screen
           name="history"
+          options={{
+            href: null,
+            headerShown: false,
+          }}
+        />
+        <Tabs.Screen
+          name="code-of-ethics"
           options={{
             href: null,
             headerShown: false,

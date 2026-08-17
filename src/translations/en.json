@@ -1,90 +1,5 @@
 {
-  "auth": {
-    "forgot": {
-      "emailLabel": "Email",
-      "emailPlaceholder": "Enter your account email",
-      "footer": "If the email exists, reset instructions will be sent to your inbox.",
-      "newPasswordLabel": "New Password",
-      "newPasswordPlaceholder": "Enter new password",
-      "oldPasswordLabel": "Old Password",
-      "oldPasswordPlaceholder": "Enter old password",
-      "submit": "Update password",
-      "subtitle": "Enter your old password and choose a new one.",
-      "title": "Change password"
-    },
-    "login": {
-      "emailLabel": "Email Address",
-      "emailPlaceholder": "Enter your email",
-      "footer": "You can change language in Settings after signing in.",
-      "forgotPassword": "Forgot password?",
-      "passwordLabel": "Password",
-      "passwordPlaceholder": "Enter your password",
-      "rememberMe": "Remember me",
-      "submit": "Log in",
-      "subtitle": "Sign in to continue managing your Q Broker operations.",
-      "title": "Log In!",
-      "welcome": "Welcome Back,"
-    },
-    "register": {
-      "emailLabel": "Email Address",
-      "emailPhone": "I'll use email or phone",
-      "emailPlaceholder": "Enter your email",
-      "facebook": "Continue with Facebook",
-      "footer": "By creating an account, you agree to continue with Q Broker.",
-      "hasAccount": "Already have account? ",
-      "hello": "Hello,",
-      "loginLink": "Login",
-      "nameLabel": "Full name",
-      "namePlaceholder": "Enter your full name",
-      "passwordLabel": "Password",
-      "passwordPlaceholder": "Enter password",
-      "policy": "I accept the policy and terms",
-      "submit": "Sign up",
-      "subtitle": "It's easier to sign up now",
-      "title": "Sign Up!",
-      "usernameLabel": "User Name"
-    },
-    "welcome": {
-      "emailPhone": "I'll use email or phone",
-      "facebook": "Continue with Facebook",
-      "hasAccount": "Already have account? ",
-      "loginLink": "Login",
-      "subtitle": "It's easier to sign up now",
-      "title": "Sign Up"
-    }
-  },
-  "home": {
-    "bookmark": "Bookmark",
-    "description": "This is a simple home screen with multilingual support.",
-    "essay-test": "Essay",
-    "feature1": "Fast and responsive",
-    "feature2": "Beautiful design",
-    "feature3": "Easy to use",
-    "features": "Features",
-    "getStarted": "Get Started",
-    "greeting": "Hello!",
-    "greetingHint": "Take a look below",
-    "greetingQuestion": "What would you like to learn today?",
-    "greetingTitle": "Hi, {{name}}",
-    "history": "History",
-    "learnMore": "Learn More",
-    "lesson": "Lessons",
-    "menuDictionary": "Dictionary",
-    "menuFlashcard": "Flashcard",
-    "menuHistory": "Test history",
-    "menuHome": "Home",
-    "quiz": "Quiz",
-    "registration": "Registration",
-    "support": "Support",
-    "title": "Welcome",
-    "version": "Version {{version}}",
-    "vip": "VIP",
-    "wrong-answers": "Wrong Answers"
-  },
-  "onboarding": {
-    "message": "Welcome to obytes app site"
-  },
-  "settings": {
+  "account": {
     "about": "About",
     "app_name": "App Name",
     "avatar": {
@@ -152,23 +67,134 @@
     "vietnamese": "Vietnamese",
     "website": "Website"
   },
-  "welcome": "Welcome to obytes app site",
+  "auth": {
+    "forgot": {
+      "emailLabel": "Email",
+      "emailPlaceholder": "Enter your account email",
+      "footer": "If the email exists, reset instructions will be sent to your inbox.",
+      "newPasswordLabel": "New Password",
+      "newPasswordPlaceholder": "Enter new password",
+      "oldPasswordLabel": "Old Password",
+      "oldPasswordPlaceholder": "Enter old password",
+      "submit": "Update password",
+      "subtitle": "Enter your old password and choose a new one.",
+      "title": "Change password"
+    },
+    "login": {
+      "emailLabel": "Email Address",
+      "emailPlaceholder": "Enter your email",
+      "footer": "You can change language in Settings after signing in.",
+      "forgotPassword": "Forgot password?",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "rememberMe": "Remember me",
+      "submit": "Log in",
+      "subtitle": "Sign in to continue managing your Q Broker operations.",
+      "title": "Log In!",
+      "welcome": "Welcome Back,"
+    },
+    "register": {
+      "emailLabel": "Email Address",
+      "emailPhone": "I'll use email or phone",
+      "emailPlaceholder": "Enter your email",
+      "facebook": "Continue with Facebook",
+      "footer": "By creating an account, you agree to continue with Q Broker.",
+      "hasAccount": "Already have account? ",
+      "hello": "Hello,",
+      "loginLink": "Login",
+      "nameLabel": "Full name",
+      "namePlaceholder": "Enter your full name",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Enter password",
+      "policy": "I accept the policy and terms",
+      "submit": "Sign up",
+      "subtitle": "It's easier to sign up now",
+      "title": "Sign Up!",
+      "usernameLabel": "User Name"
+    },
+    "welcome": {
+      "emailPhone": "I'll use email or phone",
+      "facebook": "Continue with Facebook",
+      "hasAccount": "Already have account? ",
+      "loginLink": "Login",
+      "subtitle": "It's easier to sign up now",
+      "title": "Sign Up"
+    }
+  },
+  "ethics": {
+    "groups": {
+      "agency": "Agency",
+      "broker": "Broker",
+      "foreword": "Foreword"
+    },
+    "next": "Next",
+    "page": "Page",
+    "paginating": "Calculating virtual pages...",
+    "prev": "Prev",
+    "title": "Code of Ethics",
+    "toc": {
+      "appendix": "Appendix",
+      "prohibitedCount": "{{count}} Prohibited Actions",
+      "prohibitedCount_other": "{{count}} Prohibited Actions",
+      "prohibitedSubtitle": "Strictly forbidden actions",
+      "rulesCount": "{{count}} rules",
+      "rulesCount_other": "{{count}} rules",
+      "title": "Table of Contents"
+    }
+  },
+  "home": {
+    "bookmark": "Bookmark",
+    "codeOfEthics": "Code of Ethics",
+    "description": "This is a simple home screen with multilingual support.",
+    "essay-test": "Essay",
+    "feature1": "Fast and responsive",
+    "feature2": "Beautiful design",
+    "feature3": "Easy to use",
+    "features": "Features",
+    "getStarted": "Get Started",
+    "greeting": "Hello!",
+    "greetingHint": "Take a look below",
+    "greetingQuestion": "What would you like to learn today?",
+    "greetingTitle": "Hi, {{name}}",
+    "history": "History",
+    "learnMore": "Learn More",
+    "less": "Less",
+    "lesson": "Lessons",
+    "menuDictionary": "Dictionary",
+    "menuFlashcard": "Flashcard",
+    "menuHistory": "Test history",
+    "menuHome": "Home",
+    "more": "More",
+    "quiz": "Quiz",
+    "registration": "Registration",
+    "support": "Support",
+    "title": "Welcome",
+    "utilities": "Utilities",
+    "verification": "Broker Verification",
+    "version": "Version {{version}}",
+    "vip": "VIP",
+    "wrong-answers": "Wrong Answers"
+  },
+  "onboarding": {
+    "message": "Welcome to obytes app site"
+  },
   "ranking": {
-    "you": "You",
-    "youAnonymous": "Anonymous User",
     "currentRank": "Current rank",
-    "totalPoints": "Total points",
     "pointsNeededPrefix": "",
     "pointsNeededSuffix": "to rank up",
-    "rulesLink": "View rules"
+    "rulesLink": "View rules",
+    "totalPoints": "Total points",
+    "you": "You",
+    "youAnonymous": "Anonymous User"
   },
   "streak": {
-    "title": "Learning Streak",
     "dayPrefix": "Day ",
-    "pointsAwarded": "+{{points}}",
-    "milestonesTitle": "Reward Milestones",
-    "milestoneLabel": "{{days}} days",
     "longestStreakPrefix": "Best streak: ",
-    "longestStreakSuffix": " consecutive days"
-  }
+    "longestStreakSuffix": " consecutive days",
+    "milestoneLabel": "{{days}} days",
+    "milestonesTitle": "Reward Milestones",
+    "pointsAwarded": "+{{points}}",
+    "title": "Learning Streak"
+  },
+  "welcome": "Welcome to obytes app site"
 }

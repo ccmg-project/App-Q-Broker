@@ -8,7 +8,7 @@ import 'tsx/cjs';
 // eslint-disable-next-line perfectionist/sort-imports
 import Env from './env';
 
-const EXPO_ACCOUNT_OWNER = 'qbroker';
+const EXPO_ACCOUNT_OWNER = 'broker-trust';
 const EAS_PROJECT_ID = 'c3e1075b-6fe7-4686-aa49-35b46a29044';
 
 const appIconBadgeConfig: AppIconBadgeConfig = {
@@ -30,13 +30,13 @@ const appIconBadgeConfig: AppIconBadgeConfig = {
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: Env.EXPO_PUBLIC_NAME,
-  description: `${Env.EXPO_PUBLIC_NAME} Mobile App`,
+  description: `Hệ Sinh Thái BĐS Toàn Diện Broker Trust`,
   owner: EXPO_ACCOUNT_OWNER,
   scheme: Env.EXPO_PUBLIC_SCHEME,
-  slug: 'qbroker',
+  slug: 'broker-trust',
   version: Env.EXPO_PUBLIC_VERSION.toString(),
   orientation: 'portrait',
-  icon: './assets/logo/qbroker.png',
+  icon: './assets/logo/broker-trust.jpg',
   userInterfaceStyle: 'automatic',
   newArchEnabled: true,
   updates: {
@@ -55,13 +55,13 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   },
   android: {
     adaptiveIcon: {
-      foregroundImage: './assets/logo/qbroker.png',
+      foregroundImage: './assets/logo/broker-trust.jpg',
       backgroundColor: '#2E3C4B',
     },
     package: Env.EXPO_PUBLIC_PACKAGE,
   },
   web: {
-    favicon: './assets/logo/qbroker.png',
+    favicon: './assets/logo/broker-trust.jpg',
     bundler: 'metro',
   },
   plugins: [
@@ -77,7 +77,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       'expo-splash-screen',
       {
         backgroundColor: '#2E3C4B',
-        image: './assets/logo/qbroker.png',
+        image: './assets/logo/broker-trust.jpg',
         imageWidth: 150,
       },
     ],

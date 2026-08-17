@@ -15,6 +15,29 @@ import { getItem, removeItem, setItem } from '@/lib/storage';
 import { toApiCategory } from '../types';
 
 export const SESSION_STORAGE_PREFIX = 'CURRENT_CUSTOM_EXAM_';
+const EXAM_COUNTER_KEY_PREFIX = 'EXAM_COUNTER_';
+
+function getExamCounterKey(category: ExamCategoryValue) {
+  return `${EXAM_COUNTER_KEY_PREFIX}${category}`;
+}
+
+export function getNextExamNumber(category: ExamCategoryValue): number {
+  const key = getExamCounterKey(category);
+  const current = getItem<number>(key) ?? 0;
+  return current + 1;
+}
+
+export function getCategoryLabel(category: ExamCategoryValue): string {
+  return category === 'CO_SO' ? 'Cơ sở' : 'Chuyên môn';
+}
+
+async function incrementExamCounter(category: ExamCategoryValue): Promise<number> {
+  const key = getExamCounterKey(category);
+  const current = getItem<number>(key) ?? 0;
+  const next = current + 1;
+  await setItem(key, next);
+  return next;
+}
 
 export type LocalCustomExam = {
   exam: Exam;
@@ -115,6 +138,13 @@ export function useCustomExamFlow(): UseCustomExamFlowResult {
       setState({ status: 'creating', error: null });
       const category = toApiCategory(tab);
 
+      // Auto-generate name if not provided
+      const examName = name?.trim() || (() => {
+        const number = getNextExamNumber(category);
+        const categoryLabel = category === 'CO_SO' ? 'Cơ sở' : 'Chuyên môn';
+        return `Đề tự luyện ${categoryLabel} #${number}`;
+      })();
+
       // Bước 1: dọn local cũ + BE (nếu có) để tránh 409 conflict.
       try {
         await removeItem(storageKey(category));
@@ -128,7 +158,7 @@ export function useCustomExamFlow(): UseCustomExamFlowResult {
 
       // Bước 2: gọi API tạo mới.
       try {
-        const exam = await createMutation.mutateAsync({ category, name });
+        const exam = await createMutation.mutateAsync({ category, name: examName });
         const now = Date.now();
         const local: LocalCustomExam = {
           exam,
@@ -142,6 +172,7 @@ export function useCustomExamFlow(): UseCustomExamFlowResult {
           createdLang: getLanguage() ?? undefined,
         };
         await persistSession(local);
+        await incrementExamCounter(category);
         setState({ status: 'idle', error: null });
         return local;
       }

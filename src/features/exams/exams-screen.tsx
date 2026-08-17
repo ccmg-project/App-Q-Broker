@@ -4,43 +4,46 @@ import * as React from 'react';
 import { ActivityIndicator, ScrollView } from 'react-native';
 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Button, FocusAwareStatusBar, Pressable, Text, View } from '@/components/ui';
+import { Pressable, Text, View } from '@/components/ui';
 
-import colors from '@/components/ui/colors';
+import { ConflictModal } from './components/conflict-modal';
 import { CreateExamCard } from './components/create-exam-card';
 import { ExamTabBar } from './components/exam-tab-bar';
 import { ResumeExamCard } from './components/resume-exam-card';
-import { useCustomExamFlow } from './hooks/use-custom-exam-flow';
-import { examTabLabel } from './types';
+import { useCustomExamFlow, getCategoryLabel, getNextExamNumber } from './hooks/use-custom-exam-flow';
+import { examTabLabel, toApiCategory } from './types';
 
-/**
- * ExamsScreen
- * Màn danh sách đề thi tự luyện - mirror UX/UI của mini-app `ExamPage`.
- *
- * Luồng:
- * 1. User mở tab "Cơ sở" / "Chuyên môn".
- * 2. Có local session → hiển thị ResumeExamCard.
- * 3. Không có → CreateExamCard với input tên (không bắt buộc).
- * 4. Khi bấm "Bắt đầu":
- *    - Nếu local của tab khác đang có → mở modal conflict.
- *    - Nếu OK → tạo đề mới → push sang màn Quiz.
- */
+// Helper to get default exam name for a tab
+function getDefaultExamName(tab: ExamTab): string {
+  const category = toApiCategory(tab);
+  const number = getNextExamNumber(category);
+  const categoryLabel = getCategoryLabel(category);
+  return `Đề tự luyện ${categoryLabel} #${number}`;
+}
+
 export function ExamsScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const [activeTab, setActiveTab] = React.useState<ExamTab>('co-so');
-  const [customExamName, setCustomExamName] = React.useState('');
+
+  // Default exam name computed from current tab
+  const defaultExamName = React.useMemo(
+    () => getDefaultExamName(activeTab),
+    [activeTab],
+  );
+
+  const [customExamName, setCustomExamName] = React.useState(defaultExamName);
   const [conflictModalVisible, setConflictModalVisible] = React.useState(false);
   const [conflictTarget, setConflictTarget] = React.useState<ExamTab | null>(null);
 
   const flow = useCustomExamFlow();
   const { state, localExam, ensureExamForTab, createExam, clearLocalExam, refreshFromStorage } = flow;
 
-  // Mỗi lần đổi tab → load lại local tương ứng.
+  // Mỗi lần đổi tab → load lại local tương ứng và reset tên.
   const handleTabChange = React.useCallback(
     (tab: ExamTab) => {
       setActiveTab(tab);
-      setCustomExamName('');
+      setCustomExamName(getDefaultExamName(tab));
       refreshFromStorage(tab);
     },
     [refreshFromStorage],
@@ -49,7 +52,6 @@ export function ExamsScreen() {
   const handleTriggerCreate = React.useCallback(async () => {
     const result = await ensureExamForTab(activeTab);
     if (!result) {
-      // Lỗi - state.error đã được set.
       return;
     }
     if (result.kind === 'conflict') {
@@ -57,7 +59,6 @@ export function ExamsScreen() {
       setConflictModalVisible(true);
       return;
     }
-    // resume hoặc created → đi tới Quiz.
     router.push({
       pathname: '/exams/quiz',
       params: {
@@ -71,7 +72,6 @@ export function ExamsScreen() {
     if (!conflictTarget)
       return;
     setConflictModalVisible(false);
-    // Tạo mới ở tab đang yêu cầu - hook đã dọn local cũ ở createExam.
     const created = await createExam(conflictTarget, customExamName || undefined);
     if (created) {
       router.push({
@@ -101,41 +101,31 @@ export function ExamsScreen() {
     : null;
 
   return (
-    <View className="flex-1" style={{ backgroundColor: colors.brand.background }}>
-      <FocusAwareStatusBar />
-
+    <View className="flex-1">
       {/* Header */}
       <View
-        className="flex-row items-center bg-white px-2 dark:bg-neutral-800"
-        style={{ paddingTop: insets.top + 4, paddingBottom: 12 }}
+        className="flex-row items-center px-4 bg-white"
+        style={{ paddingTop: insets.top + 8, paddingBottom: 12 }}
       >
-        <Pressable onPress={() => router.back()} className="p-2" hitSlop={8}>
-          <Text className="text-lg text-neutral-800 dark:text-white">←</Text>
+        <Pressable onPress={() => router.back()} className="p-2 -ml-2" hitSlop={8}>
+          <Text className="text-2xl text-[#202244]">←</Text>
         </Pressable>
-        <Text className="flex-1 text-center text-lg font-bold text-[#202244] dark:text-white">
-          Đề thi trắc nghiệm
+        <Text className="flex-1 text-center text-lg font-bold text-[#202244]">
+          Bộ đề tổng hợp
         </Text>
-        <View className="size-10" />
       </View>
 
+      {/* Tab Bar */}
       <ExamTabBar activeTab={activeTab} onTabChange={handleTabChange} />
 
       <ScrollView
-        className="flex-1 px-4 pt-4"
+        className="flex-1"
         contentContainerStyle={{ paddingBottom: 32 }}
         showsVerticalScrollIndicator={false}
       >
         {state.error && (
-          <View className="mb-3 rounded-2xl bg-red-50 px-4 py-3 dark:bg-red-950">
-            <Text className="text-sm text-red-600 dark:text-red-400">{state.error}</Text>
-            <View className="mt-2 self-end">
-              <Button
-                label="Thử lại"
-                variant="outline"
-                size="sm"
-                onPress={() => refreshFromStorage(activeTab)}
-              />
-            </View>
+          <View className="mx-4 mt-4 rounded-2xl bg-red-50 px-4 py-3">
+            <Text className="text-sm text-red-600">{state.error}</Text>
           </View>
         )}
 
@@ -158,21 +148,9 @@ export function ExamsScreen() {
                 onCreate={handleTriggerCreate}
                 value={customExamName}
                 onChange={setCustomExamName}
+                defaultName={defaultExamName}
               />
             )}
-
-        <View className="mt-6">
-          <Text className="mb-2 text-xs font-semibold tracking-widest text-neutral-400 uppercase">
-            Lưu ý
-          </Text>
-          <Text className="text-sm/6 text-neutral-600 dark:text-neutral-300">
-            • Mỗi đề gồm 40 câu hỏi ngẫu nhiên trong mục đã chọn.
-            {'\n'}
-            • Bạn có thể tạm dừng và quay lại làm tiếp bất cứ lúc nào.
-            {'\n'}
-            • Đạt từ 70% số câu đúng trở lên được tính là đỗ.
-          </Text>
-        </View>
       </ScrollView>
 
       {conflictModalVisible && (
@@ -189,64 +167,14 @@ export function ExamsScreen() {
           className="absolute inset-0 items-center justify-center bg-black/40"
           pointerEvents="auto"
         >
-          <View className="min-w-[200px] items-center rounded-3xl bg-white px-6 py-5 dark:bg-neutral-800">
+          <View className="min-w-50 items-center rounded-3xl bg-white px-6 py-5">
             <ActivityIndicator />
-            <Text className="mt-2 text-sm font-semibold text-[#202244] dark:text-white">
+            <Text className="mt-2 text-sm font-semibold text-[#202244]">
               {actionMessage}
             </Text>
           </View>
         </View>
       )}
-    </View>
-  );
-}
-
-/**
- * Modal xác nhận: đang có bài làm dở của tab khác.
- * - "Bỏ qua" → đóng modal, không làm gì.
- * - "Tạo mới" → xoá local cũ + tạo lại.
- */
-function ConflictModal({
-  targetTab,
-  onClose,
-  onConfirm,
-  loading,
-}: {
-  targetTab: ExamTab;
-  onClose: () => void;
-  onConfirm: () => void;
-  loading?: boolean;
-}) {
-  return (
-    <View
-      className="absolute inset-0 items-center justify-center bg-black/40 px-8"
-      pointerEvents="auto"
-    >
-      <View className="w-full max-w-sm rounded-3xl bg-white dark:bg-neutral-800">
-        <View className="px-6 pt-6 pb-4">
-          <Text className="mb-2 text-center text-lg font-bold text-[#202244] dark:text-white">
-            Đang có bài làm dở
-          </Text>
-          <Text className="text-center text-sm/6 text-neutral-600 dark:text-neutral-300">
-            {'Bạn đang có bài thi '}
-            {examTabLabel(targetTab === 'co-so' ? 'chuyen-mon' : 'co-so')}
-            {' làm dở.\nTạo đề mới sẽ xoá bài làm dở đó. Bạn có chắc muốn tiếp tục?'}
-          </Text>
-        </View>
-        <View className="h-px bg-neutral-200 dark:bg-neutral-700" />
-        <View className="flex-row items-center justify-end gap-6 px-6 py-4">
-          <Pressable onPress={onClose} hitSlop={8}>
-            <Text className="text-base font-semibold text-neutral-700 dark:text-neutral-200">
-              Bỏ qua
-            </Text>
-          </Pressable>
-          <Pressable onPress={onConfirm} hitSlop={8} disabled={loading}>
-            <Text className="text-base font-semibold text-danger-500">
-              {loading ? 'Đang tạo...' : 'Tạo mới'}
-            </Text>
-          </Pressable>
-        </View>
-      </View>
     </View>
   );
 }

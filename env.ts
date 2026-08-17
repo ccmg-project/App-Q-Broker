@@ -24,24 +24,24 @@ const EXPO_PUBLIC_APP_ENV = (process.env.EXPO_PUBLIC_APP_ENV
   ?? 'development') as z.infer<typeof envSchema>['EXPO_PUBLIC_APP_ENV'];
 
 const BUNDLE_IDS = {
-  development: 'com.qbroker.development',
-  preview: 'com.qbroker.preview',
-  production: 'com.qbroker',
+  development: 'com.broker-trust.development',
+  preview: 'com.broker-trust.preview',
+  production: 'com.broker-trust',
 } as const;
 
 const PACKAGES = {
-  development: 'com.qbroker.development',
-  preview: 'com.qbroker.preview',
-  production: 'com.qbroker',
+  development: 'com.broker-trust.development',
+  preview: 'com.broker-trust.preview',
+  production: 'com.broker-trust',
 } as const;
 
 const SCHEMES = {
-  development: 'qbroker',
-  preview: 'qbroker.preview',
-  production: 'qbroker',
+  development: 'broker-trust',
+  preview: 'broker-trust.preview',
+  production: 'broker-trust',
 } as const;
 
-const NAME = 'Q Broker';
+const NAME = 'Broker Trust';
 
 // Check if strict validation is required (before prebuild)
 const STRICT_ENV_VALIDATION = process.env.STRICT_ENV_VALIDATION === '1';
