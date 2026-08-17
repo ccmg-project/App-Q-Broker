@@ -1,90 +1,5 @@
 {
-  "auth": {
-    "forgot": {
-      "emailLabel": "Email",
-      "emailPlaceholder": "Nhập email tài khoản",
-      "footer": "Nếu email tồn tại, hướng dẫn khôi phục sẽ được gửi đến hộp thư của bạn.",
-      "newPasswordLabel": "Mật khẩu mới",
-      "newPasswordPlaceholder": "Nhập mật khẩu mới",
-      "oldPasswordLabel": "Mật khẩu cũ",
-      "oldPasswordPlaceholder": "Nhập mật khẩu cũ",
-      "submit": "Cập nhật mật khẩu",
-      "subtitle": "Nhập mật khẩu cũ và chọn mật khẩu mới.",
-      "title": "Đổi mật khẩu"
-    },
-    "login": {
-      "emailLabel": "Địa chỉ email",
-      "emailPlaceholder": "Nhập email của bạn",
-      "footer": "Bạn có thể đổi ngôn ngữ trong phần Cài đặt sau khi đăng nhập.",
-      "forgotPassword": "Quên mật khẩu?",
-      "passwordLabel": "Mật khẩu",
-      "passwordPlaceholder": "Nhập mật khẩu của bạn",
-      "rememberMe": "Ghi nhớ tôi",
-      "submit": "Đăng nhập",
-      "subtitle": "Đăng nhập để tiếp tục quản lý hoạt động Q Broker của bạn.",
-      "title": "Đăng nhập!",
-      "welcome": "Chào mừng trở lại,"
-    },
-    "register": {
-      "emailLabel": "Địa chỉ email",
-      "emailPhone": "Tôi sẽ dùng email hoặc số điện thoại",
-      "emailPlaceholder": "Nhập email của bạn",
-      "facebook": "Tiếp tục với Facebook",
-      "footer": "Bằng việc tạo tài khoản, bạn đồng ý tiếp tục với Q Broker.",
-      "hasAccount": "Đã có tài khoản? ",
-      "hello": "Xin chào,",
-      "loginLink": "Đăng nhập",
-      "nameLabel": "Họ và tên",
-      "namePlaceholder": "Nhập họ và tên",
-      "passwordLabel": "Mật khẩu",
-      "passwordPlaceholder": "Nhập mật khẩu",
-      "policy": "Tôi đồng ý với chính sách và điều khoản",
-      "submit": "Đăng ký",
-      "subtitle": "Đăng ký bây giờ dễ dàng hơn",
-      "title": "Đăng ký!",
-      "usernameLabel": "Tên người dùng"
-    },
-    "welcome": {
-      "emailPhone": "Tôi sẽ dùng email hoặc số điện thoại",
-      "facebook": "Tiếp tục với Facebook",
-      "hasAccount": "Đã có tài khoản? ",
-      "loginLink": "Đăng nhập",
-      "subtitle": "Đăng ký bây giờ dễ dàng hơn",
-      "title": "Đăng ký"
-    }
-  },
-  "home": {
-    "bookmark": "Đánh dấu",
-    "description": "Đây là một trang chủ đơn giản hỗ trợ đa ngôn ngữ.",
-    "essay-test": "Tự luận",
-    "feature1": "Nhanh chóng và đáp ứng",
-    "feature2": "Thiết kế đẹp",
-    "feature3": "Dễ sử dụng",
-    "features": "Tính năng",
-    "getStarted": "Bắt đầu ngay",
-    "greeting": "Xin chào!",
-    "greetingHint": "Hãy xem ở phía dưới",
-    "greetingQuestion": "Bạn muốn học gì hôm nay?",
-    "greetingTitle": "Chào, {{name}}",
-    "history": "Lịch sử",
-    "learnMore": "Tìm hiểu thêm",
-    "lesson": "Bài học",
-    "menuDictionary": "Từ điển",
-    "menuFlashcard": "Flashcard",
-    "menuHistory": "Lịch sử làm bài",
-    "menuHome": "Trang chủ",
-    "quiz": "Trắc nghiệm",
-    "registration": "Phiếu đăng ký",
-    "support": "Hỗ trợ",
-    "title": "Chào mừng",
-    "version": "Phiên bản {{version}}",
-    "vip": "Gói VIP",
-    "wrong-answers": "Câu sai"
-  },
-  "onboarding": {
-    "message": "Chào mừng bạn đến với ứng dụng obytes"
-  },
-  "settings": {
+  "account": {
     "about": "Về ứng dụng",
     "app_name": "Tên ứng dụng",
     "avatar": {
@@ -152,23 +67,134 @@
     "vietnamese": "Tiếng Việt",
     "website": "Trang web"
   },
-  "welcome": "chào mừng",
+  "auth": {
+    "forgot": {
+      "emailLabel": "Email",
+      "emailPlaceholder": "Nhập email tài khoản",
+      "footer": "Nếu email tồn tại, hướng dẫn khôi phục sẽ được gửi đến hộp thư của bạn.",
+      "newPasswordLabel": "Mật khẩu mới",
+      "newPasswordPlaceholder": "Nhập mật khẩu mới",
+      "oldPasswordLabel": "Mật khẩu cũ",
+      "oldPasswordPlaceholder": "Nhập mật khẩu cũ",
+      "submit": "Cập nhật mật khẩu",
+      "subtitle": "Nhập mật khẩu cũ và chọn mật khẩu mới.",
+      "title": "Đổi mật khẩu"
+    },
+    "login": {
+      "emailLabel": "Địa chỉ email",
+      "emailPlaceholder": "Nhập email của bạn",
+      "footer": "Bạn có thể đổi ngôn ngữ trong phần Cài đặt sau khi đăng nhập.",
+      "forgotPassword": "Quên mật khẩu?",
+      "passwordLabel": "Mật khẩu",
+      "passwordPlaceholder": "Nhập mật khẩu của bạn",
+      "rememberMe": "Ghi nhớ tôi",
+      "submit": "Đăng nhập",
+      "subtitle": "Đăng nhập để tiếp tục quản lý hoạt động Q Broker của bạn.",
+      "title": "Đăng nhập!",
+      "welcome": "Chào mừng trở lại,"
+    },
+    "register": {
+      "emailLabel": "Địa chỉ email",
+      "emailPhone": "Tôi sẽ dùng email hoặc số điện thoại",
+      "emailPlaceholder": "Nhập email của bạn",
+      "facebook": "Tiếp tục với Facebook",
+      "footer": "Bằng việc tạo tài khoản, bạn đồng ý tiếp tục với Q Broker.",
+      "hasAccount": "Đã có tài khoản? ",
+      "hello": "Xin chào,",
+      "loginLink": "Đăng nhập",
+      "nameLabel": "Họ và tên",
+      "namePlaceholder": "Nhập họ và tên",
+      "passwordLabel": "Mật khẩu",
+      "passwordPlaceholder": "Nhập mật khẩu",
+      "policy": "Tôi đồng ý với chính sách và điều khoản",
+      "submit": "Đăng ký",
+      "subtitle": "Đăng ký bây giờ dễ dàng hơn",
+      "title": "Đăng ký!",
+      "usernameLabel": "Tên người dùng"
+    },
+    "welcome": {
+      "emailPhone": "Tôi sẽ dùng email hoặc số điện thoại",
+      "facebook": "Tiếp tục với Facebook",
+      "hasAccount": "Đã có tài khoản? ",
+      "loginLink": "Đăng nhập",
+      "subtitle": "Đăng ký bây giờ dễ dàng hơn",
+      "title": "Đăng ký"
+    }
+  },
+  "ethics": {
+    "groups": {
+      "agency": "Sàn giao dịch",
+      "broker": "Môi giới",
+      "foreword": "Lời nói đầu"
+    },
+    "next": "Sau",
+    "page": "Trang",
+    "paginating": "Đang tính toán trang ảo...",
+    "prev": "Trước",
+    "title": "Quy tắc đạo đức",
+    "toc": {
+      "appendix": "Phụ lục",
+      "prohibitedCount": "{{count}} ĐIỀU KHÔNG ĐƯỢC LÀM",
+      "prohibitedCount_other": "{{count}} ĐIỀU KHÔNG ĐƯỢC LÀM",
+      "prohibitedSubtitle": "Các hành vi nghiêm cấm",
+      "rulesCount": "{{count}} quy tắc",
+      "rulesCount_other": "{{count}} quy tắc",
+      "title": "Mục lục"
+    }
+  },
+  "home": {
+    "bookmark": "Đánh dấu",
+    "codeOfEthics": "Quy tắc đạo đức",
+    "description": "Đây là một trang chủ đơn giản hỗ trợ đa ngôn ngữ.",
+    "essay-test": "Tự luận",
+    "feature1": "Nhanh chóng và đáp ứng",
+    "feature2": "Thiết kế đẹp",
+    "feature3": "Dễ sử dụng",
+    "features": "Tính năng",
+    "getStarted": "Bắt đầu ngay",
+    "greeting": "Xin chào!",
+    "greetingHint": "Hãy xem ở phía dưới",
+    "greetingQuestion": "Bạn muốn học gì hôm nay?",
+    "greetingTitle": "Chào, {{name}}",
+    "history": "Lịch sử",
+    "learnMore": "Tìm hiểu thêm",
+    "less": "Thu gọn",
+    "lesson": "Bài học",
+    "menuDictionary": "Từ điển",
+    "menuFlashcard": "Flashcard",
+    "menuHistory": "Lịch sử làm bài",
+    "menuHome": "Trang chủ",
+    "more": "Xem thêm",
+    "quiz": "Trắc nghiệm",
+    "registration": "Phiếu đăng ký",
+    "support": "Hỗ trợ",
+    "title": "Chào mừng",
+    "utilities": "Tiện ích",
+    "verification": "Xác thực môi giới",
+    "version": "Phiên bản {{version}}",
+    "vip": "Gói VIP",
+    "wrong-answers": "Câu sai"
+  },
+  "onboarding": {
+    "message": "Chào mừng bạn đến với ứng dụng obytes"
+  },
   "ranking": {
-    "you": "Bạn",
-    "youAnonymous": "Người dùng ẩn danh",
     "currentRank": "Thứ hạng hiện tại",
-    "totalPoints": "Điểm tích lũy",
     "pointsNeededPrefix": "",
     "pointsNeededSuffix": "để thăng hạng",
-    "rulesLink": "Xem quy tắc"
+    "rulesLink": "Xem quy tắc",
+    "totalPoints": "Điểm tích lũy",
+    "you": "Bạn",
+    "youAnonymous": "Người dùng ẩn danh"
   },
   "streak": {
-    "title": "Chuỗi học tập",
     "dayPrefix": "Ngày ",
-    "pointsAwarded": "+{{points}}",
-    "milestonesTitle": "Mốc thưởng",
-    "milestoneLabel": "{{days}} ngày",
     "longestStreakPrefix": "Kỷ lục: ",
-    "longestStreakSuffix": " ngày liên tiếp"
-  }
+    "longestStreakSuffix": " ngày liên tiếp",
+    "milestoneLabel": "{{days}} ngày",
+    "milestonesTitle": "Mốc thưởng",
+    "pointsAwarded": "+{{points}}",
+    "title": "Chuỗi học tập"
+  },
+  "welcome": "chào mừng"
 }

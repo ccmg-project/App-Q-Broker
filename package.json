@@ -1,5 +1,5 @@
 {
-  "name": "qbroker",
+  "name": "broker-trust",
   "version": "1.0.0",
   "private": true,
   "packageManager": "pnpm@10.12.3",
@@ -39,7 +39,7 @@
     "test:ci": "pnpm run test --coverage",
     "test:watch": "pnpm run test --watch",
     "install-maestro": "curl -Ls 'https://get.maestro.mobile.dev' | bash",
-    "e2e-test": "maestro test .maestro/ -e APP_ID=com.qbroker.development"
+    "e2e-test": "maestro test .maestro/ -e APP_ID=com.broker-trust.development"
   },
   "dependencies": {
     "@expo-google-fonts/inter": "^0.4.2",
@@ -79,6 +79,7 @@
     "react-native-keyboard-controller": "1.18.5",
     "react-native-mmkv": "~4.3.1",
     "react-native-nitro-modules": "^0.35.9",
+    "react-native-pager-view": "6.9.1",
     "react-native-reanimated": "~4.1.6",
     "react-native-remix-icon": "^4.7.0",
     "react-native-restart": "0.0.27",
@@ -145,7 +146,8 @@
     "install": {
       "exclude": [
         "eslint-config-expo",
-        "react-native-worklets"
+        "react-native-worklets",
+        "react-native-pager-view"
       ]
     }
   }
