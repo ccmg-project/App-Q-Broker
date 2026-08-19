@@ -24,21 +24,21 @@ const EXPO_PUBLIC_APP_ENV = (process.env.EXPO_PUBLIC_APP_ENV
   ?? 'development') as z.infer<typeof envSchema>['EXPO_PUBLIC_APP_ENV'];
 
 const BUNDLE_IDS = {
-  development: 'com.broker-trust.development',
-  preview: 'com.broker-trust.preview',
+  development: 'com.brokertrust.development',
+  preview: 'com.brokertrust.preview',
   production: 'com.broker-trust',
 } as const;
 
 const PACKAGES = {
-  development: 'com.broker-trust.development',
-  preview: 'com.broker-trust.preview',
-  production: 'com.broker-trust',
+  development: 'com.brokertrust.development',
+  preview: 'com.brokertrust.preview',
+  production: 'com.brokertrust',
 } as const;
 
 const SCHEMES = {
-  development: 'broker-trust',
-  preview: 'broker-trust.preview',
-  production: 'broker-trust',
+  development: 'brokertrust',
+  preview: 'brokertrust.preview',
+  production: 'brokertrust',
 } as const;
 
 const NAME = 'Broker Trust';

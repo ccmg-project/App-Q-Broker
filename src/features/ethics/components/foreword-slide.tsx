@@ -46,7 +46,7 @@ export const ForewordSlide: React.FC<ForewordSlideProps> = ({
               BỘ QUY TẮC ĐẠO ĐỨC VÀ ỨNG XỬ
             </Text>
             <Text className="mt-0.5 text-center text-[10px] font-extrabold tracking-wider text-gray-900 uppercase">
-              NGHỀ NHIỆP MÔI GIỚI BẤT ĐỘNG SẢN VIỆT NAM
+              NGHỀ NGHIỆP MÔI GIỚI BẤT ĐỘNG SẢN VIỆT NAM
             </Text>
             <Text className="mt-1 text-center text-xs font-black tracking-widest text-gray-900 uppercase">
               VPEC 2025

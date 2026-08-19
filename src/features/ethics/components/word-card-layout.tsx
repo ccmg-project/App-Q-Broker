@@ -4,6 +4,9 @@ import { View } from 'react-native';
 import { Image } from '@/components/ui/image';
 import { Text } from '@/components/ui/text';
 
+import varsLogo from '../../../../assets/var-gresa/Logo_VARS_KVMN.png';
+import vnreaLogo from '../../../../assets/var-gresa/Logo_VNREA_TH.png';
+
 type WordCardLayoutProps = {
   children: React.ReactNode;
   pageIndex: number;
@@ -37,13 +40,15 @@ export const WordCardLayout: React.FC<WordCardLayoutProps> = ({
       <View className="flex-1 flex-col px-5 pt-4 pb-3">
         <View className="mb-3 flex-row items-center justify-between border-b border-gray-300 pb-2">
           <Image
-            source={require('../../../../assets/ethics/logo-vnrea.png')}
-            className="h-8 w-auto shrink-0"
+            source={vnreaLogo}
+            className="h-8 shrink-0"
+            style={{ width: 90 }}
             contentFit="contain"
           />
           <Image
-            source={require('../../../../assets/ethics/logo-vars.png')}
-            className="h-9 w-auto shrink-0"
+            source={varsLogo}
+            className="h-9 shrink-0"
+            style={{ width: 90 }}
             contentFit="contain"
           />
         </View>

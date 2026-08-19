@@ -179,6 +179,8 @@
     "message": "Chào mừng bạn đến với ứng dụng obytes"
   },
   "ranking": {
+    "accuracy": "Độ chính xác",
+    "anonymous": "Ẩn danh",
     "currentRank": "Thứ hạng hiện tại",
     "pointsNeededPrefix": "",
     "pointsNeededSuffix": "để thăng hạng",

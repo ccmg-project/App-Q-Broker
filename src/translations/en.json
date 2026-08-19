@@ -179,6 +179,8 @@
     "message": "Welcome to obytes app site"
   },
   "ranking": {
+    "accuracy": "Accuracy",
+    "anonymous": "Anonymous",
     "currentRank": "Current rank",
     "pointsNeededPrefix": "",
     "pointsNeededSuffix": "to rank up",

@@ -1,8 +1,18 @@
+import type { IconName } from 'react-native-remix-icon';
 import type { LearningStreakOverview } from '../ranking-types';
+import { useEffect } from 'react';
+import Animated, {
+  Easing,
+  useAnimatedStyle,
+  useSharedValue,
+  withRepeat,
+  withTiming,
+} from 'react-native-reanimated';
+import Icon from 'react-native-remix-icon';
 import { ScrollView, Text, View } from '@/components/ui';
-import { Fire, Gift } from '@/components/ui/icons';
 import { translate } from '@/lib/i18n';
 
+// Localized reward table (Day 3 → 50, Day 7 → 150, Day 15 → 300, Day 30 → 700, others → 10)
 function getDayReward(day: number): number {
   if (day === 3)
     return 50;
@@ -27,6 +37,48 @@ function getMilestoneReward(milestone: number): number {
   return 0;
 }
 
+// Animated wrapper quanh <Icon> để tái tạo `animate-pulse` / `animate-bounce` của template.
+type AnimatedIconProps = {
+  name: IconName;
+  color: string;
+  size: number;
+  animation?: 'pulse' | 'bounce' | 'none';
+  style?: object;
+};
+
+function AnimatedIcon({ name, color, size, animation = 'none', style }: AnimatedIconProps) {
+  const progress = useSharedValue(0);
+
+  useEffect(() => {
+    if (animation === 'none') {
+      progress.value = 0;
+      return;
+    }
+    // Bounce: translateY 0 → -3 → 0 lặp lại. Pulse: opacity 1 → 0.6 → 1 lặp lại.
+    progress.value = withRepeat(
+      withTiming(1, { duration: 800, easing: Easing.inOut(Easing.quad) }),
+      -1,
+      true,
+    );
+  }, [animation, progress]);
+
+  const animatedStyle = useAnimatedStyle(() => {
+    if (animation === 'bounce') {
+      return { transform: [{ translateY: -progress.value * 3 }] };
+    }
+    if (animation === 'pulse') {
+      return { opacity: 1 - progress.value * 0.35 };
+    }
+    return {};
+  });
+
+  return (
+    <Animated.View style={animatedStyle}>
+      <Icon name={name} size={size} color={color} {...(style ?? {})} />
+    </Animated.View>
+  );
+}
+
 type StreakDayCardProps = {
   day: number;
   currentStreak: number;
@@ -40,34 +92,83 @@ function StreakDayCard({ day, currentStreak, isTodayDone }: StreakDayCardProps) 
   const rewardPoints = getDayReward(day);
 
   const cardClasses = [
-    'flex-1 items-center py-2 px-1 rounded-xl border min-w-12',
-    isCompleted ? 'bg-orange-100/20 border-amber-300/50' : '',
-    isCurrent ? 'bg-amber-100/20 border-dashed border-amber-300 scale-105' : '',
-    !isCompleted && !isCurrent ? 'bg-slate-100/30 border-slate-200/50' : '',
-  ].filter(Boolean).join(' ');
+    'flex-1 min-w-12 flex-shrink-0 items-center rounded-xl border py-2 px-1',
+    isCompleted ? 'border-orange-200/50 bg-orange-100/20' : '',
+    isCurrent ? 'border-amber-300 border-dashed bg-amber-100/20 scale-105' : '',
+    !isCompleted && !isCurrent ? 'border-slate-200/50 bg-slate-100/30' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   const dayTextClasses = [
-    'text-[9px] font-bold uppercase tracking-wide mb-1.5',
+    'mb-1.5 text-[9px] font-bold uppercase tracking-wide',
     isCompleted ? 'text-orange-500' : '',
-    isCurrent ? 'text-amber-600' : '',
+    isCurrent ? 'font-extrabold text-amber-600' : '',
     !isCompleted && !isCurrent ? 'text-slate-400' : '',
-  ].filter(Boolean).join(' ');
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   const circleClasses = [
-    'w-8 h-8 rounded-full items-center justify-center my-1',
+    'my-1 size-8 items-center justify-center rounded-full',
     isCompleted ? 'bg-orange-500' : '',
-    isCurrent ? 'bg-amber-100' : '',
+    isCurrent ? 'border border-amber-200 bg-amber-50' : '',
     !isCompleted && !isCurrent ? 'bg-slate-100' : '',
-  ].filter(Boolean).join(' ');
+  ]
+    .filter(Boolean)
+    .join(' ');
 
-  const iconColor = isCompleted ? '#FFFFFF' : isCurrent ? '#F59E0B' : isMilestone ? '#94A3B8' : '#CBD5E1';
+  // Icon selection mirrors template (RiFireFill / RiGift2Fill):
+  // - completed → fire-fill trắng với drop-shadow nhẹ
+  // - current + milestone → gift-2-fill vàng bouncing
+  // - current + !milestone → fire-fill vàng pulsing
+  // - future milestone → gift-2-fill xám
+  // - future ngày thường → fire-fill xám nhạt
+  const renderIcon = () => {
+    if (isCompleted) {
+      return (
+        <AnimatedIcon
+          name="fire-fill"
+          color="#FFFFFF"
+          size={16}
+          animation="none"
+          style={{
+            shadowColor: '#000',
+            shadowOffset: { width: 0, height: 1 },
+            shadowOpacity: 0.1,
+            shadowRadius: 2,
+          }}
+        />
+      );
+    }
+    if (isMilestone) {
+      return (
+        <AnimatedIcon
+          name="gift-2-fill"
+          color={isCurrent ? '#F59E0B' : '#94A3B8'}
+          size={16}
+          animation={isCurrent ? 'bounce' : 'none'}
+        />
+      );
+    }
+    return (
+      <AnimatedIcon
+        name="fire-fill"
+        color={isCurrent ? '#F59E0B' : '#CBD5E1'}
+        size={16}
+        animation={isCurrent ? 'pulse' : 'none'}
+      />
+    );
+  };
 
   const rewardTextClasses = [
-    'text-[9px] font-black mt-1',
+    'mt-1 text-[9px] font-black',
     isCompleted ? 'text-orange-600' : '',
     isCurrent ? 'text-amber-600' : '',
     !isCompleted && !isCurrent ? 'text-slate-500' : '',
-  ].filter(Boolean).join(' ');
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <View className={cardClasses}>
@@ -76,23 +177,10 @@ function StreakDayCard({ day, currentStreak, isTodayDone }: StreakDayCardProps) 
         {day}
       </Text>
 
-      <View className={circleClasses}>
-        {isCompleted
-          ? (
-              <Fire color={iconColor} width={16} height={16} />
-            )
-          : isMilestone
-            ? (
-                <Gift color={iconColor} width={16} height={16} />
-              )
-            : (
-                <Fire color={iconColor} width={16} height={16} />
-              )}
-      </View>
+      <View className={circleClasses}>{renderIcon()}</View>
 
       <Text className={rewardTextClasses}>
-        +
-        {rewardPoints}
+        {translate('streak.pointsAwarded', { points: rewardPoints })}
       </Text>
     </View>
   );
@@ -104,21 +192,35 @@ type MilestoneNodeProps = {
   nextMilestone: number | null;
 };
 
-function MilestoneNode({ milestone, currentStreak, nextMilestone }: MilestoneNodeProps) {
+function MilestoneNode({
+  milestone,
+  currentStreak,
+  nextMilestone,
+}: MilestoneNodeProps) {
   const isMilestoneReached = currentStreak >= milestone;
   const isNext = nextMilestone === milestone;
   const reward = getMilestoneReward(milestone);
 
   const circleClasses = [
-    'w-7 h-7 rounded-full items-center justify-center border',
-    isMilestoneReached ? 'bg-orange-500 border-orange-600' : '',
-    isNext ? 'bg-white border-orange-400 scale-110' : '',
-    !isMilestoneReached && !isNext ? 'bg-white border-slate-200' : '',
-  ].filter(Boolean).join(' ');
+    'size-7 items-center justify-center rounded-full border',
+    isMilestoneReached ? 'border-orange-600 bg-orange-500' : '',
+    isNext ? 'scale-110 border-orange-400 bg-white' : '',
+    !isMilestoneReached && !isNext ? 'border-slate-200 bg-white' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
 
-  const textColor = isMilestoneReached ? '#FFFFFF' : isNext ? '#EA580C' : '#94A3B8';
+  const textColor = isMilestoneReached
+    ? '#FFFFFF'
+    : isNext
+      ? '#EA580C'
+      : '#94A3B8';
 
-  const rewardColor = isMilestoneReached ? '#EA580C' : isNext ? '#F97316' : '#94A3B8';
+  const rewardColor = isMilestoneReached
+    ? '#EA580C'
+    : isNext
+      ? '#F97316'
+      : '#94A3B8';
 
   return (
     <View className="items-center">
@@ -128,9 +230,11 @@ function MilestoneNode({ milestone, currentStreak, nextMilestone }: MilestoneNod
         </Text>
       </View>
 
-      <Text className="mt-1.5 text-[9px] font-bold" style={{ color: rewardColor }}>
-        +
-        {reward}
+      <Text
+        className="mt-1.5 text-[9px] font-bold"
+        style={{ color: rewardColor }}
+      >
+        {translate('streak.pointsAwarded', { points: reward })}
       </Text>
       <Text className="mt-1 text-[8px] font-bold text-slate-400">
         {translate('streak.milestoneLabel', { days: milestone })}
@@ -147,7 +251,7 @@ type DailyStreakBoardProps = {
 export function DailyStreakBoard({ streak, loading }: DailyStreakBoardProps) {
   if (loading) {
     return (
-      <View className="mx-4 my-2 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
+      <View className="my-2 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
         <View className="mb-4 h-5 w-32 rounded-sm bg-slate-200" />
         <View className="flex-row justify-between gap-2">
           {[1, 2, 3, 4, 5, 6, 7].map(idx => (
@@ -171,6 +275,7 @@ export function DailyStreakBoard({ streak, loading }: DailyStreakBoardProps) {
   const startDay = cycleIndex * 7 + 1;
   const days = Array.from({ length: 7 }, (_, i) => startDay + i);
 
+  // Smooth progress percentage between milestones (3 → 7 → 15 → 30).
   const getProgressPercent = (): number => {
     if (currentStreak < 3)
       return 0;
@@ -195,7 +300,7 @@ export function DailyStreakBoard({ streak, loading }: DailyStreakBoardProps) {
     <View className="my-2 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
       <View className="mb-3.5 flex-row items-center">
         <View className="flex-row items-center gap-1.5">
-          <Fire color="#F97316" width={18} height={18} />
+          <Icon name="fire-fill" size={18} color="#F97316" />
           <Text className="text-sm font-bold text-slate-800">
             {translate('streak.title')}
           </Text>
@@ -227,7 +332,10 @@ export function DailyStreakBoard({ streak, loading }: DailyStreakBoardProps) {
           <View className="absolute top-3.5 right-5 left-5 h-0.75 rounded-sm bg-slate-100" />
           <View
             className="absolute top-3.5 left-5 h-0.75 rounded-sm"
-            style={{ width: `${progressPercent}%`, backgroundColor: '#FB923C' }}
+            style={{
+              width: `${progressPercent}%`,
+              backgroundColor: '#FB923C',
+            }}
           />
           {[3, 7, 15, 30].map(milestone => (
             <MilestoneNode

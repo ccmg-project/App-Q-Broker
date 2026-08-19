@@ -35,7 +35,7 @@ export function calculateDynamicPagination(
     chapterTitle: dataset.title,
   });
 
-  // 2. Mỗi chương = 1 page (scroll dọc trong slide)
+  // 2. M�i chương = 1 page (scroll dọc trong slide)
   dataset.chapters.forEach((chapter) => {
     pages.push({
       id: `${chapter.id}-full`,
@@ -43,7 +43,7 @@ export function calculateDynamicPagination(
       targetGroup: dataset.targetGroup,
       chapterTitle: chapter.title,
       chapterNumber: chapter.chapterNumber,
-      partNumber: 1,
+      partNumber: 0,
       rules: chapter.rules.map(r => ({
         id: r.id,
         code: r.code,
@@ -60,7 +60,7 @@ export function calculateDynamicPagination(
       id: `${dataset.targetGroup}-prohibited-full`,
       type: 'prohibited',
       targetGroup: dataset.targetGroup,
-      partNumber: 1,
+      partNumber: 0,
       prohibitedActions: dataset.prohibitedActions,
     });
   }
@@ -82,7 +82,7 @@ function buildForewordPages(dataset: EthicsDataset): VirtualPage[] {
         id: 'foreword-empty',
         type: 'foreword',
         targetGroup: 'foreword',
-        partNumber: 1,
+        partNumber: 0,
         forewordParagraphs: [],
         showForewordImage: false,
       },
@@ -97,19 +97,19 @@ function buildForewordPages(dataset: EthicsDataset): VirtualPage[] {
       id: `foreword-page-${pages.length + 1}`,
       type: 'foreword',
       targetGroup: 'foreword',
-      partNumber: pages.length + 1,
+      partNumber: pages.length,
       forewordParagraphs: chunk,
       showForewordImage: false,
       forewordImageMode: 'both',
     });
   }
 
-  // Trang cuối: chỉ chứa hình ảnh (gallery)
+  // Trang cuối: ch� chứa hình ảnh (gallery)
   pages.push({
     id: `foreword-gallery`,
     type: 'foreword',
     targetGroup: 'foreword',
-    partNumber: pages.length + 1,
+    partNumber: pages.length,
     forewordParagraphs: [],
     showForewordImage: true,
     forewordImageMode: 'both',

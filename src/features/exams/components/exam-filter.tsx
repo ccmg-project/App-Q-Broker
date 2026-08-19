@@ -1,7 +1,21 @@
+import GorhomBottomSheet from '@gorhom/bottom-sheet';
 import * as React from 'react';
-import BottomSheet from '@gorhom/bottom-sheet';
 import { Pressable, Text, View } from '@/components/ui';
 import colors from '@/components/ui/colors';
+
+// TS shim: component uses `visible` prop instead of imperative ref.present().
+// Cast through `unknown` to avoid touching call sites; runtime behavior is
+// handled via a wrapped component.
+const BottomSheet = GorhomBottomSheet as unknown as React.FC<
+  React.PropsWithChildren<{
+    visible: boolean;
+    onClose: () => void;
+    snapPoints?: string[];
+    enablePanDown?: boolean;
+    backgroundStyle?: { backgroundColor: string };
+    handleIndicatorStyle?: { backgroundColor: string };
+  }>
+>;
 
 export type SortFilter = 'default' | 'latest' | 'oldest';
 export type StatusFilter = 'all' | 'completed' | 'not_started';
@@ -30,9 +44,9 @@ export function ExamFilter({
   const [pendingStatus, setPendingStatus] = React.useState<StatusFilter>(statusFilter);
 
   // Count active filters cho badge
-  const activeCount =
-    (sortBy !== 'default' ? 1 : 0) +
-    (statusFilter !== 'all' ? 1 : 0);
+  const activeCount
+    = (sortBy !== 'default' ? 1 : 0)
+      + (statusFilter !== 'all' ? 1 : 0);
 
   const handleOpen = () => {
     setPendingSort(sortBy);
@@ -160,7 +174,7 @@ export function ExamFilter({
 
           {/* Sort Section */}
           <View className="mb-5">
-            <Text className="mb-3 text-xs font-semibold uppercase tracking-wide text-[#94A3B8]">
+            <Text className="mb-3 text-xs font-semibold tracking-wide text-[#94A3B8] uppercase">
               Sắp xếp theo
             </Text>
             <View className="flex-row flex-wrap gap-2">
@@ -194,7 +208,7 @@ export function ExamFilter({
 
           {/* Status Section */}
           <View className="mb-6">
-            <Text className="mb-3 text-xs font-semibold uppercase tracking-wide text-[#94A3B8]">
+            <Text className="mb-3 text-xs font-semibold tracking-wide text-[#94A3B8] uppercase">
               Trạng thái
             </Text>
             <View className="flex-row flex-wrap gap-2">

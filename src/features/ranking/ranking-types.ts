@@ -11,6 +11,8 @@ export type MyRankResponse = {
   percentage: number;
   privacy?: PrivacyInfo;
   nextRankPoint?: number;
+  /** Tỉ lệ trả lời đúng (0-100). Optional - API hiện chưa trả về. */
+  accuracyPercentage?: number;
 };
 
 export type LearningStreakOverview = {

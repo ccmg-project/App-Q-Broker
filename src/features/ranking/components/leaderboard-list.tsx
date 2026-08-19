@@ -1,14 +1,14 @@
 import type { LeaderboardItem } from '../ranking-types';
 import { Image, Pressable, Text, View } from '@/components/ui';
 import { Star } from '@/components/ui/icons';
+import userDefaultAvatar from '../../../../assets/user-default.png';
 import {
   getLocalizedTierNameWithLevel,
   getTierColor,
   TierBadge,
 } from './tier-badge';
 
-const DEFAULT_AVATAR_URL
-  = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80';
+const DEFAULT_AVATAR = userDefaultAvatar;
 
 type LeaderboardListProps = {
   item: LeaderboardItem;
@@ -39,11 +39,7 @@ export const LeaderboardList: React.FC<LeaderboardListProps> = ({
       {/* Avatar Column */}
       <View className="relative shrink-0">
         <Image
-          source={
-            item.isAnonymous
-              ? { uri: DEFAULT_AVATAR_URL }
-              : { uri: item.avatar || DEFAULT_AVATAR_URL }
-          }
+          source={item.isAnonymous || !item.avatar ? DEFAULT_AVATAR : { uri: item.avatar }}
           className="h-11 w-11 rounded-full border border-slate-100"
           alt="avatar"
         />
