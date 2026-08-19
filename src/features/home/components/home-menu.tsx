@@ -22,7 +22,7 @@ type HomeMenuProps = {
   visible: boolean;
   onClose: () => void;
   userName?: string;
-  avatar?: string;
+  avatar?: string | number;
 };
 
 export function HomeMenu({ visible, onClose, userName = 'Khách', avatar }: HomeMenuProps) {
@@ -61,7 +61,7 @@ export function HomeMenu({ visible, onClose, userName = 'Khách', avatar }: Home
         >
           <View className="items-center px-5">
             <Image
-              source={{ uri: avatar }}
+              source={typeof avatar === 'string' ? { uri: avatar } : avatar}
               className="size-28 rounded-full"
               contentFit="cover"
             />

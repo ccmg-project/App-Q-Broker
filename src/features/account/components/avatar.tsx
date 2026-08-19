@@ -1,10 +1,11 @@
 import * as React from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { ClipboardCheck } from '@/components/ui/icons/clipboard-check';
-import { UserCircle } from '@/components/ui/icons/user-circle';
-
 import { Image } from '@/components/ui/image';
 import { Text } from '@/components/ui/text';
+import userDefaultAvatar from '../../../../assets/user-default.png';
+
+const DEFAULT_AVATAR = userDefaultAvatar;
 
 type AvatarProps = {
   src?: string;
@@ -35,9 +36,7 @@ export const Avatar: React.FC<AvatarProps> = ({
               <Image source={{ uri: src }} style={styles.avatarImage} />
             )
           : (
-              <View style={styles.fallbackBg}>
-                <UserCircle width={70} height={70} color="#A0AEC0" />
-              </View>
+              <Image source={DEFAULT_AVATAR} style={styles.avatarImage} />
             )}
       </Container>
 
@@ -90,14 +89,6 @@ const styles = StyleSheet.create({
     height: '100%',
     borderRadius: 66,
     resizeMode: 'cover',
-  },
-  fallbackBg: {
-    width: '100%',
-    height: '100%',
-    borderRadius: 66,
-    backgroundColor: '#F4F7FA',
-    justifyContent: 'center',
-    alignItems: 'center',
   },
   userNameText: {
     fontSize: 22,

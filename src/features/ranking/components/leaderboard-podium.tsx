@@ -1,10 +1,10 @@
 import type { LeaderboardItem } from '../ranking-types';
 import { Image, Pressable, Text, View } from '@/components/ui';
 import { CrownBronze, CrownGold, CrownSliver } from '@/components/ui/icons';
+import userDefaultAvatar from '../../../../assets/user-default.png';
 import { TierBadge } from './tier-badge';
 
-const DEFAULT_AVATAR_URL
-  = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80';
+const DEFAULT_AVATAR = userDefaultAvatar;
 
 type LeaderboardPodiumProps = {
   top3: LeaderboardItem[];
@@ -96,11 +96,7 @@ const PodiumItem: React.FC<{
               }}
             >
               <Image
-                source={{
-                  uri: item.isAnonymous
-                    ? DEFAULT_AVATAR_URL
-                    : item.avatar || DEFAULT_AVATAR_URL,
-                }}
+                source={item.isAnonymous || !item.avatar ? DEFAULT_AVATAR : { uri: item.avatar }}
                 className="z-20 rounded-full"
                 style={{
                   width: config.avatarSize,

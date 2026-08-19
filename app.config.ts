@@ -56,7 +56,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   android: {
     adaptiveIcon: {
       foregroundImage: './assets/logo/broker-trust.jpg',
-      backgroundColor: '#2E3C4B',
     },
     package: Env.EXPO_PUBLIC_PACKAGE,
   },
@@ -76,7 +75,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     [
       'expo-splash-screen',
       {
-        backgroundColor: '#2E3C4B',
         image: './assets/logo/broker-trust.jpg',
         imageWidth: 150,
       },

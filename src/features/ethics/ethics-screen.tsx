@@ -14,7 +14,6 @@ import {
   Text,
 } from '@/components/ui';
 
-import { translate } from '@/lib/i18n';
 import {
   ChapterSlide,
   CoverSlide,
@@ -24,6 +23,7 @@ import {
   ForewordSlide,
   ProhibitedSlide,
 } from '@/features/ethics/components';
+import { translate } from '@/lib/i18n';
 import {
   AGENCY_ETHICS_DATA,
   BROKER_ETHICS_DATA,
@@ -191,13 +191,22 @@ export function EthicsScreen() {
           onPageSelected={handlePageSelected}
           offscreenPageLimit={2}
         >
-          {combinedPages.map((page) => {
+          {combinedPages.map((page, globalIdx) => {
+            // Vị trí trang cục bộ trong targetGroup của page (để hiển thị "Trang X/Y" đúng)
+            const localPageOffset
+              = page.targetGroup === 'foreword'
+                ? 0
+                : page.targetGroup === 'broker'
+                  ? offsets.broker
+                  : offsets.agency;
+            const localPageIdx = globalIdx - localPageOffset;
+
             if (page.type === 'cover') {
               return (
                 <View key={page.id} className="p-1">
                   <CoverSlide
                     dataset={dataset}
-                    pageIndex={page.partNumber ?? 0}
+                    pageIndex={localPageIdx}
                     totalPages={localVirtualPagesForTOC.length}
                   />
                 </View>
@@ -210,7 +219,7 @@ export function EthicsScreen() {
                     paragraphs={page.forewordParagraphs}
                     showImage={page.showForewordImage}
                     imageMode={page.forewordImageMode}
-                    pageIndex={page.partNumber ?? 0}
+                    pageIndex={localPageIdx}
                     totalPages={localVirtualPagesForTOC.length}
                   />
                 </View>
@@ -221,7 +230,7 @@ export function EthicsScreen() {
                 <View key={page.id} className="p-1">
                   <ChapterSlide
                     chapter={page}
-                    pageIndex={page.partNumber ?? 0}
+                    pageIndex={localPageIdx}
                     totalPages={localVirtualPagesForTOC.length}
                   />
                 </View>
@@ -233,7 +242,7 @@ export function EthicsScreen() {
                   <ProhibitedSlide
                     dataset={dataset}
                     page={page}
-                    pageIndex={page.partNumber ?? 0}
+                    pageIndex={localPageIdx}
                     totalPages={localVirtualPagesForTOC.length}
                   />
                 </View>

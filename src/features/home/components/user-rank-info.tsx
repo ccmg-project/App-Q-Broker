@@ -9,8 +9,7 @@ import {
 import { TierBadge } from '@/features/ranking/components';
 import { translate } from '@/lib/i18n';
 
-const DEFAULT_AVATAR_URL
-  = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80';
+const DEFAULT_AVATAR_URL = require('../../../../assets/user-default.png');
 
 const TierNameBadge: React.FC<{ tier: string }> = ({ tier }) => {
   const colors = getTierColor(tier);
@@ -26,6 +25,15 @@ const TierNameBadge: React.FC<{ tier: string }> = ({ tier }) => {
   );
 };
 
+// Resolve display name khi user ở chế độ ẩn danh: ưu tiên effectiveDisplayName,
+// fallback sang key i18n `ranking.anonymous` nếu rỗng / là placeholder "Ẩn danh".
+function resolveAnonymousName(privacy: MyRankResponse['privacy']): string {
+  const display = privacy?.effectiveDisplayName;
+  if (display && display !== 'Ẩn danh' && display !== 'Anonymous')
+    return display;
+  return translate('ranking.anonymous');
+}
+
 type UserRankInfoProps = {
   myRank: MyRankResponse;
   variant?: 'light' | 'dark';
@@ -33,8 +41,9 @@ type UserRankInfoProps = {
   showArrow?: boolean;
   showRank?: boolean;
   showRulesLink?: boolean;
+  showAccuracy?: boolean;
   onRulesClick?: () => void;
-  avatarUrl?: string;
+  avatarUrl?: string | number;
 };
 
 export function UserRankInfo({
@@ -44,6 +53,7 @@ export function UserRankInfo({
   showArrow = false,
   showRank = true,
   showRulesLink = true,
+  showAccuracy = true,
   onRulesClick,
   avatarUrl = DEFAULT_AVATAR_URL,
 }: UserRankInfoProps) {
@@ -60,12 +70,18 @@ export function UserRankInfo({
     }
   };
 
+  const pointsNeededPrefix = translate('ranking.pointsNeededPrefix');
+  const showAccuracyLine
+    = showAccuracy
+      && myRank.accuracyPercentage !== undefined
+      && myRank.accuracyPercentage > 0;
+
   return (
     <View className="flex-col gap-3">
       <View className="flex-row items-center gap-3">
         <View className="relative">
           <Image
-            source={{ uri: displayAvatar }}
+            source={typeof displayAvatar === 'string' ? { uri: displayAvatar } : displayAvatar}
             className="h-12 w-12 rounded-full border border-slate-100"
             alt="avatar"
           />
@@ -78,7 +94,7 @@ export function UserRankInfo({
               className={isDark ? 'text-sm font-bold text-white' : 'text-sm font-bold text-slate-900'}
             >
               {isAnonymous
-                ? myRank.privacy?.effectiveDisplayName ?? translate('ranking.youAnonymous')
+                ? resolveAnonymousName(myRank.privacy)
                 : translate('ranking.you')}
             </Text>
             <TierNameBadge tier={myRank.tier} />
@@ -92,6 +108,19 @@ export function UserRankInfo({
               <Text className={isDark ? 'text-xs font-bold text-amber-400' : 'text-xs font-bold text-slate-800'}>
                 #
                 {myRank.rank}
+              </Text>
+            </View>
+          )}
+          {showAccuracyLine && (
+            <View className="mt-0.5 flex-row items-center">
+              <Text className={isDark ? 'text-xs text-slate-400' : 'text-xs text-slate-500'}>
+                {translate('ranking.accuracy')}
+                :
+                {' '}
+              </Text>
+              <Text className={isDark ? 'text-xs font-bold text-emerald-400' : 'text-xs font-bold text-emerald-600'}>
+                {myRank.accuracyPercentage}
+                %
               </Text>
             </View>
           )}
@@ -134,7 +163,7 @@ export function UserRankInfo({
                 Point
               </Text>
               <Text className="text-xs text-slate-500">
-                {' '}
+                {pointsNeededPrefix ? `${pointsNeededPrefix} ` : ' '}
                 {translate('ranking.pointsNeededSuffix')}
               </Text>
             </View>
@@ -159,7 +188,6 @@ export function UserRankInfo({
           </View>
           <View className="mt-1 flex-row items-center justify-between">
             <View className="flex-row items-center gap-1">
-              {/* <TierBadge tierName={myRank.tier} size={14} variant="small" /> */}
               <Text className="text-[9px] font-medium text-slate-400">{getLocalizedTierNameWithLevel(myRank.tier)}</Text>
             </View>
             <Text className="text-[9px] font-semibold text-slate-500">

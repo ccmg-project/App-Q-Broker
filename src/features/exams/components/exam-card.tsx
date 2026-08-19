@@ -12,6 +12,7 @@ type ExamCardProps = {
   isCompleted: boolean;
   index: number;
   onPress: () => void;
+  onMouseEnter?: () => void;
 };
 
 /**
@@ -19,7 +20,7 @@ type ExamCardProps = {
  * Hiển thị thông tin một bài thi trong danh sách
  */
 export function ExamCard({
-  examId,
+  examId: _examId,
   examName,
   questionCount,
   durationMinutes,
@@ -27,9 +28,10 @@ export function ExamCard({
   isCompleted,
   index,
   onPress,
+  onMouseEnter: _onMouseEnter,
 }: ExamCardProps) {
-  const categoryColors =
-    category === 'CO_SO'
+  const categoryColors
+    = category === 'CO_SO'
       ? colors.brand.categories.co_so
       : colors.brand.categories.professional;
 
@@ -81,13 +83,18 @@ export function ExamCard({
           className="text-xs"
           style={{ color: colors.text.secondary }}
         >
-          {questionCount} câu • {durationMinutes} phút
+          {questionCount}
+          {' '}
+          câu •
+          {durationMinutes}
+          {' '}
+          phút
         </Text>
       </View>
 
       {/* Category Badge - Absolute Positioned Top Right */}
       <View
-        className="absolute rounded-bl-xl rounded-tr-xl px-3 py-1"
+        className="absolute rounded-tr-xl rounded-bl-xl px-3 py-1"
         style={{
           top: 0,
           right: 0,
@@ -98,7 +105,7 @@ export function ExamCard({
         }}
       >
         <Text
-          className="text-[10px] font-bold uppercase tracking-wider"
+          className="text-[10px] font-bold tracking-wider uppercase"
           style={{ color: categoryColors.text }}
         >
           {category === 'CO_SO' ? 'Cơ sở' : 'Chuyên môn'}
@@ -107,7 +114,7 @@ export function ExamCard({
 
       {/* Status Badge */}
       <View
-        className="ml-2 flex-shrink-0 rounded-full px-3 py-1"
+        className="ml-2 shrink-0 rounded-full px-3 py-1"
         style={{
           backgroundColor: statusColors.bg,
         }}

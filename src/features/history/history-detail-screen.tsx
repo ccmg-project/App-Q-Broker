@@ -1,28 +1,38 @@
+/**
+ * HistoryDetailScreen - xem lại chi tiết một lần thi.
+ *
+ * UI/UI mới (2026-08-19):
+ * - Câu hỏi + đáp án dùng `HistoryQuestionSlide` riêng cho màn History (read-only).
+ * - Đáp án đúng hiển thị viền nét đứt xanh, đáp án sai viền đặc đỏ.
+ * - Toggle "Giải thích" mở rộng khối GIẢI THÍCH CHI TIẾT bên dưới câu hỏi.
+ * - Vẫn dùng `QuestionReviewSheet` + `NavigateActions` của exams để điều hướng.
+ */
+
 import type { ExamHistoryDetailData } from '@/lib/exams';
 
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as React from 'react';
-import { ActivityIndicator } from 'react-native';
-
+import {
+  ActivityIndicator,
+  Pressable,
+  Text,
+  View,
+} from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { FocusAwareStatusBar, Pressable, ScrollView, Text, View } from '@/components/ui';
+
+import { FocusAwareStatusBar } from '@/components/ui';
 import colors from '@/components/ui/colors';
 import { Chevron } from '@/components/ui/icons';
+import { NavigateActions } from '@/features/exams/components/navigate-actions';
+
+import { QuestionReviewSheet } from '@/features/exams/components/question-review-sheet';
 import { useExamHistoryDetail } from '@/lib/exams';
+import { HistoryQuestionSlide } from './components/history-question-slide';
+import { toHistoryDetail } from './types';
 
-import { HistoryQuestionCard } from './components/history-question-card';
-import { toHistoryDetail, UI_PASS_THRESHOLD } from './types';
-
-/**
- * HistoryDetailScreen - xem lại chi tiết một lần thi.
- *
- * - Nhận `id` từ URL → gọi BE `/v1/exams/history/:id`.
- * - Hiển thị header với tỉ lệ đúng/sai + danh sách câu hỏi với đáp án user chọn và đáp án đúng.
- */
 export function HistoryDetailScreen() {
   const params = useLocalSearchParams<{ id?: string }>();
   const router = useRouter();
-  const insets = useSafeAreaInsets();
 
   const historyId = params.id ?? '';
   const { data, isLoading, isError } = useExamHistoryDetail(historyId, {
@@ -67,30 +77,90 @@ export function HistoryDetailScreen() {
   return (
     <View className="flex-1" style={{ backgroundColor: colors.brand.background }}>
       <FocusAwareStatusBar />
-      <BodyContent data={data} insetsBottom={insets.bottom} onBack={() => router.back()} />
+      <BodyContent data={data} onBack={() => router.back()} />
     </View>
   );
 }
 
 function BodyContent({
   data,
-  insetsBottom,
   onBack,
 }: {
   data: ExamHistoryDetailData;
-  insetsBottom: number;
   onBack: () => void;
 }) {
+  const insets = useSafeAreaInsets();
+
   const view = React.useMemo(
     () => toHistoryDetail(data, 'Đề thi trắc nghiệm'),
     [data],
   );
-  const passed = view.scorePercent >= UI_PASS_THRESHOLD;
-  const passColor = passed ? '#16A34A' : '#DC2626';
-  const insets = useSafeAreaInsets();
+
+  const answersMap = React.useMemo(() => {
+    const map: Record<string, string> = {};
+    view.questions.forEach((q) => {
+      if (q.chosenOption) {
+        map[q.questionId] = q.chosenOption;
+      }
+    });
+    return map;
+  }, [view.questions]);
+
+  const [currentIndex, setCurrentIndex] = React.useState(0);
+  const [showReview, setShowReview] = React.useState(false);
+
+  // HistoryQuestionSlide cần full ExamHistoryDetailQuestion (có audioPresignedUrl/displayOrder),
+  // truy cập trực tiếp từ `data.details` thay vì qua adapter `HistoryQuestion`.
+  const currentQuestion = data.details[currentIndex];
+
+  const total = view.questions.length || data.details.length;
+
+  function handlePrev() {
+    if (currentIndex > 0) {
+      setCurrentIndex(prev => prev - 1);
+    }
+  }
+
+  function handleNext() {
+    if (currentIndex < total - 1) {
+      setCurrentIndex(prev => prev + 1);
+    }
+  }
+
+  function handleSelectFromSheet(index: number) {
+    setCurrentIndex(index);
+    setShowReview(false);
+  }
+
+  // QuestionReviewSheet cần list ExamQuestion (A/B/C/D map); build lightweight version từ history data.
+  const reviewQuestions = React.useMemo(
+    () =>
+      view.questions.map((q) => {
+        const sortedOptions = [...q.options].sort((a, b) =>
+          a.key.localeCompare(b.key),
+        );
+        const answers = { A: '', B: '', C: '', D: '' };
+        sortedOptions.forEach((opt, idx) => {
+          const key = String.fromCharCode(65 + idx) as keyof typeof answers;
+          if (key in answers) {
+            answers[key] = opt.text;
+          }
+        });
+        return {
+          id: q.questionId,
+          content: q.content,
+          answers,
+          correctIndex: q.options.find(o => o.isCorrect)?.key ?? 'A',
+          explanation: q.explanation,
+          displayOrder: q.options.map(o => o.key),
+        };
+      }),
+    [view.questions],
+  );
 
   return (
     <>
+      {/* Header */}
       <View
         className="flex-row items-center border-b border-neutral-200 bg-white px-2 dark:border-neutral-700 dark:bg-neutral-800"
         style={{ paddingTop: insets.top + 4, paddingBottom: 12 }}
@@ -110,52 +180,41 @@ function BodyContent({
         <View className="size-10" />
       </View>
 
-      <ScrollView
-        contentContainerStyle={{ paddingBottom: insetsBottom + 32 }}
-        showsVerticalScrollIndicator={false}
-      >
-        {/* Summary banner */}
-        <View className="mx-4 mt-4 rounded-2xl bg-white p-4 dark:bg-neutral-800">
-          <Text className="text-xs font-semibold tracking-widest text-neutral-400 uppercase">
-            {view.examName}
-          </Text>
-          <View className="mt-2 flex-row items-end justify-between">
-            <View>
-              <Text className="text-3xl font-bold" style={{ color: passColor }}>
-                {view.scorePercent}
-                %
-              </Text>
-              <Text className="mt-1 text-xs text-neutral-500">
-                {view.correctCount}
-                /
-                {view.totalQuestions}
-                {' '}
-                câu đúng
-              </Text>
-            </View>
-            <View
-              className="rounded-full px-3 py-1"
-              style={{
-                backgroundColor: passed ? '#DCFCE7' : '#FEE2E2',
-              }}
-            >
-              <Text
-                className="text-xs font-bold"
-                style={{ color: passColor }}
-              >
-                {passed ? 'ĐẠT' : 'CHƯA ĐẠT'}
-              </Text>
-            </View>
-          </View>
-        </View>
+      {/* Question + explanation */}
+      {/* key thay đổi để re-mount khi chuyển câu (reset toggle state + audio) */}
+      {currentQuestion && (
+        <HistoryQuestionSlide
+          key={currentQuestion.questionId}
+          question={currentQuestion}
+          index={currentIndex}
+        />
+      )}
 
-        {/* Questions list */}
-        <View className="mx-4 mt-4">
-          {view.questions.map((q, idx) => (
-            <HistoryQuestionCard key={q.questionId} question={q} index={idx} />
-          ))}
-        </View>
-      </ScrollView>
+      {/* Bottom Navigation */}
+      <View
+        className="absolute inset-x-0 bottom-0"
+        style={{ paddingBottom: insets.bottom + 4 }}
+      >
+        <NavigateActions
+          onPrev={handlePrev}
+          onNext={handleNext}
+          onReview={() => setShowReview(true)}
+          isFirst={currentIndex === 0}
+          isLast={currentIndex === total - 1}
+        />
+      </View>
+
+      {/* Question Review Sheet */}
+      <QuestionReviewSheet
+        visible={showReview}
+        onClose={() => setShowReview(false)}
+        questions={reviewQuestions}
+        answers={answersMap}
+        viewedIds={{}}
+        currentIndex={currentIndex}
+        onSelectQuestion={handleSelectFromSheet}
+        isFinished={true}
+      />
     </>
   );
 }

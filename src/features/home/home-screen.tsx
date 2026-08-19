@@ -1,4 +1,4 @@
-import type { LearningStreakOverview, MyRankResponse } from './ranking-types';
+import type { MyRankResponse } from './ranking-types';
 import { useFocusEffect } from 'expo-router';
 
 import { useCallback, useState } from 'react';
@@ -12,24 +12,21 @@ import { authLog, useMe } from '@/lib/auth';
 import { authStore } from '@/lib/auth/store';
 import { BannerPosition } from '@/lib/banners';
 import { translate } from '@/lib/i18n';
-import { useMyRankingProfile } from '@/lib/ranking';
+import { useMyLearningStreak, useMyRankingProfile } from '@/lib/ranking';
+import userDefaultAvatar from '../../../assets/user-default.png';
 import { ExploreCourses } from './components/explore-courses';
 import { HomeHeader } from './components/home-header';
 import { HomeMenu } from './components/home-menu';
 import { NavigationGrid } from './components/navigation-grid';
 
-const mockStreak: LearningStreakOverview = {
-  currentStreakDays: 5,
-  todayCompleted: false,
-  longestStreakDays: 12,
-  nextMilestone: 7,
-};
+const DEFAULT_AVATAR = userDefaultAvatar;
 
 export function HomeScreen() {
   const [showMenu, setShowMenu] = useState(false);
   const user = authStore.use.user();
   const { refresh: refreshMe } = useMe();
-  const { data: rankingProfile } = useMyRankingProfile();
+  const { data: rankingProfile, isLoading: isRankingLoading } = useMyRankingProfile();
+  const { data: streak, isLoading: isStreakLoading } = useMyLearningStreak();
 
   // Chỉ refresh khi tab Home được focus, không refresh mỗi lần re-render.
   useFocusEffect(
@@ -53,9 +50,7 @@ export function HomeScreen() {
     : undefined;
 
   const userName = user?.name ?? translate('account.guest');
-  const avatar
-    = user?.avatar
-      ?? 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80';
+  const avatar = user?.avatar ?? DEFAULT_AVATAR;
 
   return (
     <View className="flex-1">
@@ -75,29 +70,41 @@ export function HomeScreen() {
 
           {/* UserRankInfo Component */}
           <View className="mx-0 my-2 rounded-lg border border-slate-50 bg-white p-4 shadow-sm">
-            {myRank
+            {isRankingLoading
               ? (
-                  <UserRankInfo
-                    myRank={myRank}
-                    variant="light"
-                    showProgress={true}
-                    showArrow={true}
-                    showRank={true}
-                    showRulesLink={true}
-                    avatarUrl={avatar}
-                  />
-                )
-              : (
-                  <View className="h-20 items-center justify-center">
-                    <Text className="text-sm text-slate-400">
-                      Chưa có dữ liệu xếp hạng
-                    </Text>
+                  <View className="flex-row items-center gap-3">
+                    <View className="size-12 rounded-full bg-slate-100" />
+                    <View className="flex-1 gap-2">
+                      <View className="h-4 w-32 rounded-sm bg-slate-100" />
+                      <View className="h-3 w-20 rounded-sm bg-slate-100" />
+                    </View>
+                    <View className="h-6 w-16 rounded-sm bg-slate-100" />
                   </View>
-                )}
+                )
+              : myRank
+                ? (
+                    <UserRankInfo
+                      myRank={myRank}
+                      variant="light"
+                      showProgress={true}
+                      showArrow={true}
+                      showRank={true}
+                      showRulesLink={true}
+                      showAccuracy={true}
+                      avatarUrl={avatar}
+                    />
+                  )
+                : (
+                    <View className="h-20 items-center justify-center">
+                      <Text className="text-sm text-slate-400">
+                        Chưa có dữ liệu xếp hạng
+                      </Text>
+                    </View>
+                  )}
           </View>
 
           {/* DailyStreakBoard Component */}
-          <DailyStreakBoard streak={mockStreak} loading={false} />
+          <DailyStreakBoard streak={streak ?? null} loading={isStreakLoading} />
 
           <ExploreCourses />
 

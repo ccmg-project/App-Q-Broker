@@ -9,7 +9,8 @@ import {
   View,
 } from '@/components/ui';
 import { translate } from '@/lib/i18n';
-import logo from '../../../assets/logo/qbroker.png';
+// @ts-expect-error - asset path may not resolve under TS; runtime works via metro
+import logo from '../../../assets/logo/broker-trust.jpg';
 import facebookIcon from '../../../assets/social/facebook.svg';
 import googleIcon from '../../../assets/social/google.svg';
 import linkedinIcon from '../../../assets/social/linkedin.svg';

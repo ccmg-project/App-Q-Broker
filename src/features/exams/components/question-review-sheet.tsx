@@ -17,6 +17,11 @@ type QuestionReviewSheetProps = {
   viewedIds: Record<string, boolean>;
   currentIndex: number;
   onSelectQuestion: (index: number) => void;
+  /**
+   * Chỉ hiển thị đáp án đúng/sai khi đã submit (isFinished=true).
+   * Khi isFinished=false: chỉ hiển thị trạng thái theo dõi (đã trả lời/chưa trả lời).
+   */
+  isFinished?: boolean;
 };
 
 function getStatus(
@@ -44,6 +49,7 @@ export function QuestionReviewSheet({
   viewedIds,
   currentIndex,
   onSelectQuestion,
+  isFinished = false,
 }: QuestionReviewSheetProps) {
   return (
     <Modal
@@ -73,7 +79,7 @@ export function QuestionReviewSheet({
 
           <View className="flex-row flex-wrap items-center gap-2 px-5 pb-3">
             <LegendDot label="Chưa xem" border />
-            <LegendDot label="Đã trả lời" color={colors.success[500]} />
+            <LegendDot label="Đã trả lời" color={colors.success.primary} />
             <LegendDot label="Đã xem - chưa trả lời" color="#F87171" />
           </View>
 
@@ -90,6 +96,16 @@ export function QuestionReviewSheet({
               }[status];
               const isCurrent = index === currentIndex;
 
+              // Lấy displayOrder từ question, fallback về ['A', 'B', 'C', 'D']
+              const displayOrder = q.displayOrder && q.displayOrder.length > 0
+                ? q.displayOrder
+                : ['A', 'B', 'C', 'D'];
+              const labels = ['A', 'B', 'C', 'D'];
+
+              // Lấy đáp án user đã chọn (là key thực tế như 'A', 'B', hoặc có thể là key ngẫu nhiên)
+              const selectedAnswer = answers[q.id];
+              const correctIndex = q.correctIndex;
+
               return (
                 <Pressable
                   key={q.id}
@@ -104,35 +120,42 @@ export function QuestionReviewSheet({
                     {`Câu ${index + 1}`}
                   </Text>
                   <View className="flex-1 flex-row items-center justify-around">
-                    {(['A', 'B', 'C', 'D'] as const).map((key) => {
-                      const selected = answers[q.id];
+                    {displayOrder.map((key, idx) => {
+                      // label hiển thị: A, B, C, D theo thứ tự hiển thị
+                      const label = labels[idx] || labels.at(-1);
+                      const isSelected = key === selectedAnswer;
                       let bg = 'bg-neutral-200 dark:bg-neutral-700';
-                      let label: string = key;
-                      if (selected) {
-                        if (key === selected) {
-                          bg = key === q.correctIndex
+                      let textColor = 'text-[#202244] dark:text-white';
+                      let displayText: string = label;
+
+                      // Khi đã submit: hiển thị đáp án đúng/sai
+                      if (isFinished) {
+                        if (key === selectedAnswer) {
+                          bg = key === correctIndex
                             ? 'bg-green-500'
                             : 'bg-red-400';
+                          displayText = '✓';
+                          textColor = 'text-white';
                         }
-                        else if (key === q.correctIndex) {
+                        else if (key === correctIndex) {
                           bg = 'bg-green-500';
-                        }
-                        if (bg.includes('green') || bg.includes('red')) {
-                          label = '✓';
+                          displayText = '✓';
+                          textColor = 'text-white';
                         }
                       }
+                      else if (isSelected) {
+                        // Khi chưa submit: chỉ hiển thị đáp án đã chọn với style riêng
+                        bg = 'bg-[#202244]';
+                        textColor = 'text-white';
+                      }
+
                       return (
                         <View
-                          key={key}
+                          key={`${q.id}-${key}`}
                           className={`size-8 items-center justify-center rounded-full ${bg}`}
                         >
-                          <Text className={`text-xs font-bold ${
-                            bg.includes('green') || bg.includes('red')
-                              ? 'text-white'
-                              : 'text-[#202244] dark:text-white'
-                          }`}
-                          >
-                            {label}
+                          <Text className={`text-xs font-bold ${textColor}`}>
+                            {displayText}
                           </Text>
                         </View>
                       );

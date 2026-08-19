@@ -40,8 +40,8 @@ export function ResumeExamCard({
     return `${day}/${month}/${year}, ${hours}:${mins}`;
   };
 
-  const timeFormatted =
-    seconds > 0
+  const timeFormatted
+    = seconds > 0
       ? `${minutes} phút ${seconds} giây`
       : `${minutes} phút`;
 
@@ -180,13 +180,15 @@ export function ResumeExamCard({
         <View className="flex-row items-center justify-between py-1.5">
           <Text className="text-sm text-[#545454]">Câu đã trả lời</Text>
           <Text className="text-sm font-semibold text-[#202244]">
-            {answeredQuestions}/{totalQuestions}
+            {answeredQuestions}
+            /
+            {totalQuestions}
           </Text>
         </View>
         {/* Time Left */}
         <View className="flex-row items-center justify-between py-1.5">
           <Text className="text-sm text-[#545454]">Thời gian còn lại</Text>
-          <Text className="text-sm font-semibold text-[#F59E0B]">
+          <Text className="text-sm font-semibold text-warning-500">
             {timeFormatted}
           </Text>
         </View>
@@ -215,31 +217,33 @@ export function ResumeExamCard({
             className="flex-row items-center justify-center gap-2 rounded-full border border-red-200 py-3"
             hitSlop={8}
           >
-            {isDeleting ? (
-              <>
-                <ActivityIndicator size="small" color={colors.danger[500]} />
-                <Text className="text-base font-semibold text-red-500">
-                  Đang xoá...
-                </Text>
-              </>
-            ) : (
-              <>
-                {/* Delete Icon */}
-                <View className="size-4 items-center justify-center">
-                  <View
-                    className="absolute h-3.5 w-0.5 bg-red-500"
-                    style={{ transform: [{ rotate: '45deg' }] }}
-                  />
-                  <View
-                    className="absolute h-3.5 w-0.5 bg-red-500"
-                    style={{ transform: [{ rotate: '-45deg' }] }}
-                  />
-                </View>
-                <Text className="text-base font-semibold text-red-500">
-                  Xoá bài làm
-                </Text>
-              </>
-            )}
+            {isDeleting
+              ? (
+                  <>
+                    <ActivityIndicator size="small" color={colors.danger.primary} />
+                    <Text className="text-base font-semibold text-red-500">
+                      Đang xoá...
+                    </Text>
+                  </>
+                )
+              : (
+                  <>
+                    {/* Delete Icon */}
+                    <View className="size-4 items-center justify-center">
+                      <View
+                        className="absolute h-3.5 w-0.5 bg-red-500"
+                        style={{ transform: [{ rotate: '45deg' }] }}
+                      />
+                      <View
+                        className="absolute h-3.5 w-0.5 bg-red-500"
+                        style={{ transform: [{ rotate: '-45deg' }] }}
+                      />
+                    </View>
+                    <Text className="text-base font-semibold text-red-500">
+                      Xoá bài làm
+                    </Text>
+                  </>
+                )}
           </Pressable>
         )}
       </View>

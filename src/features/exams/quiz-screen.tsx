@@ -272,6 +272,7 @@ export function QuizScreen() {
             isActive
             selectedAnswer={answers[currentQuestion.id]}
             onSelectAnswer={handleSelectAnswer}
+            isFinished={false}
             audio={{
               questionAudioUrl: audioSlots.questionUrl,
               optionAudioUrls: audioSlots.optionUrls,
@@ -303,6 +304,7 @@ export function QuizScreen() {
         viewedIds={viewedIds}
         currentIndex={currentIndex}
         onSelectQuestion={handleSelectFromSheet}
+        isFinished={false}
       />
 
       <QuizModal

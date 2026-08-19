@@ -105,6 +105,7 @@ type QuizQuestionSlideProps = {
 
 /**
  * Slide hiển thị 1 câu hỏi + 4 đáp án. UX/UI mirror với `QuizQuestionSlide` mini-app.
+ * - Nhãn A, B, C, D luôn cố định, chỉ nội dung đáp án được xáo trộn theo displayOrder.
  * - Khi `isFinished=true` thì khoá chọn đáp án và tô màu đúng/sai.
  * - `audio` (optional) gắn Speaker vào câu hỏi + từng đáp án để đọc audio tương ứng.
  */
@@ -117,9 +118,12 @@ export function QuizQuestionSlide({
   isFinished,
   audio,
 }: QuizQuestionSlideProps) {
-  const order = question.displayOrder && question.displayOrder.length > 0
+  // displayOrder xác định thứ tự hiển thị nội dung đáp án (có thể bị xáo trộn)
+  const displayOrder = question.displayOrder && question.displayOrder.length > 0
     ? question.displayOrder
     : ['A', 'B', 'C', 'D'];
+  // Labels cố định A, B, C, D
+  const labels = ['A', 'B', 'C', 'D'];
 
   const playingKey = audio?.playingKey ?? null;
   const togglePlay = audio?.togglePlay ?? (() => {});
@@ -160,32 +164,35 @@ export function QuizQuestionSlide({
         </Text>
       </View>
 
-      {order.map((key) => {
-        const text = question.answers[key as keyof typeof question.answers];
+      {labels.map((label, idx) => {
+        // Lấy actual key từ displayOrder để truy cập nội dung đáp án
+        const actualKey = displayOrder[idx];
+        const text = question.answers[actualKey as keyof typeof question.answers];
         if (!text)
           return null;
+
         let state: OptionState = 'default';
         if (isFinished) {
-          if (key === question.correctIndex)
+          if (actualKey === question.correctIndex)
             state = 'correct';
-          else if (key === selectedAnswer)
+          else if (actualKey === selectedAnswer)
             state = 'wrong';
         }
-        else if (key === selectedAnswer) {
+        else if (actualKey === selectedAnswer) {
           state = 'selected';
         }
-        const optionAudioUrl = mergedOptionAudioUrls[key];
+        const optionAudioUrl = mergedOptionAudioUrls[actualKey];
         return (
           <QuizOptionRow
-            key={key}
-            optionKey={key}
+            key={actualKey}
+            optionKey={label}
             text={text}
             state={state}
-            onPress={() => onSelectAnswer(question.id, key)}
+            onPress={() => onSelectAnswer(question.id, actualKey)}
             disabled={!isActive || isFinished}
             hasAudio={Boolean(optionAudioUrl)}
-            isAudioPlaying={playingKey === key}
-            onSpeakerPress={() => togglePlay(key)}
+            isAudioPlaying={playingKey === actualKey}
+            onSpeakerPress={() => togglePlay(actualKey)}
           />
         );
       })}
@@ -199,12 +206,6 @@ export function QuizQuestionSlide({
             {question.explanation}
           </Text>
         </View>
-      )}
-
-      {!isFinished && (
-        <Text className="mt-2 text-center text-xs text-neutral-400">
-          Nhấn chọn đáp án của bạn. Có thể đổi ý cho tới khi nộp bài.
-        </Text>
       )}
     </View>
   );

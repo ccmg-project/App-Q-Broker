@@ -1,19 +1,55 @@
-import type { HistoryFilter } from './types';
+import type { HistoryFilter, HistoryStats } from './types';
 
 import { useRouter } from 'expo-router';
 import * as React from 'react';
-import { ActivityIndicator } from 'react-native';
+import { ActivityIndicator, TextInput } from 'react-native';
 
+import Icon from 'react-native-remix-icon';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FocusAwareStatusBar, Pressable, ScrollView, Text, View } from '@/components/ui';
 import { Chevron } from '@/components/ui/icons';
 
 import { HistoryItemCard } from './components/history-item-card';
-import { HistorySearch } from './components/history-search';
-import { HistoryStatsCard } from './components/history-stats-card';
-import { HistoryTabs } from './components/history-tabs';
 import { useHistoryList } from './hooks/use-history-list';
 import { isPassed } from './types';
+
+const HISTORY_TABS: { value: HistoryFilter; label: string }[] = [
+  { value: 'all', label: 'Tất cả' },
+  { value: 'dat', label: 'Đạt' },
+  { value: 'chua-dat', label: 'Chưa đạt' },
+];
+
+/**
+ * Banner hiển thị 3 chỉ số: Tổng bài / Điểm TB / Tỉ lệ đạt.
+ * Sử dụng gradient brand background giống template.
+ */
+function HistoryStatsCard({ stats }: { stats: HistoryStats }) {
+  return (
+    <View
+      className="flex-row items-center rounded-2xl p-5 shadow-md"
+      style={{
+        backgroundColor: '#1A56DB',
+      }}
+    >
+      <StatColumn value={String(stats.totalAttempts)} label="TỔNG BÀI" />
+      <View className="mx-2 h-8 w-px bg-white/30" />
+      <StatColumn value={`${stats.averageScore}%`} label="ĐIỂM TB" />
+      <View className="mx-2 h-8 w-px bg-white/30" />
+      <StatColumn value={`${stats.passRate}%`} label="TỈ LỆ ĐẠT" />
+    </View>
+  );
+}
+
+function StatColumn({ value, label }: { value: string; label: string }) {
+  return (
+    <View className="flex-1 items-center">
+      <Text className="text-2xl font-bold text-white">{value}</Text>
+      <Text className="mt-1 text-[10px] font-medium tracking-tighter text-white/70 uppercase">
+        {label}
+      </Text>
+    </View>
+  );
+}
 
 /**
  * HistoryScreen - danh sách lịch sử làm bài của user hiện tại.
@@ -45,12 +81,18 @@ export function HistoryScreen() {
   }, [items, activeFilter, search]);
 
   return (
-    <View className="flex-1 bg-white dark:bg-neutral-900">
+    <View className="flex-1" style={{ backgroundColor: '#EEF5FA' }}>
       <FocusAwareStatusBar />
 
+      {/* Header */}
       <View
-        className="flex-row items-center border-b border-neutral-200 bg-white px-2 dark:border-neutral-700 dark:bg-neutral-800"
-        style={{ paddingTop: insets.top + 4, paddingBottom: 12 }}
+        className="flex-row items-center bg-white px-2"
+        style={{
+          paddingTop: insets.top + 4,
+          paddingBottom: 12,
+          borderBottomWidth: 1,
+          borderBottomColor: '#E2E8F0',
+        }}
       >
         <Pressable
           onPress={() => router.back()}
@@ -59,9 +101,9 @@ export function HistoryScreen() {
           className="size-10 items-center justify-center"
           hitSlop={8}
         >
-          <Chevron left width={24} height={24} color="#525252" />
+          <Chevron left width={24} height={24} color="#202244" />
         </Pressable>
-        <Text className="flex-1 text-center text-base font-semibold text-neutral-900 dark:text-white">
+        <Text className="flex-1 text-center text-base font-semibold" style={{ color: '#202244' }}>
           Lịch sử làm bài
         </Text>
         <View className="size-10" />
@@ -69,23 +111,24 @@ export function HistoryScreen() {
 
       {isLoading
         ? (
-            <View className="flex-1 items-center justify-center">
-              <ActivityIndicator />
-              <Text className="mt-2 text-sm text-neutral-500">
+            <View className="flex-1 items-center justify-center" style={{ backgroundColor: '#EEF5FA' }}>
+              <ActivityIndicator color="#1A56DB" />
+              <Text className="mt-2 text-sm" style={{ color: '#94A3B8' }}>
                 Đang tải lịch sử...
               </Text>
             </View>
           )
         : isError
           ? (
-              <View className="flex-1 items-center justify-center px-6">
-                <Text className="text-center text-sm text-neutral-500">
+              <View className="flex-1 items-center justify-center px-6" style={{ backgroundColor: '#EEF5FA' }}>
+                <Text className="text-center text-sm" style={{ color: '#94A3B8' }}>
                   Không thể tải lịch sử. Vui lòng thử lại.
                 </Text>
                 <Pressable
                   accessibilityRole="button"
                   onPress={refetch}
-                  className="mt-3 rounded-2xl bg-blue-600 px-5 py-2"
+                  className="mt-3 rounded-xl px-5 py-2.5"
+                  style={{ backgroundColor: '#1A56DB' }}
                   hitSlop={8}
                 >
                   <Text className="text-sm font-semibold text-white">
@@ -98,29 +141,79 @@ export function HistoryScreen() {
               <ScrollView
                 contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}
                 showsVerticalScrollIndicator={false}
+                className="flex-1 px-4 py-4"
               >
-                <View className="mx-4">
-                  <HistoryStatsCard stats={stats} />
+                {/* 1. Phần thống kê tổng quát */}
+                <HistoryStatsCard stats={stats} />
+
+                {/* 2. Bộ lọc và Tìm kiếm */}
+                <View className="mt-5 mb-3">
+                  {/* Search Bar */}
+                  <View
+                    className="mb-3 flex-row items-center rounded-xl bg-white px-3 py-2.5"
+                    style={{
+                      borderWidth: 1,
+                      borderColor: '#E2E8F0',
+                    }}
+                  >
+                    <Icon name="search-line" size={20} color="#a3a3a3" />
+                    <TextInput
+                      value={search}
+                      onChangeText={setSearch}
+                      placeholder="Tìm theo tên đề thi..."
+                      placeholderTextColor="#94A3B8"
+                      className="flex-1 text-sm"
+                      style={{ color: '#202244', padding: 0, marginLeft: 8 }}
+                      returnKeyType="search"
+                    />
+                  </View>
+
+                  {/* Tab Bar */}
+                  <View
+                    className="flex-row rounded-xl bg-white p-1"
+                    style={{ borderWidth: 1, borderColor: '#E2E8F0' }}
+                  >
+                    {HISTORY_TABS.map((tab) => {
+                      const isActive = tab.value === activeFilter;
+                      return (
+                        <Pressable
+                          key={tab.value}
+                          accessibilityRole="button"
+                          onPress={() => setActiveFilter(tab.value)}
+                          className="flex-1 items-center rounded-lg py-2.5"
+                          style={{
+                            backgroundColor: isActive ? '#1A56DB' : 'transparent',
+                          }}
+                        >
+                          <Text
+                            className="text-sm font-medium"
+                            style={{
+                              color: isActive ? '#FFFFFF' : '#64748B',
+                            }}
+                          >
+                            {tab.label}
+                          </Text>
+                        </Pressable>
+                      );
+                    })}
+                  </View>
                 </View>
 
-                <HistorySearch value={search} onChange={setSearch} />
+                {/* 3. Phần danh sách lịch sử chi tiết */}
+                <View className="mt-2">
+                  <View className="mb-3 flex-row items-center justify-between">
+                    <Text className="text-base font-bold" style={{ color: '#202244' }}>
+                      Chi tiết trắc nghiệm
+                    </Text>
+                    {filtered.length > 0 && (
+                      <Text className="text-sm" style={{ color: '#94A3B8' }}>
+                        (
+                        {filtered.length}
+                        )
+                      </Text>
+                    )}
+                  </View>
 
-                <View className="mt-4">
-                  <HistoryTabs active={activeFilter} onChange={setActiveFilter} />
-                </View>
-
-                <View className="mx-4 mt-4 mb-2 flex-row items-center justify-between">
-                  <Text className="text-base font-bold text-neutral-900 dark:text-white">
-                    Chi tiết trắc nghiệm
-                  </Text>
-                  <Text className="text-sm text-neutral-400 dark:text-neutral-500">
-                    (
-                    {filtered.length}
-                    )
-                  </Text>
-                </View>
-
-                <View className="mx-4">
                   {filtered.length > 0
                     ? (
                         filtered.map(item => (
@@ -135,10 +228,18 @@ export function HistoryScreen() {
                         ))
                       )
                     : (
-                        <View className="mt-12 items-center">
-                          <Text className="text-sm text-neutral-400 dark:text-neutral-500">
+                        <View
+                          className="items-center py-8"
+                          style={{
+                            backgroundColor: '#FFFFFF',
+                            borderRadius: 12,
+                            borderWidth: 1,
+                            borderColor: '#F1F5F9',
+                          }}
+                        >
+                          <Text className="text-sm italic" style={{ color: '#94A3B8' }}>
                             {search || activeFilter !== 'all'
-                              ? 'Không có bài nào phù hợp'
+                              ? 'Không tìm thấy lịch sử phù hợp'
                               : 'Bạn chưa hoàn thành bài thi nào'}
                           </Text>
                         </View>
